@@ -6,8 +6,18 @@ import landing from "./landing.json";
 import offline from "./offline.json";
 import site from "./site.json";
 import skills from "./skills.json";
+import whatIDo from "./what-i-do.json";
 
-const files = { ...site, ...landing, ...explore, ...offline, ...about, ...skills, ...contact };
+const files = {
+  ...site,
+  ...landing,
+  ...explore,
+  ...offline,
+  ...about,
+  ...skills,
+  ...contact,
+  ...whatIDo,
+};
 
 /**
  * The English messages, one file per area, as FormatJS ASTs (`formatjs compile --ast`). They are the

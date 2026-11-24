@@ -65,9 +65,17 @@ function unformattable(messages: Record<string, unknown>): string[] {
 const en = (id: string) => format(enMessages, id);
 
 describe("English message files", () => {
-  it("include the site, the Landing, Explore, the offline note, About and Skills", () => {
+  it("include the site, the Landing, Explore, the offline note, About, Skills and What I do", () => {
     expect(EN_FILES.map((file) => file.area)).toEqual(
-      expect.arrayContaining(["about", "explore", "landing", "offline", "site", "skills"]),
+      expect.arrayContaining([
+        "about",
+        "explore",
+        "landing",
+        "offline",
+        "site",
+        "skills",
+        "what-i-do",
+      ]),
     );
   });
 

@@ -1,0 +1,122 @@
+{
+  "what-i-do.group.ai.name": [
+    {
+      "type": 0,
+      "value": "AI"
+    }
+  ],
+  "what-i-do.group.backend.name": [
+    {
+      "type": 0,
+      "value": "Backend"
+    }
+  ],
+  "what-i-do.group.cloudDevops.name": [
+    {
+      "type": 0,
+      "value": "Cloud & DevOps"
+    }
+  ],
+  "what-i-do.group.frontend.name": [
+    {
+      "type": 0,
+      "value": "Frontend"
+    }
+  ],
+  "what-i-do.group.rnd.name": [
+    {
+      "type": 0,
+      "value": "R&D & teamwork"
+    }
+  ],
+  "what-i-do.group.systemDesign.name": [
+    {
+      "type": 0,
+      "value": "System design"
+    }
+  ],
+  "what-i-do.takeover.placeholderAi.benefits": [
+    {
+      "type": 0,
+      "value": "Placeholder benefits for an AI Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderAi.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for an AI Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderAi.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: AI"
+    }
+  ],
+  "what-i-do.takeover.placeholderBackend.benefits": [
+    {
+      "type": 0,
+      "value": "Placeholder benefits for a Backend Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderBackend.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for a Backend Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderBackend.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: Backend"
+    }
+  ],
+  "what-i-do.takeover.placeholderCloudDevops.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for a Cloud & DevOps Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderCloudDevops.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: Cloud & DevOps"
+    }
+  ],
+  "what-i-do.takeover.placeholderFrontend.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for a Frontend Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderFrontend.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: Frontend"
+    }
+  ],
+  "what-i-do.takeover.placeholderRnd.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for an R&D & teamwork Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderRnd.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: R&D & teamwork"
+    }
+  ],
+  "what-i-do.takeover.placeholderSystemDesign.description": [
+    {
+      "type": 0,
+      "value": "Placeholder description for a System design Takeover."
+    }
+  ],
+  "what-i-do.takeover.placeholderSystemDesign.title": [
+    {
+      "type": 0,
+      "value": "Placeholder: System design"
+    }
+  ]
+}
