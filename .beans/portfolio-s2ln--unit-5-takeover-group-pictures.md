@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-24T12:55:02Z
-updated_at: 2026-11-24T13:51:42Z
+updated_at: 2026-11-24T15:21:55Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-hv6d
@@ -25,3 +25,6 @@ The six group pictures that sit behind each card's front, drawn by the agent aft
 - [ ] Cloud & DevOps
 - [ ] R&D & teamwork (transparent PNG)
 - [ ] Owner approves the six
+
+
+Target from the prototype (portfolio-hv6d): the strokes show light on the group colours, at opacity 0.14 (spec, "Card design").
