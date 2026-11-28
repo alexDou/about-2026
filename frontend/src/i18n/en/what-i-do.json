@@ -35,88 +35,502 @@
       "value": "System design"
     }
   ],
-  "what-i-do.takeover.placeholderAi.benefits": [
+  "what-i-do.takeover.accessibleResponsiveUis.description": [
     {
       "type": 0,
-      "value": "Placeholder benefits for an AI Takeover."
+      "value": "I turn designs, such as Figma files, into pixel-perfect, mobile-first UIs that work across browsers and follow the W3C and WCAG standards."
     }
   ],
-  "what-i-do.takeover.placeholderAi.description": [
+  "what-i-do.takeover.accessibleResponsiveUis.title": [
     {
       "type": 0,
-      "value": "Placeholder description for an AI Takeover."
+      "value": "Accessible, responsive user interfaces"
     }
   ],
-  "what-i-do.takeover.placeholderAi.title": [
+  "what-i-do.takeover.agileDevelopment.description": [
     {
       "type": 0,
-      "value": "Placeholder: AI"
+      "value": "I follow agile development methodology and am equally comfortable with Scrum and Kanban. I delegate a significant chunk of work on each development stage to AI, and I review and verify everything it produces. I bring a mindset of contribution and teamwork. I also gladly share my own experience and rely on my colleagues' expertise in turn."
     }
   ],
-  "what-i-do.takeover.placeholderBackend.benefits": [
+  "what-i-do.takeover.agileDevelopment.title": [
     {
       "type": 0,
-      "value": "Placeholder benefits for a Backend Takeover."
+      "value": "Agile development"
     }
   ],
-  "what-i-do.takeover.placeholderBackend.description": [
+  "what-i-do.takeover.aiAgentsOrchestration.description": [
     {
       "type": 0,
-      "value": "Placeholder description for a Backend Takeover."
+      "value": "I build AI agents that act on your company's behalf and serve your clients at any hour: answering questions, handling requests, completing multi-step tasks. When one agent isn't enough, I orchestrate several, each with its own role, under a coordinator that delegates and checks their work."
     }
   ],
-  "what-i-do.takeover.placeholderBackend.title": [
+  "what-i-do.takeover.aiAgentsOrchestration.title": [
     {
       "type": 0,
-      "value": "Placeholder: Backend"
+      "value": "AI agents and orchestration"
     }
   ],
-  "what-i-do.takeover.placeholderCloudDevops.description": [
+  "what-i-do.takeover.aiDrivenDevelopment.benefits": [
     {
       "type": 0,
-      "value": "Placeholder description for a Cloud & DevOps Takeover."
+      "value": "Faster delivery without losing control of the code."
     }
   ],
-  "what-i-do.takeover.placeholderCloudDevops.title": [
+  "what-i-do.takeover.aiDrivenDevelopment.description": [
     {
       "type": 0,
-      "value": "Placeholder: Cloud & DevOps"
+      "value": "I set up AI-driven development for a team with Claude Code, Codex, OpenCode or Antigravity. From the project's specs I create the base configuration (agent instructions, rules, skills, hooks and permissions) and refine it as the project grows. I also move a team's legacy workflow to an AI-driven one: agents with clear roles under an orchestrator that delegates to them, evaluations and quality gates on every result, and observability that keeps the process predictable."
     }
   ],
-  "what-i-do.takeover.placeholderFrontend.description": [
+  "what-i-do.takeover.aiDrivenDevelopment.title": [
     {
       "type": 0,
-      "value": "Placeholder description for a Frontend Takeover."
+      "value": "AI-driven development process"
     }
   ],
-  "what-i-do.takeover.placeholderFrontend.title": [
+  "what-i-do.takeover.aiFeatures.description": [
     {
       "type": 0,
-      "value": "Placeholder: Frontend"
+      "value": "I build AI-powered features into products wherever AI adds real value. For each business case I pick the agentic workflow that fits it and design the scenario in detail: a single agent that categorises an input when a form is submitted, or a team of agents built on a widely adopted pattern. The features list includes: bulk data analysis, document processing, image recognition, voice generation & recognition."
     }
   ],
-  "what-i-do.takeover.placeholderRnd.description": [
+  "what-i-do.takeover.aiFeatures.title": [
     {
       "type": 0,
-      "value": "Placeholder description for an R&D & teamwork Takeover."
+      "value": "AI features in your product"
     }
   ],
-  "what-i-do.takeover.placeholderRnd.title": [
+  "what-i-do.takeover.applicationModernisation.description": [
     {
       "type": 0,
-      "value": "Placeholder: R&D & teamwork"
+      "value": "While technologies and development practices keep changing, I maintain software systems by upgrading them granularly: one module, service or dependency at a time, without interruption of user-facing functionality."
     }
   ],
-  "what-i-do.takeover.placeholderSystemDesign.description": [
+  "what-i-do.takeover.applicationModernisation.title": [
     {
       "type": 0,
-      "value": "Placeholder description for a System design Takeover."
+      "value": "Application modernisation"
     }
   ],
-  "what-i-do.takeover.placeholderSystemDesign.title": [
+  "what-i-do.takeover.businessRequirements.description": [
     {
       "type": 0,
-      "value": "Placeholder: System design"
+      "value": "Having a degree in business management and financial analysis gives me the ability to read project requirements from a stakeholders' perspective. I carefully evaluate each chunk of a system in separation and integration to find the system design that fits best in terms of efficiency, cost and return."
+    }
+  ],
+  "what-i-do.takeover.businessRequirements.title": [
+    {
+      "type": 0,
+      "value": "From business requirements to a digital product"
+    }
+  ],
+  "what-i-do.takeover.codeReview.description": [
+    {
+      "type": 0,
+      "value": "Code review is an inseparable part of my work. I have developed a clear sense of what reviews are for and how to do them well: what to flag, what to let go, and how to handle what a review uncovers."
+    }
+  ],
+  "what-i-do.takeover.codeReview.title": [
+    {
+      "type": 0,
+      "value": "Code review"
+    }
+  ],
+  "what-i-do.takeover.commitToProduction.benefits": [
+    {
+      "type": 0,
+      "value": "Frequent, uneventful releases."
+    }
+  ],
+  "what-i-do.takeover.commitToProduction.description": [
+    {
+      "type": 0,
+      "value": "I set up pipelines that build and test every change, package it as a container and deploy it to the cloud, with fast rollbacks."
+    }
+  ],
+  "what-i-do.takeover.commitToProduction.title": [
+    {
+      "type": 0,
+      "value": "From commit to production"
+    }
+  ],
+  "what-i-do.takeover.componentLibraries.benefits": [
+    {
+      "type": 0,
+      "value": "A tangibly smaller bundle, performance gains measured in Core Web Vitals, and one major third-party dependency less."
+    }
+  ],
+  "what-i-do.takeover.componentLibraries.description": [
+    {
+      "type": 0,
+      "value": "I build a bespoke component library to share across your company's projects: light, carefully tailored UI elements. Production experience with Material UI, Ant Design, shadcn/ui, Chakra UI, Base UI and Semantic UI, and no trouble picking up any other."
+    }
+  ],
+  "what-i-do.takeover.componentLibraries.title": [
+    {
+      "type": 0,
+      "value": "Component libraries"
+    }
+  ],
+  "what-i-do.takeover.databaseOptimisation.benefits": [
+    {
+      "type": 0,
+      "value": "Faster responses, data consistency, scalability and lower infrastructure costs."
+    }
+  ],
+  "what-i-do.takeover.databaseOptimisation.description": [
+    {
+      "type": 0,
+      "value": "I design relational table schemas to a proper normal form, targeting 4NF. I tune performance by reacting to monitoring reports, giving special treatment to spikes and alerts. I analyse and optimise queries, and I define endpoints in a way that spares resources. I choose between a relational and a NoSQL database, whichever appears to be more efficient."
+    }
+  ],
+  "what-i-do.takeover.databaseOptimisation.title": [
+    {
+      "type": 0,
+      "value": "Database optimisation"
+    }
+  ],
+  "what-i-do.takeover.emergingTechnologies.benefits": [
+    {
+      "type": 0,
+      "value": "Stay ahead of the curve without paying for the hype."
+    }
+  ],
+  "what-i-do.takeover.emergingTechnologies.description": [
+    {
+      "type": 0,
+      "value": "I keep experimenting with emerging technologies and judge each one by its maturity, degree of community support, developers' activity and real gains before I decide to bring it into a product."
+    }
+  ],
+  "what-i-do.takeover.emergingTechnologies.title": [
+    {
+      "type": 0,
+      "value": "Emerging technologies"
+    }
+  ],
+  "what-i-do.takeover.experienceExchange.description": [
+    {
+      "type": 0,
+      "value": "I exchange development practices with other engineers on social media and in direct contacts. I get ideas from tech conferences and workshops, bringing them back to my team for further evaluation."
+    }
+  ],
+  "what-i-do.takeover.experienceExchange.title": [
+    {
+      "type": 0,
+      "value": "Experience exchange"
+    }
+  ],
+  "what-i-do.takeover.focusGroupExperiments.benefits": [
+    {
+      "type": 0,
+      "value": "Product decisions based on feedback from real users and data."
+    }
+  ],
+  "what-i-do.takeover.focusGroupExperiments.description": [
+    {
+      "type": 0,
+      "value": "I test product ideas in focus groups: A/B and holdout tests, usability and first-click tests, heatmaps, multivariate testing (MVT), and others. Releases go out with canary tactics, with experimental functionality covered by feature flags, so a possible issue affects only a small chunk of end users and can be rolled back fast."
+    }
+  ],
+  "what-i-do.takeover.focusGroupExperiments.title": [
+    {
+      "type": 0,
+      "value": "Experimentation in focus groups"
+    }
+  ],
+  "what-i-do.takeover.frontendArchitecture.description": [
+    {
+      "type": 0,
+      "value": "I design the architecture of a frontend application from scratch and lead its development. I define structure and conventions, tooling, deployment routine, and ways of integration with internal backend and third-party services. Each decision starts from an evaluation of business requirements and gets shaped in collaboration with the entire team."
+    }
+  ],
+  "what-i-do.takeover.frontendArchitecture.title": [
+    {
+      "type": 0,
+      "value": "Frontend architecture"
+    }
+  ],
+  "what-i-do.takeover.graphqlApis.description": [
+    {
+      "type": 0,
+      "value": "I build GraphQL APIs end to end: I design the schema around what clients need, implement the server, and build the client that uses it. Behind the schema I connect whatever holds the data, from one or several databases to REST APIs and other services, with a caching layer where it pays off."
+    }
+  ],
+  "what-i-do.takeover.graphqlApis.title": [
+    {
+      "type": 0,
+      "value": "GraphQL APIs"
+    }
+  ],
+  "what-i-do.takeover.ideaToMvp.description": [
+    {
+      "type": 0,
+      "value": "I turn raw business requirements and sheer ideas into a minimum viable product: shaped together with you, built, deployed and ready for its first users. My experience working with startups taught me to find the smallest version that proves an idea and to put it in front of real users fast."
+    }
+  ],
+  "what-i-do.takeover.ideaToMvp.title": [
+    {
+      "type": 0,
+      "value": "From idea to MVP"
+    }
+  ],
+  "what-i-do.takeover.infrastructureAsCode.description": [
+    {
+      "type": 0,
+      "value": "I support infrastructure work through configuration as code: I write and amend Terraform configurations, Helm charts and deployment manifests, and keep environments consistent from development to production."
+    }
+  ],
+  "what-i-do.takeover.infrastructureAsCode.title": [
+    {
+      "type": 0,
+      "value": "Infrastructure as code"
+    }
+  ],
+  "what-i-do.takeover.internationalisation.description": [
+    {
+      "type": 0,
+      "value": "I remove the language barrier between your product and its end users. Making language change seamless, with no loss of UX or functionality, takes a dedicated i18n service on the backend, a thoroughly thought-through data layer on the frontend, or both, depending on the product."
+    }
+  ],
+  "what-i-do.takeover.internationalisation.title": [
+    {
+      "type": 0,
+      "value": "Internationalisation"
+    }
+  ],
+  "what-i-do.takeover.mcpServers.description": [
+    {
+      "type": 0,
+      "value": "I build and consume MCP servers. I design uniform client-server interfaces that hide complex logic behind exposed capabilities, open to any client that connects. I create MCP tools, craft reusable parametrised prompt templates that a user selects, and offer the resources the server works with. Protected servers are guarded by an authentication and authorisation routine."
+    }
+  ],
+  "what-i-do.takeover.mcpServers.title": [
+    {
+      "type": 0,
+      "value": "MCP servers"
+    }
+  ],
+  "what-i-do.takeover.mentoring.description": [
+    {
+      "type": 0,
+      "value": "I help developers grow through pair programming, code reviews and feedback. I share not only how to solve a problem but why a solution fits, and on which principles it is based."
+    }
+  ],
+  "what-i-do.takeover.mentoring.title": [
+    {
+      "type": 0,
+      "value": "Mentoring"
+    }
+  ],
+  "what-i-do.takeover.microFrontends.benefits": [
+    {
+      "type": 0,
+      "value": "Separate development, build, test and deployment help to keep each micro-frontend small and attentive, development process nimble, and team size under control."
+    }
+  ],
+  "what-i-do.takeover.microFrontends.description": [
+    {
+      "type": 0,
+      "value": "I break frontend monoliths into lighter chunks that can be developed independently while still fully serving UI objectives. I define clear boundaries between chunks and contracts they share, so users still get one seamless application."
+    }
+  ],
+  "what-i-do.takeover.microFrontends.title": [
+    {
+      "type": 0,
+      "value": "Micro-frontends"
+    }
+  ],
+  "what-i-do.takeover.observability.description": [
+    {
+      "type": 0,
+      "value": "I make software products observable: metrics, logs, traces and alerts, with dashboards that show what the business cares about. Alerts and reports go straight to the team's chat, so issues are found before users report them, and incidents are resolved faster."
+    }
+  ],
+  "what-i-do.takeover.observability.title": [
+    {
+      "type": 0,
+      "value": "Observability"
+    }
+  ],
+  "what-i-do.takeover.p2pAndRealTime.description": [
+    {
+      "type": 0,
+      "value": "I build peer-to-peer applications where computers connect to each other without an intermediate server. Possible applications: direct encrypted conversations, including file sharing and video calls; networking and distributed storage. I build applications on very low-latency data access, so updates reach users almost instantaneously."
+    }
+  ],
+  "what-i-do.takeover.p2pAndRealTime.title": [
+    {
+      "type": 0,
+      "value": "P2P and real-time applications"
+    }
+  ],
+  "what-i-do.takeover.performanceAndSeo.benefits": [
+    {
+      "type": 0,
+      "value": "Better UX, conversion and ranking."
+    }
+  ],
+  "what-i-do.takeover.performanceAndSeo.description": [
+    {
+      "type": 0,
+      "value": "I start with accurate measurements, which help me to set a reasonable performance threshold. Then, I deal with what slows the application down, making sure that functionality and UX are not deteriorated. While better performance alone acts positively on a site's ranking, I also drive search engine content optimisation and make sure the resource has good visibility in social media. Then, I measure again, comparing results."
+    }
+  ],
+  "what-i-do.takeover.performanceAndSeo.title": [
+    {
+      "type": 0,
+      "value": "Performance and SEO"
+    }
+  ],
+  "what-i-do.takeover.prototyping.benefits": [
+    {
+      "type": 0,
+      "value": "Decisions based on evidence, and no budget spent on building the wrong thing."
+    }
+  ],
+  "what-i-do.takeover.prototyping.description": [
+    {
+      "type": 0,
+      "value": "I build fast, throwaway prototypes that answer a question before the real build begins: will the idea work, how should it feel, which approach holds up."
+    }
+  ],
+  "what-i-do.takeover.prototyping.title": [
+    {
+      "type": 0,
+      "value": "Prototyping"
+    }
+  ],
+  "what-i-do.takeover.qualityAndSecurityGates.benefits": [
+    {
+      "type": 0,
+      "value": "Problems caught in minutes, not in production."
+    }
+  ],
+  "what-i-do.takeover.qualityAndSecurityGates.description": [
+    {
+      "type": 0,
+      "value": "Every change passes the same automated gates: linting and formatting to the project's conventions, type checks, static security scans and dependency audits. The rules are strict and apply to everyone, people and AI agents alike."
+    }
+  ],
+  "what-i-do.takeover.qualityAndSecurityGates.title": [
+    {
+      "type": 0,
+      "value": "Quality and security gates"
+    }
+  ],
+  "what-i-do.takeover.realTimeInterfaces.description": [
+    {
+      "type": 0,
+      "value": "I build UIs that turn a high-volume live data stream into a sortable, actionable view, without slowing a page down or compromising the user experience."
+    }
+  ],
+  "what-i-do.takeover.realTimeInterfaces.title": [
+    {
+      "type": 0,
+      "value": "Real-time user interfaces"
+    }
+  ],
+  "what-i-do.takeover.refactoring.description": [
+    {
+      "type": 0,
+      "value": "I refactor systems toward modern requirements and principles of software development. Through monitoring, user feedback and innovation I gain an understanding of weak spots in current architecture and come up with a refactoring plan. Practical experience with such patterns as DDD, onion and clean architecture, event-driven development and CQRS helps me to achieve improvements measured by metrics, business results and end-user reviews."
+    }
+  ],
+  "what-i-do.takeover.refactoring.title": [
+    {
+      "type": 0,
+      "value": "Refactoring"
+    }
+  ],
+  "what-i-do.takeover.reliableSafeAffordableAi.benefits": [
+    {
+      "type": 0,
+      "value": "AI you can trust in production, at a predictable cost."
+    }
+  ],
+  "what-i-do.takeover.reliableSafeAffordableAi.description": [
+    {
+      "type": 0,
+      "value": "I keep AI features under control in production. I use strict data schemas, evaluations, monitoring, role and permission management to put agents on a short leash, guarding against prompt injection and jailbreaks, hallucinations and rogue behaviour, data leaks and token overconsumption."
+    }
+  ],
+  "what-i-do.takeover.reliableSafeAffordableAi.title": [
+    {
+      "type": 0,
+      "value": "Reliable, safe and affordable AI"
+    }
+  ],
+  "what-i-do.takeover.restfulApis.description": [
+    {
+      "type": 0,
+      "value": "I design RESTful APIs from scratch. I build them, as well as maintain and extend existing ones. Resource modelling, versioning, validation, error handling and documentation are all done to industry standards, in any language and framework listed in my Skills."
+    }
+  ],
+  "what-i-do.takeover.restfulApis.title": [
+    {
+      "type": 0,
+      "value": "RESTful APIs"
+    }
+  ],
+  "what-i-do.takeover.securityByDesign.description": [
+    {
+      "type": 0,
+      "value": "I calculate with security from the very first line: authentication and authorisation, protection of personal data, input validation and secrets management, with the OWASP Top 10 checked before every release. Where data must stay private, I add cryptography: public-key authentication and end-to-end encryption."
+    }
+  ],
+  "what-i-do.takeover.securityByDesign.title": [
+    {
+      "type": 0,
+      "value": "Security by design"
+    }
+  ],
+  "what-i-do.takeover.serverSideApplications.description": [
+    {
+      "type": 0,
+      "value": "I build server-side applications of every kind, e.g. a Backend for Frontend, a small focused microservice, a module of a bigger system, a CMS, a data-processing layer, or a helper service."
+    }
+  ],
+  "what-i-do.takeover.serverSideApplications.title": [
+    {
+      "type": 0,
+      "value": "Server-side applications"
+    }
+  ],
+  "what-i-do.takeover.skillsAndTools.description": [
+    {
+      "type": 0,
+      "value": "Based on best practices in context engineering, I create custom skills for AI agents that carry your team's specifics, be it conventions, know-how or procedures. I enhance them with tools that let an agent act on your system. On top of that, I can add an agent to your setup to cover a whole area of the workflow."
+    }
+  ],
+  "what-i-do.takeover.skillsAndTools.title": [
+    {
+      "type": 0,
+      "value": "Skills and tools"
+    }
+  ],
+  "what-i-do.takeover.technicalLeadership.description": [
+    {
+      "type": 0,
+      "value": "I lead a team's technical direction: application architecture and tooling, technical initiatives and the proposals behind them, coordination with stakeholders and business owners, development of specs and ADRs that drive a clear way forward for the whole team."
+    }
+  ],
+  "what-i-do.takeover.technicalLeadership.title": [
+    {
+      "type": 0,
+      "value": "Technical leadership"
+    }
+  ],
+  "what-i-do.takeover.testFirstStrategy.description": [
+    {
+      "type": 0,
+      "value": "I design test suites at every level, from unit tests to end-to-end and behaviour scenarios, so the team can refactor and release with confidence. I practise test-first development (TDD or BDD) as a strict rule, in AI-driven development as well."
+    }
+  ],
+  "what-i-do.takeover.testFirstStrategy.title": [
+    {
+      "type": 0,
+      "value": "Test-first strategy"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { createIntl } from "@formatjs/intl";
 import { describe, expect, it } from "vitest";
 import { enMessages, type MessageId } from "../../../../i18n";
-import { TAKEOVER_GROUPS, TAKEOVER_GROUP_IDS } from "../config";
+import { TAKEOVER_GROUPS, TAKEOVER_GROUP_IDS, TAKEOVER_IDS } from "../config";
 import { WHAT_I_DO_CONTENT } from "..";
 
 const intl = createIntl({
@@ -75,6 +75,27 @@ describe("What I do content", () => {
   it("gives Benefits, where there are any, a text", () => {
     const given = takeovers.flatMap((takeover) => takeover.benefits ?? []);
     for (const benefits of given) expect(en(benefits).trim()).not.toBe("");
+  });
+
+  it("has no placeholder text left", () => {
+    for (const id of WHAT_I_DO_IDS) {
+      expect([id, en(id as MessageId)]).not.toEqual([id, expect.stringMatching(/placeholder/i)]);
+    }
+    expect(takeovers.map((takeover) => takeover.id).join(" ")).not.toMatch(/placeholder/i);
+  });
+
+  it("names each Takeover's own Benefits message, never another card's", () => {
+    for (const takeover of takeovers) {
+      if (takeover.benefits === undefined) continue;
+      expect([takeover.id, takeover.benefits]).toEqual([
+        takeover.id,
+        `what-i-do.takeover.${takeover.id}.benefits`,
+      ]);
+    }
+  });
+
+  it("lists the ids in the order the content shows its Takeovers", () => {
+    expect([...TAKEOVER_IDS]).toEqual(takeovers.map((takeover) => takeover.id));
   });
 
   it("gives every Takeover its own id", () => {

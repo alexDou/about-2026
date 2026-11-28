@@ -18,15 +18,42 @@ export const TAKEOVER_GROUP_IDS = [
   TAKEOVER_GROUPS.rnd,
 ] as const;
 
-/**
- * The Takeovers, in the order they are copied. Placeholders, one per group, until the Owner
- * approves the real list (Unit 5.3): no count is fixed.
- */
+/** The Takeovers, in the order they are copied: group by group, cards in display order. */
 export const TAKEOVER_IDS = [
-  "placeholderSystemDesign",
-  "placeholderAi",
-  "placeholderFrontend",
-  "placeholderBackend",
-  "placeholderCloudDevops",
-  "placeholderRnd",
+  "businessRequirements",
+  "applicationModernisation",
+  "refactoring",
+  "ideaToMvp",
+  "technicalLeadership",
+  "internationalisation",
+  "aiFeatures",
+  "reliableSafeAffordableAi",
+  "mcpServers",
+  "skillsAndTools",
+  "aiDrivenDevelopment",
+  "aiAgentsOrchestration",
+  "componentLibraries",
+  "frontendArchitecture",
+  "performanceAndSeo",
+  "realTimeInterfaces",
+  "accessibleResponsiveUis",
+  "microFrontends",
+  "serverSideApplications",
+  "restfulApis",
+  "graphqlApis",
+  "databaseOptimisation",
+  "p2pAndRealTime",
+  "securityByDesign",
+  "commitToProduction",
+  "testFirstStrategy",
+  "qualityAndSecurityGates",
+  "observability",
+  "infrastructureAsCode",
+  "codeReview",
+  "prototyping",
+  "emergingTechnologies",
+  "focusGroupExperiments",
+  "experienceExchange",
+  "mentoring",
+  "agileDevelopment",
 ] as const;
