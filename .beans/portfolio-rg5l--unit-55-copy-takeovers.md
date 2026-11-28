@@ -40,4 +40,4 @@ The control row above the cards with Copy takeovers on the right (the left is ke
 - Messages: `what-i-do.copyTakeovers`, `what-i-do.copied`, and `what-i-do.copyBenefits` (the word "Benefits", translatable as Skills does with "Certified").
 - `content.test.ts`: the three copy messages are the button's, not the content's, so the "content reads every message" check skips them.
 - "Cards in the order of the message file" is read as the content contract's copy order (`TAKEOVER_IDS` / `WHAT_I_DO_CONTENT.takeovers`); the JSON file itself is alphabetical.
-- Button CSS and `COPIED_MS` are duplicated from `copy-skills` (components share no stylesheet). A shared `ui/` copy button is a possible follow-up.
+- The button is shared: `components/ui/copy-button/` (`CopyButton`: the button, the `<output>` status for the copied label, `useClipboard`, `COPIED_MS` 1500, the page's own colour by a `panel` kind). `CopySkills` and `CopyTakeovers` are now thin domain wrappers that build their text and pass labels from their messages; Skills' button stylesheet and config are gone, the clipboard and stylesheet tests moved to the shared button.
