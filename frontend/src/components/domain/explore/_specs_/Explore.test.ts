@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from "@octanejs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { WHAT_I_DO_CONTENT } from "../../../../pages/what-i-do";
 import { clickHandledByApp, renderExploreAt } from "./helpers";
 
 const themeColor = () =>
@@ -41,10 +42,13 @@ describe("Explore", () => {
 
     it("shows Sublabels on What I do and Chat with me only", async () => {
       await renderExploreAt("/explore");
+      // The What I do content loads on demand: its count comes a moment after the Panel.
+      const count = WHAT_I_DO_CONTENT.takeovers.length;
+      await screen.findByText(new RegExp(`^${count} Takeovers?$`));
       const items = screen.getAllByRole("listitem").map((item) => item.textContent);
       expect(items).toEqual([
         "About",
-        "What I do36 Takeovers",
+        `What I do${count} Takeovers`,
         "Skills",
         "Chat with meAI agent trained on my data",
         "Contact",
@@ -102,7 +106,7 @@ describe("Explore", () => {
 
     it("shows no Sublabels", async () => {
       await renderExploreAt("/skills");
-      expect(screen.queryByText("36 Takeovers")).not.toBeInTheDocument();
+      expect(screen.queryByText(/^\d+ Takeovers?$/)).not.toBeInTheDocument();
       expect(screen.queryByText("AI agent trained on my data")).not.toBeInTheDocument();
     });
 

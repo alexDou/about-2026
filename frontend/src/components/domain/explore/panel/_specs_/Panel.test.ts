@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { enMessages, intlWrapper } from "../../../../../i18n";
+import { intlWrapper } from "../../../../../i18n";
 import { DEFAULT_EXPLORE, PANEL_IDS } from "../../../../../hooks/use-route";
 import { entering$, go, reset } from "../../motion";
-import { SUBLABEL_BY_PANEL } from "../config";
+import { WHAT_I_DO_CONTENT } from "../../../../../pages/what-i-do";
 import { Panel } from "../Panel.tsrx";
+
+const TAKEOVERS = new RegExp(`^${WHAT_I_DO_CONTENT.takeovers.length} Takeovers?$`);
 
 const noop = () => {};
 const wrapper = intlWrapper();
@@ -65,14 +67,14 @@ describe("Panel", () => {
     expect(entering$.get()).toBe(false);
   });
 
-  it("shows a Sublabel where its message exists, outside the link", () => {
+  it("shows a Sublabel where its message exists, outside the link", async () => {
     render(Panel, {
       props: { panel: "whatIDo", href: "/what-i-do", onClick: noop },
       wrapper,
     });
-    expect(screen.getByText("36 Takeovers")).toBeInTheDocument();
+    const sublabel = await screen.findByText(TAKEOVERS);
     expect(screen.getByRole("link")).toHaveAccessibleName("What I do");
-    expect(screen.getByRole("link")).not.toContainElement(screen.getByText("36 Takeovers"));
+    expect(screen.getByRole("link")).not.toContainElement(sublabel);
   });
 
   it("shows no Sublabel where there is no message", () => {
@@ -89,16 +91,5 @@ describe("Panel", () => {
       wrapper: intlWrapper({ "explore.panel.chatWithMe.sublabel": "KI-Agent" }),
     });
     expect(screen.getByText("KI-Agent")).toBeInTheDocument();
-  });
-});
-
-describe("Sublabel messages", () => {
-  it("exist exactly for the Panels that list one", () => {
-    const withMessage = PANEL_IDS.filter(
-      (panel) => `explore.panel.${panel}.sublabel` in enMessages,
-    );
-    expect(withMessage).toEqual(
-      PANEL_IDS.filter((panel) => SUBLABEL_BY_PANEL[panel] !== undefined),
-    );
   });
 });

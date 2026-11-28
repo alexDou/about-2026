@@ -23,25 +23,11 @@
   justify-items: center;
 }
 
-/* The middle row, also on the phone, where there is no dots row (the Sublabel takes the last one). */
-.panel__title {
-  grid-row: 2;
-  display: block;
-  /* The trailing letter-space would pull the word off-centre. */
-  padding: 0 0 0 0.2em;
-  color: inherit;
-  font-size: 1rem;
-  font-weight: 300;
-  letter-spacing: 0.2em;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-/* A row of dots, the Panel's width inset 2% each side, `--label-gap-top` (tokens.css) above the title. */
-.panel__content::before,
-.panel__title::before {
+/*
+ * A row of dots, the Panel's width inset 2% each side, `--label-gap-top` (tokens.css) above the title.
+ * On the phone the PanelLabel draws its own dots instead.
+ */
+.panel__content::before {
   height: var(--dots-size);
   background-image: radial-gradient(
     circle,
@@ -66,7 +52,8 @@
     opacity 0.2s linear;
 }
 
-.panel__content:has(.panel__title:hover, .panel__title:focus-visible)::before {
+/* The title is the only link in the content. */
+.panel__content:has(a:hover, a:focus-visible)::before {
   opacity: 1;
   transform: translateX(0);
   animation: drift 2s linear infinite;
@@ -78,16 +65,9 @@
   }
 }
 
-/*
- * Phone: as in the pen, the dots stand at the Panel's left border, before the title, on the
- * title's height. The title becomes three columns, `1fr auto 1fr`: the text stays centred in the
- * middle one, and the dots (the first grid item) fill the first one, from 4% in to a gap before the
- * text, so they are as long as the space allows. The whole row is the link.
- */
+/* Phone: no dots row; the PanelLabel draws its own dots, before the title. */
 @media (width < 840px) {
   .panel {
-    --dots-side-gap: 1rem;
-
     padding-bottom: 0;
   }
 
@@ -98,48 +78,14 @@
   .panel__content::before {
     content: none;
   }
-
-  .panel__title {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-
-  .panel__title::before {
-    content: "";
-    align-self: center;
-    width: 40%;
-    margin: 0 var(--dots-side-gap) 0 calc(4cqw - 0.2em);
-    opacity: 0;
-    transform: translateX(-100%);
-    transition:
-      transform 0.2s linear,
-      opacity 0.2s linear;
-  }
-
-  .panel__title:hover::before,
-  .panel__title:focus-visible::before {
-    opacity: 1;
-    transform: translateX(0);
-    animation: drift 2s linear infinite;
-  }
-}
-
-/* A small phone: the row is too short for dots worth showing, so there are none. */
-@media (width <= 440px) {
-  .panel__title::before {
-    content: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel__content::before,
-  .panel__title::before {
+  .panel__content::before {
     transition: none;
   }
 
-  .panel__content:has(.panel__title:hover, .panel__title:focus-visible)::before,
-  .panel__title:hover::before,
-  .panel__title:focus-visible::before {
+  .panel__content:has(a:hover, a:focus-visible)::before {
     animation: none;
   }
 }

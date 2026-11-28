@@ -1,9 +1,9 @@
 import type { OctaneNode } from "octane";
 import type { ViewTransitionOptions } from "@tanstack/router-core";
-import type { EXPLORE_KIND, EXPLORE_PATH, PANEL_IDS, PANEL_PATHS } from "./config";
+import type { EXPLORE_KIND, EXPLORE_PATH, PANELS, PANEL_PATHS } from "./config";
 
 /** One of Explore's five Panels. */
-export type PanelId = (typeof PANEL_IDS)[number];
+export type PanelId = (typeof PANELS)[keyof typeof PANELS];
 
 /** Explore with no Panel open, or with one Expanded panel. */
 export type ExploreState =

@@ -14,7 +14,7 @@ Feature: Default Explore look
 
   Scenario: Only What I do and Chat with me have a Sublabel
     When I open "/explore"
-    Then the Sublabels read "36 Takeovers" and "AI agent trained on my data"
+    Then the Sublabels read the Takeover count and "AI agent trained on my data"
     And the Sublabels are not links
 
   Scenario: Desktop shows equal-width full-height columns

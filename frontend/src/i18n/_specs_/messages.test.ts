@@ -23,7 +23,7 @@ const EN_FILES: ReadonlyArray<{ area: string; messages: Record<string, unknown> 
 function format(
   messages: Record<string, unknown>,
   id: string,
-  values: Record<string, string> = {},
+  values: Record<string, string | number> = {},
 ) {
   const intl = createIntl({
     locale: "en",
@@ -37,14 +37,15 @@ function format(
 }
 
 /**
- * A placeholder for each argument a message takes, so that a message with arguments still formats.
- * Only plain arguments (`{name}`) count: no message uses plurals or selects yet.
+ * A placeholder for each argument a message takes, so that a message with arguments still formats:
+ * the name for a plain argument (`{name}`), a number for a plural (`{count, plural, …}`). No message
+ * uses selects yet.
  */
-function placeholders(message: unknown[]): Record<string, string> {
-  const names = (message as { type: number; value: string }[])
-    .filter((element) => element.type === 1)
-    .map((element) => element.value);
-  return Object.fromEntries(names.map((name) => [name, name]));
+function placeholders(message: unknown[]): Record<string, string | number> {
+  const elements = message as { type: number; value: string }[];
+  const plain = elements.filter((el) => el.type === 1).map((el) => [el.value, el.value]);
+  const plurals = elements.filter((el) => el.type === 6).map((el) => [el.value, 2]);
+  return Object.fromEntries([...plain, ...plurals]);
 }
 
 /** The ids whose message is not a FormatJS AST that formats cleanly, in file order. */
@@ -120,16 +121,26 @@ describe("English messages", () => {
     const sublabels = Object.fromEntries(
       PANEL_IDS.map((panel) => {
         const id = `explore.panel.${panel}.sublabel`;
-        return [panel, id in enMessages ? en(id) : undefined];
+        return [panel, id in enMessages ? format(enMessages, id, { count: 3 }) : undefined];
       }),
     );
     expect(sublabels).toEqual({
       about: undefined,
-      whatIDo: "36 Takeovers",
+      whatIDo: "3 Takeovers",
       skills: undefined,
       chatWithMe: "AI agent trained on my data",
       contact: undefined,
     });
+  });
+
+  it("count the Takeovers in the What I do Sublabel, in the singular for one", () => {
+    const id = "explore.panel.whatIDo.sublabel";
+    expect([0, 1, 2, 36].map((count) => format(enMessages, id, { count }))).toEqual([
+      "0 Takeovers",
+      "1 Takeover",
+      "2 Takeovers",
+      "36 Takeovers",
+    ]);
   });
 
   it("label the logo and the status badge on the Landing", () => {

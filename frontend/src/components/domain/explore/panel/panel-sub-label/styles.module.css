@@ -2,7 +2,7 @@
  * Hangs under the title, in the row below it (see Panel), centred: the title stays centred on
  * both axes. Wraps within the Panel (`cqw`: the Panel is its size container).
  */
-.sublabel {
+.panel-sub-label {
   grid-row: 3;
   align-self: start;
   justify-self: center;

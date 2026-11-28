@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { Given, Then, When } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
 import type { Locator } from "@playwright/test";
@@ -9,6 +10,15 @@ const title = (world: PortfolioWorld, name: string): Locator =>
 const panel = (world: PortfolioWorld, name: string): Locator =>
   title(world, name).locator("xpath=ancestor::li");
 const panels = (world: PortfolioWorld): Locator => world.page.getByRole("listitem");
+
+/** The Takeovers in the content: one title message each, in the What I do message file. */
+const TAKEOVER_TITLE = /^what-i-do\.takeover\.[^.]+\.title$/;
+const takeoverCount = async (): Promise<number> => {
+  const messages = JSON.parse(
+    await readFile(new URL("../../src/i18n/en/what-i-do.json", import.meta.url), "utf8"),
+  ) as Record<string, unknown>;
+  return Object.keys(messages).filter((id) => TAKEOVER_TITLE.test(id)).length;
+};
 
 const boxes = async (locator: Locator) =>
   Promise.all((await locator.all()).map((item) => item.boundingBox()));
@@ -49,9 +59,13 @@ Then(
 );
 
 Then(
-  "the Sublabels read {string} and {string}",
-  async function (this: PortfolioWorld, first: string, second: string) {
-    await expect(this.page.locator("p")).toHaveText([first, second]);
+  "the Sublabels read the Takeover count and {string}",
+  async function (this: PortfolioWorld, second: string) {
+    const takeovers = await takeoverCount();
+    await expect(this.page.locator("p")).toHaveText([
+      `${takeovers} ${takeovers === 1 ? "Takeover" : "Takeovers"}`,
+      second,
+    ]);
   },
 );
 
