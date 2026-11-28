@@ -37,6 +37,14 @@ describe("WhatIDoPage", () => {
     expect(heading.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  it("shows every Takeover of the content as one card, under the control row", () => {
+    render(WhatIDoPage, { props: {}, wrapper: intlWrapper() });
+    const cards = screen.getByRole("list");
+    expect(cards.children).toHaveLength(WHAT_I_DO_CONTENT.takeovers.length);
+    const copy = screen.getByRole("button", { name: "Copy takeovers" });
+    expect(copy.compareDocumentPosition(cards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("copies every Takeover of the content: its six groups, a line per title", async () => {
     render(WhatIDoPage, { props: {}, wrapper: intlWrapper() });
     await act(async () => {

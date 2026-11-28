@@ -1,0 +1,15 @@
+/*
+ * Columns of one card's width, centred; a screen narrower than a card gives it the full width.
+ * Cards keep their own height (`start`), so a card that grows leaves the one beside it as it is,
+ * and its row grows with it.
+ */
+.takeover-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, min(400px, 100%));
+  justify-content: center;
+  align-items: start;
+  gap: var(--element-distance-standard);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

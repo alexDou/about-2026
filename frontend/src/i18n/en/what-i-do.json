@@ -1,14 +1,14 @@
 {
+  "what-i-do.benefits": [
+    {
+      "type": 0,
+      "value": "Benefits"
+    }
+  ],
   "what-i-do.copied": [
     {
       "type": 0,
       "value": "Copied"
-    }
-  ],
-  "what-i-do.copyBenefits": [
-    {
-      "type": 0,
-      "value": "Benefits"
     }
   ],
   "what-i-do.copyTakeovers": [

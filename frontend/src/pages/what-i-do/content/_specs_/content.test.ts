@@ -31,16 +31,19 @@ function referencedIds(value: unknown): string[] {
   return [];
 }
 
-/** The messages the Copy takeovers button reads itself: the content does not refer to them. */
-const COPY_CONTROL_IDS = new Set([
+/**
+ * The messages the components read themselves (Copy takeovers, the cards' "Benefits"): the
+ * content does not refer to them.
+ */
+const COMPONENT_MESSAGE_IDS = new Set([
+  "what-i-do.benefits",
   "what-i-do.copied",
-  "what-i-do.copyBenefits",
   "what-i-do.copyTakeovers",
 ]);
 
 /** The `what-i-do.*` messages in the file that are the content's: it reads all of them. */
 const WHAT_I_DO_IDS = Object.keys(enMessages).filter(
-  (id) => id.startsWith("what-i-do.") && !COPY_CONTROL_IDS.has(id),
+  (id) => id.startsWith("what-i-do.") && !COMPONENT_MESSAGE_IDS.has(id),
 );
 
 const { groups, takeovers } = WHAT_I_DO_CONTENT;

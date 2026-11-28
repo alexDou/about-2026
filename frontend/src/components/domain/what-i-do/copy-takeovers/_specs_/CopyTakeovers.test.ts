@@ -56,7 +56,7 @@ describe("CopyTakeovers", () => {
   });
 
   it("copies every Takeover as structured text, by group, in the Visitor's language", async () => {
-    renderCopy({ "what-i-do.copyBenefits": "Vorteile" });
+    renderCopy({ "what-i-do.benefits": "Vorteile" });
     await click();
     expect(writeText).toHaveBeenCalledTimes(1);
     const lines = writeText.mock.calls[0]![0].split("\n");

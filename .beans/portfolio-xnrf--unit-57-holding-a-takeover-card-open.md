@@ -3,10 +3,11 @@
 title: 'Unit 5.7: Holding a Takeover card open'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-24T13:52:15Z
+updated_at: 2026-11-28T20:08:32Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-lo13
@@ -32,3 +33,8 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 ## Blocked by
 
 - portfolio-lo13 (Unit 5.6: Takeover cards that flip on hover)
+
+## Notes from 5.6
+
+- The hidden face is not `inert` yet: both faces are in the accessibility tree and the back's text can be selected while the front shows. The prototype makes the hidden face `inert`; that goes with the role switching here.
+- Hover sets the `takeover-card--open` class at once and CSS waits the 120ms before the turn, so anything tied to the open state (the role) changes 120ms before the card visibly turns.

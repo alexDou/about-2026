@@ -14,7 +14,7 @@ export function CopyTakeovers({ groups, takeovers }: CopyTakeoversProps) @{
     getText={() =>
       buildTakeoversText(groups, takeovers, {
         message: (id) => intl.formatMessage({ id }),
-        benefits: intl.formatMessage({ id: "what-i-do.copyBenefits" }),
+        benefits: intl.formatMessage({ id: "what-i-do.benefits" }),
       })
     }
   />;
