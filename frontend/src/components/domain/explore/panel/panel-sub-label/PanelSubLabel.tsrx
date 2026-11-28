@@ -12,6 +12,5 @@ export function PanelSubLabel({ panel }: PanelSubLabelProps) {
   if (!id) return null;
   // oxlint-disable-next-line react-hooks/rules-of-hooks -- Octane gives each call site its own slot: a hook may follow an early return.
   const { subLabel } = useSublabel(panel, id);
-  if (!subLabel) return null;
   return <p class={styles["panel-sub-label"]}>{subLabel}</p>;
 }
