@@ -80,6 +80,10 @@ Syntax: https://tsrx.dev/features.
 - Other chunks reach domain code through the domain's `index.ts`.
 - The global `hooks/` and `utils/` hold domain-agnostic or app-wide code only: `useAnimationFrame`, `useEscapeKey`, `useIntl`, and `useRoute`, because navigation is site-wide even though it names the Panels and Explore state.
 
+## Import paths
+
+- `@/` is `src/` (tsconfig `paths`, rspack and vitest `alias`; `tools/import-cycles.ts` follows it). Use it where a relative path would climb three levels or more (`@/hooks/use-intl`, not `../../../hooks/use-intl`). Files of the same chunk and its neighbours stay relative.
+
 ## Imports form no cycles
 
 - The import graph is acyclic. Type-only imports and re-exports count.

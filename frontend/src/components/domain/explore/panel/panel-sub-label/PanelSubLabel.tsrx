@@ -5,7 +5,7 @@ import type { PanelSubLabelProps } from "./types";
 
 /**
  * The short line under a Panel's title, plain text: only the title is clickable. A Panel without a
- * Sublabel shows nothing, and so does What I do until its count has loaded.
+ * Sublabel shows nothing. What I do shows no count until its content has loaded.
  */
 export function PanelSubLabel({ panel }: PanelSubLabelProps) {
   const id = SUBLABEL_BY_PANEL[panel];

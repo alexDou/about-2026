@@ -16,7 +16,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "jsxImportSource": "octane"
+    "jsxImportSource": "octane",
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src", "e2e", "tools", "rspack.config.ts", "vitest.config.ts", "cucumber.mjs"],
   "tsrx": {

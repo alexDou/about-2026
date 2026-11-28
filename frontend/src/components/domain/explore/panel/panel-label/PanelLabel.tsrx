@@ -1,4 +1,4 @@
-import { useIntl } from "../../../../../hooks/use-intl";
+import { useIntl } from "@/hooks/use-intl";
 import { TITLE_BY_PANEL } from "../../config";
 import styles from "./styles.module.css";
 import type { PanelLabelProps } from "./types";

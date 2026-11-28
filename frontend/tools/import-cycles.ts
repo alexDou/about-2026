@@ -6,8 +6,11 @@ import { dirname, join, relative, resolve } from "node:path";
 
 const SOURCE_EXTENSIONS = [".ts", ".tsrx", ".tsx", ".mts", ".js", ".mjs"];
 
-/** The relative specifiers of every import, re-export and dynamic import, comments ignored. */
-function relativeSpecifiers(source: string): string[] {
+/** The alias for `src/` (tsconfig `paths`, rspack and vitest `alias`). */
+const SRC_ALIAS = "@/";
+
+/** The local specifiers (relative or `@/`) of every import, re-export and dynamic import, comments ignored. */
+function localSpecifiers(source: string): string[] {
   const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   const patterns = [
     /\bfrom\s*["']([^"']+)["']/g,
@@ -16,7 +19,7 @@ function relativeSpecifiers(source: string): string[] {
   ];
   return patterns
     .flatMap((pattern) => [...code.matchAll(pattern)].map((match) => match[1] ?? ""))
-    .filter((specifier) => specifier.startsWith(".") || specifier.startsWith(".."));
+    .filter((specifier) => specifier.startsWith(".") || specifier.startsWith(SRC_ALIAS));
 }
 
 function isFile(path: string): boolean {
@@ -27,9 +30,11 @@ function isFile(path: string): boolean {
   }
 }
 
-/** The source file a relative specifier names: as written, with an extension, or a folder's index. */
-function resolveSpecifier(fromFile: string, specifier: string): string | undefined {
-  const base = resolve(dirname(fromFile), specifier);
+/** The source file a local specifier names: as written, with an extension, or a folder's index. */
+function resolveSpecifier(root: string, fromFile: string, specifier: string): string | undefined {
+  const base = specifier.startsWith(SRC_ALIAS)
+    ? resolve(root, "src", specifier.slice(SRC_ALIAS.length))
+    : resolve(dirname(fromFile), specifier);
   const candidates = [
     base,
     ...SOURCE_EXTENSIONS.map((ext) => base + ext),
@@ -94,8 +99,8 @@ export function findImportCycles(root: string, dirs: readonly string[]): string[
   const graph = new Map(
     files.map((file) => [
       file,
-      relativeSpecifiers(readFileSync(file, "utf8"))
-        .map((specifier) => resolveSpecifier(file, specifier))
+      localSpecifiers(readFileSync(file, "utf8"))
+        .map((specifier) => resolveSpecifier(root, file, specifier))
         .filter((target): target is string => target !== undefined),
     ]),
   );

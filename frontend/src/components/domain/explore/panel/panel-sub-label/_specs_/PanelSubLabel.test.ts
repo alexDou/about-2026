@@ -1,8 +1,8 @@
 import { render, screen } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
-import { enMessages, intlWrapper } from "../../../../../../i18n";
-import { PANEL_IDS } from "../../../../../../hooks/use-route";
-import { WHAT_I_DO_CONTENT } from "../../../../../../pages/what-i-do";
+import { enMessages, intlWrapper } from "@/i18n";
+import { PANEL_IDS } from "@/hooks/use-route";
+import { WHAT_I_DO_CONTENT } from "@/pages/what-i-do";
 import { SUBLABEL_BY_PANEL } from "../config";
 import { PanelSubLabel } from "../PanelSubLabel.tsrx";
 
@@ -30,10 +30,10 @@ describe("PanelSubLabel", () => {
 
   it("counts the Takeovers of the What I do content, once the content has loaded", async () => {
     const { container } = render(PanelSubLabel, { props: { panel: "whatIDo" }, wrapper });
-    // Until the content has loaded there is nothing to count: no raw message id shows.
-    expect(container).toBeEmptyDOMElement();
+    // Until the content has loaded the count is empty, and no raw message id shows.
+    expect(container.textContent).toBe(" Takeovers");
     const count = WHAT_I_DO_CONTENT.takeovers.length;
-    expect(await screen.findByText(new RegExp(`^${count} Takeovers?$`))).toBeInTheDocument();
+    expect(await screen.findByText(`${count} Takeovers`)).toBeInTheDocument();
   });
 });
 

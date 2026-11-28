@@ -55,6 +55,16 @@ describe("findImportCycles", () => {
     ]);
   });
 
+  it("follows the @/ alias to src, from any depth", () => {
+    const dir = tree({
+      "src/hooks/useX/useX.ts": 'import { helper } from "@/utils";\nexport const useX = 1;\n',
+      "src/utils/index.ts": 'import { useX } from "@/hooks/useX/useX";\nexport const helper = 1;\n',
+    });
+    expect(findImportCycles(dir, ["src"])).toEqual([
+      ["src/hooks/useX/useX.ts", "src/utils/index.ts"],
+    ]);
+  });
+
   it("ignores imports inside comments", () => {
     const dir = tree({
       "src/a.ts": '// import { b } from "./b";\n/* import "./b"; */\nexport const a = 1;\n',

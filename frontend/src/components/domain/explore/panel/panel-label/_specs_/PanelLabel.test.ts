@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { describe, expect, it, vi } from "vitest";
-import { intlWrapper } from "../../../../../../i18n";
+import { intlWrapper } from "@/i18n";
 import { PanelLabel } from "../PanelLabel.tsrx";
 
 const wrapper = intlWrapper();

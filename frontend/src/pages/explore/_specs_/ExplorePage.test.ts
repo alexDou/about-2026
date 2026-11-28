@@ -27,7 +27,7 @@ describe("ExplorePage", () => {
   it("counts the Takeovers of the What I do content in its Sublabel", async () => {
     await renderAt("/explore");
     const count = WHAT_I_DO_CONTENT.takeovers.length;
-    const label = new RegExp(`^${count} Takeovers?$`);
+    const label = `${count} Takeovers`;
     expect(await within(screen.getByRole("main")).findByText(label)).toBeInTheDocument();
   });
 

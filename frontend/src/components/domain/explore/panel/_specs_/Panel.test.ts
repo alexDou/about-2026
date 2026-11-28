@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { intlWrapper } from "../../../../../i18n";
-import { DEFAULT_EXPLORE, PANEL_IDS } from "../../../../../hooks/use-route";
+import { intlWrapper } from "@/i18n";
+import { DEFAULT_EXPLORE, PANEL_IDS } from "@/hooks/use-route";
 import { entering$, go, reset } from "../../motion";
-import { WHAT_I_DO_CONTENT } from "../../../../../pages/what-i-do";
+import { WHAT_I_DO_CONTENT } from "@/pages/what-i-do";
 import { Panel } from "../Panel.tsrx";
 
-const TAKEOVERS = new RegExp(`^${WHAT_I_DO_CONTENT.takeovers.length} Takeovers?$`);
+const TAKEOVERS = `${WHAT_I_DO_CONTENT.takeovers.length} Takeovers`;
 
 const noop = () => {};
 const wrapper = intlWrapper();

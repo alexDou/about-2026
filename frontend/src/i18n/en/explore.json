@@ -75,34 +75,12 @@
   ],
   "explore.panel.whatIDo.sublabel": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Takeover"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Takeovers"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " Takeovers"
     }
   ],
   "explore.panel.whatIDo.title": [

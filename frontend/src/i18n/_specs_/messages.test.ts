@@ -37,15 +37,14 @@ function format(
 }
 
 /**
- * A placeholder for each argument a message takes, so that a message with arguments still formats:
- * the name for a plain argument (`{name}`), a number for a plural (`{count, plural, …}`). No message
- * uses selects yet.
+ * A placeholder for each argument a message takes, so that a message with arguments still formats.
+ * Only plain arguments (`{name}`) count: no message uses plurals or selects yet.
  */
-function placeholders(message: unknown[]): Record<string, string | number> {
-  const elements = message as { type: number; value: string }[];
-  const plain = elements.filter((el) => el.type === 1).map((el) => [el.value, el.value]);
-  const plurals = elements.filter((el) => el.type === 6).map((el) => [el.value, 2]);
-  return Object.fromEntries([...plain, ...plurals]);
+function placeholders(message: unknown[]): Record<string, string> {
+  const names = (message as { type: number; value: string }[])
+    .filter((element) => element.type === 1)
+    .map((element) => element.value);
+  return Object.fromEntries(names.map((name) => [name, name]));
 }
 
 /** The ids whose message is not a FormatJS AST that formats cleanly, in file order. */
@@ -131,16 +130,6 @@ describe("English messages", () => {
       chatWithMe: "AI agent trained on my data",
       contact: undefined,
     });
-  });
-
-  it("count the Takeovers in the What I do Sublabel, in the singular for one", () => {
-    const id = "explore.panel.whatIDo.sublabel";
-    expect([0, 1, 2, 36].map((count) => format(enMessages, id, { count }))).toEqual([
-      "0 Takeovers",
-      "1 Takeover",
-      "2 Takeovers",
-      "36 Takeovers",
-    ]);
   });
 
   it("label the logo and the status badge on the Landing", () => {

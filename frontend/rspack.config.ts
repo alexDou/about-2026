@@ -5,6 +5,7 @@ import {
   HtmlRspackPlugin,
   LightningCssMinimizerRspackPlugin,
 } from "@rspack/core";
+import { fileURLToPath } from "node:url";
 import { OxcMinifyRspackPlugin } from "./tools/oxc-minify-plugin.mjs";
 
 // Toolchain: Octane compiler (@tsrx/oxc) -> Oxc TS stripping (tools/oxc-loader.mjs) -> Rspack.
@@ -19,6 +20,8 @@ export default defineConfig((_env, argv) => {
       extensions: [".tsrx", ".ts", ".tsx", ".js"],
       // The message files are FormatJS ASTs already, so the bundle needs no ICU parser.
       alias: {
+        // `@/` is `src/`, so a deep import does not climb with `../`.
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
         "@formatjs/icu-messageformat-parser$": "@formatjs/icu-messageformat-parser/no-parser.js",
       },
     },

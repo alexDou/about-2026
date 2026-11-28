@@ -44,7 +44,7 @@ describe("Explore", () => {
       await renderExploreAt("/explore");
       // The What I do content loads on demand: its count comes a moment after the Panel.
       const count = WHAT_I_DO_CONTENT.takeovers.length;
-      await screen.findByText(new RegExp(`^${count} Takeovers?$`));
+      await screen.findByText(`${count} Takeovers`);
       const items = screen.getAllByRole("listitem").map((item) => item.textContent);
       expect(items).toEqual([
         "About",
@@ -106,7 +106,7 @@ describe("Explore", () => {
 
     it("shows no Sublabels", async () => {
       await renderExploreAt("/skills");
-      expect(screen.queryByText(/^\d+ Takeovers?$/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/^\d+ Takeovers$/)).not.toBeInTheDocument();
       expect(screen.queryByText("AI agent trained on my data")).not.toBeInTheDocument();
     });
 

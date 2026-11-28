@@ -1,4 +1,4 @@
-import type { PanelId, RouteLink } from "../../../../hooks/use-route";
+import type { PanelId, RouteLink } from "@/hooks/use-route";
 
 export type PanelProps = {
   panel: PanelId;

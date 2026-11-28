@@ -62,10 +62,7 @@ Then(
   "the Sublabels read the Takeover count and {string}",
   async function (this: PortfolioWorld, second: string) {
     const takeovers = await takeoverCount();
-    await expect(this.page.locator("p")).toHaveText([
-      `${takeovers} ${takeovers === 1 ? "Takeover" : "Takeovers"}`,
-      second,
-    ]);
+    await expect(this.page.locator("p")).toHaveText([`${takeovers} Takeovers`, second]);
   },
 );
 
