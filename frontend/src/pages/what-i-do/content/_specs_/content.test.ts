@@ -31,8 +31,17 @@ function referencedIds(value: unknown): string[] {
   return [];
 }
 
-/** The `what-i-do.*` messages in the file: the content reads all of them, no component does yet. */
-const WHAT_I_DO_IDS = Object.keys(enMessages).filter((id) => id.startsWith("what-i-do."));
+/** The messages the Copy takeovers button reads itself: the content does not refer to them. */
+const COPY_CONTROL_IDS = new Set([
+  "what-i-do.copied",
+  "what-i-do.copyBenefits",
+  "what-i-do.copyTakeovers",
+]);
+
+/** The `what-i-do.*` messages in the file that are the content's: it reads all of them. */
+const WHAT_I_DO_IDS = Object.keys(enMessages).filter(
+  (id) => id.startsWith("what-i-do.") && !COPY_CONTROL_IDS.has(id),
+);
 
 const { groups, takeovers } = WHAT_I_DO_CONTENT;
 
