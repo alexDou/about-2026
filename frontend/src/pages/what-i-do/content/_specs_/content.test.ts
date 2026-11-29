@@ -41,6 +41,7 @@ const COMPONENT_MESSAGE_IDS = new Set([
   "what-i-do.copyTakeovers",
   "what-i-do.pin",
   "what-i-do.seeDetails",
+  "what-i-do.shuffle",
   "what-i-do.unpin",
 ]);
 

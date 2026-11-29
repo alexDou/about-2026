@@ -65,6 +65,12 @@
       "value": "See details"
     }
   ],
+  "what-i-do.shuffle": [
+    {
+      "type": 0,
+      "value": "Shuffle"
+    }
+  ],
   "what-i-do.takeover.accessibleResponsiveUis.description": [
     {
       "type": 0,

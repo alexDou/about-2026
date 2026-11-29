@@ -1,0 +1,26 @@
+/* As tall as the row's other control, with rounded ends, in the page's own colour. */
+.shuffle-button {
+  /* A bit darker than the page's own colour, for the hover. */
+  --shuffle-button-hover: color-mix(in srgb, var(--panel-what-i-do), black 12%);
+
+  height: var(--control-height);
+  padding: 0 1.25rem;
+  border: 1px solid var(--panel-about);
+  border-radius: 1.25rem;
+  background: var(--panel-what-i-do);
+  color: var(--text-on-light);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shuffle-button:hover {
+  background: var(--shuffle-button-hover);
+}
+
+.shuffle-button:focus-visible {
+  outline: 0.125rem solid var(--panel-about);
+  outline-offset: 0.125rem;
+}

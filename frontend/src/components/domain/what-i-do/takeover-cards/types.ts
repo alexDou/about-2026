@@ -20,6 +20,8 @@ export type TakeoverCardsTakeover = {
 export type TakeoverCardsProps = {
   /** Every Takeover group the Takeovers name. */
   groups: readonly TakeoverCardsGroup[];
-  /** The Takeovers, one card each; their order here does not matter. */
+  /** The Takeovers, one card each, in the order the cards show. */
   takeovers: readonly TakeoverCardsTakeover[];
+  /** Which deal of the cards this is: the cards of another deal are new ones, with their front up. */
+  deal: number;
 };

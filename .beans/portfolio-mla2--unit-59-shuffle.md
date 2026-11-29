@@ -1,12 +1,13 @@
 ---
 # portfolio-mla2
 title: 'Unit 5.9: Shuffle'
-status: todo
+status: completed
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-24T13:52:15Z
+updated_at: 2026-11-29T13:44:21Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-rg5l
@@ -23,13 +24,22 @@ Shuffle, on the left of the control row, deals a new random order and releases e
 
 ## Acceptance criteria
 
-- [ ] Tests written first and red, then green (TDD)
-- [ ] Shuffle changes the order and every card shows its front afterwards
-- [ ] The move is animated where View Transitions exist; instant otherwise and under reduced motion
-- [ ] "Shuffle" comes from the messages
-- [ ] `scripts/verify.sh` GREEN
+- [x] Tests written first and red, then green (TDD)
+- [x] Shuffle changes the order and every card shows its front afterwards
+- [x] The move is animated where View Transitions exist; instant otherwise and under reduced motion
+- [x] "Shuffle" comes from the messages
+- [x] `scripts/verify.sh` GREEN
 
 ## Blocked by
 
 - portfolio-rg5l (Unit 5.5: Copy takeovers)
 - portfolio-xnrf (Unit 5.7: Holding a Takeover card open)
+
+
+## Summary of Changes
+
+- New `TakeoverBoard` (domain/what-i-do/takeover-board/): owns the deal (a random order and a deal number), renders the control row (Shuffle left, Copy takeovers right) over the cards. The page now renders the heading and the board only.
+- Shuffle calls `startTransition` with a new deal. The cards are keyed by deal and Takeover, so a new deal remounts them: held cards come back with their front up. `reshuffled` never returns the current order. Two clicks before a render deal twice (the update reads the last deal).
+- Each card sits in an Octane `<ViewTransition>` named by its Takeover; the stylesheet gives the group animation 450ms and none under reduced motion. Checked in Chromium: the transition starts and moves the cards; with reduced motion no animation plays; without the API the order changes at once.
+- "Shuffle" is the message `what-i-do.shuffle`. `shuffled` moved from the cards to the board; `TakeoverCards` shows the order it is given.
+- Left as they are, for the Owner: the page still calls `useIntl` for its heading (before this bean); `CopyTakeovers` and `TakeoverCards` are now only used by the board and could sit inside its folder; `ShuffleButton` repeats `CopyButton`'s styling and could share a `ui/` button when Skills gets its Shuffle.

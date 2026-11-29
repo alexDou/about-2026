@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@octanejs/testing-library";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { intlWrapper } from "@/i18n";
 import type { MessageId } from "@/i18n";
 import { TakeoverCards } from "..";
@@ -13,6 +13,7 @@ const takeover = (id: string, group: "ai" | "backend") => ({
 });
 
 const PROPS: TakeoverCardsProps = {
+  deal: 0,
   groups: [
     { id: "ai", name: "what-i-do.group.ai.name" as MessageId },
     { id: "backend", name: "what-i-do.group.backend.name" as MessageId },
@@ -38,10 +39,6 @@ const renderCards = () => render(TakeoverCards, { props: PROPS, wrapper: intlWra
 
 const titles = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
 
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
 describe("TakeoverCards", () => {
   it("is one list with a card for every Takeover", () => {
     renderCards();
@@ -56,20 +53,9 @@ describe("TakeoverCards", () => {
     expect(screen.getAllByText("Backend")).toHaveLength(2);
   });
 
-  it("deals the cards in a random order when it opens", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0);
+  it("shows the cards in the order it is given", () => {
     renderCards();
-    expect(titles()).toEqual(["MCP servers", "RESTful APIs", "GraphQL APIs", "AI features"]);
-  });
-
-  it("deals another order on another opening", () => {
-    vi.spyOn(Math, "random").mockReturnValue(0);
-    const first = renderCards();
-    const dealt = titles();
-    first.unmount();
-    vi.spyOn(Math, "random").mockReturnValue(0.5);
-    renderCards();
-    expect(titles()).not.toEqual(dealt);
+    expect(titles()).toEqual(IN_ORDER);
   });
 });
 

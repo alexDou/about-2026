@@ -13,3 +13,22 @@
   padding: 0;
   list-style: none;
 }
+
+/*
+ * Shuffle moves every card to its new place as a View Transition, in 450ms (the pseudo-elements
+ * take their durations from here, not from the card: they belong to the document). The old and
+ * the new snapshot of a card are alike, so the default cross-fade shows no change in the card.
+ * Without the API the new order shows at once; reduced motion shows it at once as well.
+ */
+::view-transition-group(:global(.takeover-cards__card)) {
+  animation-duration: 450ms;
+  animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(:global(.takeover-cards__card)),
+  ::view-transition-old(:global(.takeover-cards__card)),
+  ::view-transition-new(:global(.takeover-cards__card)) {
+    animation: none;
+  }
+}

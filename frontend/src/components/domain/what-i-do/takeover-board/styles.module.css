@@ -1,0 +1,13 @@
+.takeover-board {
+  display: grid;
+  gap: var(--element-distance-standard);
+}
+
+/* Shuffle on the left, Copy takeovers on the right. */
+.takeover-board__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--element-distance-standard);
+  min-height: var(--control-height);
+}

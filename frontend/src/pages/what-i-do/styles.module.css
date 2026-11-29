@@ -6,12 +6,3 @@
   /* The room at the top clears the Expanded panel's close corner, which lies over the page. */
   padding: 4rem var(--element-distance-standard);
 }
-
-/* Copy takeovers on the right; the left is kept for Shuffle. */
-.what-i-do-page__header-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--element-distance-standard);
-  min-height: var(--control-height);
-}
