@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-29T14:04:30Z
+updated_at: 2026-11-29T14:25:12Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-rg5l
@@ -51,3 +51,6 @@ Shuffle, on the left of the control row, deals a new random order and releases e
 - New `ui/action-button` (`ActionButton`, `ACTION_BUTTON_PANELS`): the page-coloured control button. `CopyButton` (status + button) and `ShuffleButton` use it; `COPY_BUTTON_PANELS` is gone.
 - `CopyTakeovers` and `TakeoverCards` now sit inside `takeover-board/`, their only consumer.
 - The 450ms is the token `--shuffle-move` in `styles/tokens.css`.
+
+
+- The controls and the cards share one grid (`takeover-board`: centred columns, the controls over all of them, the cards a subgrid with its own row gap), so Shuffle and Copy takeovers end at the cards' edges, not the page's.
