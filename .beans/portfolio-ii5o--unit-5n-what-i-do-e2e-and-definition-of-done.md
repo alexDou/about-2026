@@ -3,10 +3,11 @@
 title: 'Unit 5.N: What I do E2E and Definition of Done'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-24T13:52:15Z
+updated_at: 2026-11-29T13:27:08Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-n5js
@@ -28,6 +29,7 @@ The whole What I do feature in one Cucumber + Playwright pass on the frontend bu
 - [ ] A Visitor sees every Takeover as a card, with its group name and title
 - [ ] Hover shows a card's back on desktop; leaving shows the front
 - [ ] The pin holds a card, the unpin releases it
+- [ ] A mouse click and a tap are told apart in Safari (WebKit): the click has no pointer type there, so the last pointerdown decides (moved from 5.7, checked in Chromium and Firefox only)
 - [ ] Tab and Enter hold a card, Escape releases it and the panel stays open; Escape with no held card closes the panel
 - [ ] On a touch screen, "See details" shows and a tap holds a card; the unpin releases it
 - [ ] Shuffle changes the order and releases every held card

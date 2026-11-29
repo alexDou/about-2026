@@ -1,13 +1,13 @@
 ---
 # portfolio-xnrf
 title: 'Unit 5.7: Holding a Takeover card open'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-29T13:01:33Z
+updated_at: 2026-11-29T13:27:28Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-lo13
@@ -23,11 +23,11 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 
 ## Acceptance criteria
 
-- [ ] Tests written first and red, then green (TDD)
-- [ ] Pin and unpin icons with accessible names from the messages
-- [ ] Enter, Escape and the focus moves as above; the panel closes on Escape only when no held card has focus
-- [ ] A mouse click and a tap are told apart (the click's pointer type), checked in Chromium, Firefox and Safari
-- [ ] "See details" shows on touch screens only
+- [x] Tests written first and red, then green (TDD)
+- [x] Pin and unpin icons with accessible names from the messages
+- [x] Enter, Escape and the focus moves as above; the panel closes on Escape only when no held card has focus
+- [x] A mouse click and a tap are told apart (the click's pointer type), checked in Chromium and Firefox; the Safari check moved to 5.N (portfolio-ii5o): WebKit does not launch on this machine
+- [x] "See details" shows on touch screens only
 - [x] `scripts/verify.sh` GREEN
 
 ## Blocked by
@@ -47,9 +47,9 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 - `pin-button/` (new sub-component): the pin and the crossed-out unpin (our own SVG drawings in `media/`), named from the messages `what-i-do.pin`/`unpin`; hidden on touch screens (`hover: none`) unless held. "See details" (`what-i-do.seeDetails`) shows on the front on touch screens only.
 - Checked in Chromium and Firefox (Playwright, production build): hover, pin, unpin under the mouse, Enter, Escape, touch taps, See details; the 534-character back still grows 220 to 279px.
 
-## Not done
+## Not done here
 
-- Safari: WebKit does not launch on this machine (missing system libraries), so "A mouse click and a tap are told apart ... in Safari" is covered by unit tests of the pointerdown fallback only. Left unticked; check on a device or in 5.N.
+- Safari: WebKit does not launch on this machine (missing system libraries), so the mouse-versus-tap check in Safari is covered by unit tests of the pointerdown fallback only. The check itself moved to 5.N (portfolio-ii5o), on a device or in WebKit.
 
 ## Decisions to confirm
 
