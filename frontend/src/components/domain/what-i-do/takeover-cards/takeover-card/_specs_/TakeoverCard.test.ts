@@ -177,15 +177,15 @@ describe("TakeoverCard", () => {
       expect(front()).not.toHaveAttribute("inert");
     });
 
-    it("shows the front after an unpin under a mouse that is still over the card", () => {
+    it("lets go of the hold only: a mouse still over the card keeps it open until it leaves", () => {
       renderCard(PLAIN);
       fireEvent.pointerEnter(card(), { pointerType: "mouse" });
       click(pinButton(), "mouse");
       click(unpinButton(), "mouse");
-      expect(card()).not.toHaveClass("takeover-card--open");
-      fireEvent.pointerLeave(card(), { pointerType: "mouse" });
-      fireEvent.pointerEnter(card(), { pointerType: "mouse" });
+      expect(pinButton()).toBeInTheDocument();
       expect(card()).toHaveClass("takeover-card--open");
+      fireEvent.pointerLeave(card(), { pointerType: "mouse" });
+      expect(card()).not.toHaveClass("takeover-card--open");
     });
 
     it("does nothing for a mouse click on its front", () => {

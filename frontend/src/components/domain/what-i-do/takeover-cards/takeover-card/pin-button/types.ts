@@ -5,6 +5,6 @@ export type PinButtonProps = {
   onClick: () => void;
   /** Called by a key pressed on the button. */
   onKeyDown: (event: KeyboardEvent) => void;
-  /** Gets the button element when it mounts, and null when it goes. */
-  buttonRef: (button: HTMLButtonElement | null) => void;
+  /** Holds the button element while it is mounted. */
+  buttonRef: { current: HTMLButtonElement | null };
 };

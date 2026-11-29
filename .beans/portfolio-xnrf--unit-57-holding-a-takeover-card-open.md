@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-29T12:39:30Z
+updated_at: 2026-11-29T13:01:33Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-lo13
@@ -41,8 +41,9 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 
 ## Summary of Changes
 
-- `takeover-card/`: a card is held by the pin (mouse), Enter on its front (focus moves to the unpin, `focus()` after the commit) or a tap/pen/assistive click on its front. The unpin, or Escape on the focused unpin, lets it go, returns the focus to the front and stops the key there, so the Expanded panel stays open; any other Escape reaches the panel. While held the front has no `role`/`tabindex` and is `inert`; the back is `inert` unless the card is open (hover or held). A mouse click on the front does nothing; an unpin under a still-hovering mouse shows the front until the pointer leaves and returns. Held Enter does not click the unpin by repeating.
+- `takeover-card/`: a card is held by the pin (mouse), Enter on its front (focus moves to the unpin, `focus()` after the commit) or a tap/pen/assistive click on its front. The unpin, or Escape on the focused unpin, lets it go, returns the focus to the front and stops the key there, so the Expanded panel stays open; any other Escape reaches the panel. While held the front has no `role`/`tabindex` and is `inert`; the back is `inert` unless the card is open (hover or held). A mouse click on the front does nothing. The unpin only lets go of the hold: under a still-hovering mouse the card stays open until the pointer leaves. Held Enter does not click the unpin by repeating.
 - Mouse versus tap: `utils.ts` `clickPointerType` takes the click's own `pointerType`, else (no such field, Safari) the last pointerdown's, else none when `detail` is 0.
+- `hooks/use-card-state/`: the card's state as a hook (`cardIsOpen`, `cardIsHeld`, `hoverCard`, `unhoverCard`, `holdCard`, `holdCardByKeyboard`, `releaseCard`, and the `frontRef`/`pinRef` the focus lands on). The pointer-type reading of a click stays in the card.
 - `pin-button/` (new sub-component): the pin and the crossed-out unpin (our own SVG drawings in `media/`), named from the messages `what-i-do.pin`/`unpin`; hidden on touch screens (`hover: none`) unless held. "See details" (`what-i-do.seeDetails`) shows on the front on touch screens only.
 - Checked in Chromium and Firefox (Playwright, production build): hover, pin, unpin under the mouse, Enter, Escape, touch taps, See details; the 534-character back still grows 220 to 279px.
 
@@ -54,3 +55,4 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 
 - The front's role follows `held` (the bean's wording), not the open class, so on hover both faces stay in the accessibility tree until the mouse leaves.
 - Pen and a click with no pointer (screen reader) count as a tap; focus returns to the front after any unpin, mouse and touch too.
+- Decided with the Owner: the unpin does not flip the card; it only lets go of the hold, so the spec's "flips back on the unpin click" holds only while no mouse is over the card.

@@ -7,7 +7,7 @@ const MESSAGES = { "what-i-do.pin": "Pin", "what-i-do.unpin": "Unpin" };
 
 const renderButton = (held: boolean, onClick = () => {}) =>
   render(PinButton, {
-    props: { held, onClick, onKeyDown: () => {}, buttonRef: () => {} },
+    props: { held, onClick, onKeyDown: () => {}, buttonRef: { current: null } },
     wrapper: intlWrapper(MESSAGES),
   });
 

@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, useState } from "octane";
+import { useRef } from "octane";
 import { useIntl } from "@/hooks/use-intl";
 import { PinButton } from "./pin-button";
-import { FOCUS_TARGETS, POINTER_TYPES, TAKEOVER_CARD_TONES } from "./config";
+import { POINTER_TYPES, TAKEOVER_CARD_TONES } from "./config";
+import { useCardState } from "./hooks/use-card-state";
 import styles from "./styles.module.css";
-import type { FocusTarget, TakeoverCardProps } from "./types";
+import type { TakeoverCardProps } from "./types";
 import { clickPointerType } from "./utils";
 
 /**
@@ -24,71 +25,54 @@ export function TakeoverCard({
   benefits,
 }: TakeoverCardProps) @{
   const intl = useIntl();
-  const [hovered, setHovered] = useState(false);
-  const [held, setHeld] = useState(false);
-  const front = useRef<HTMLDivElement | null>(null);
-  const pin = useRef<HTMLButtonElement | null>(null);
+  const {
+    cardIsOpen,
+    cardIsHeld,
+    frontRef,
+    pinRef,
+    hoverCard,
+    unhoverCard,
+    holdCard,
+    holdCardByKeyboard,
+    releaseCard,
+  } = useCardState();
   // The pointer type of the last pointerdown, for a click that does not say its own (Safari).
   const lastPointerDown = useRef("");
-  // Where the focus goes once the card has changed: a hidden face cannot take it before.
-  const [focusNext, setFocusNext] = useState<FocusTarget | null>(null);
-
-  useLayoutEffect(() => {
-    if (focusNext === FOCUS_TARGETS.pin) pin.current?.focus();
-    if (focusNext === FOCUS_TARGETS.front) front.current?.focus();
-  });
-
-  function hold(focus: FocusTarget | null) {
-    setFocusNext(focus);
-    setHeld(true);
-  }
-
-  function release() {
-    setFocusNext(FOCUS_TARGETS.front);
-    setHeld(false);
-    // The mouse is still over the card, but the front shows until it leaves and comes back.
-    setHovered(false);
-  }
-
-  const open = hovered || held;
   // The front is a button reached with Tab until the card is held.
-  const frontRole = held ? undefined : "button";
+  const frontRole = cardIsHeld ? undefined : "button";
 
   <li
     class={[
       styles["takeover-card"],
       styles[`takeover-card--${TAKEOVER_CARD_TONES[group]}`],
-      open && styles["takeover-card--open"],
+      cardIsOpen && styles["takeover-card--open"],
     ]}
     onPointerEnter={(event: PointerEvent) => {
-      if (event.pointerType === POINTER_TYPES.mouse) setHovered(true);
+      if (event.pointerType === POINTER_TYPES.mouse) hoverCard();
     }}
     onPointerLeave={(event: PointerEvent) => {
-      if (event.pointerType === POINTER_TYPES.mouse) setHovered(false);
+      if (event.pointerType === POINTER_TYPES.mouse) unhoverCard();
     }}
   >
     /* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the role is dynamic: a button until the card is held, none after. */
     <div
       class={styles["takeover-card__front"]}
-      ref={front}
+      ref={frontRef}
       role={frontRole}
-      tabIndex={held ? undefined : 0}
-      inert={held}
+      tabIndex={cardIsHeld ? undefined : 0}
+      inert={cardIsHeld}
       onPointerDown={(event: PointerEvent) => {
         lastPointerDown.current = event.pointerType;
       }}
       onClick={(event: MouseEvent) => {
         // A mouse hovers, so a click of it does nothing; a tap, a pen or a screen reader holds.
-        const type = clickPointerType(
-          event as MouseEvent & { pointerType?: string },
-          lastPointerDown.current,
-        );
-        if (type !== POINTER_TYPES.mouse) hold(null);
+        const type = clickPointerType(event, lastPointerDown.current);
+        if (type !== POINTER_TYPES.mouse) holdCard();
       }}
       onKeyDown={(event: KeyboardEvent) => {
         if (event.key !== "Enter") return;
         event.preventDefault();
-        hold(FOCUS_TARGETS.pin);
+        holdCardByKeyboard();
       }}
     >
       <span class={styles["takeover-card__group"]}>{intl.formatMessage({ id: groupName })}</span>
@@ -97,22 +81,20 @@ export function TakeoverCard({
         {intl.formatMessage({ id: "what-i-do.seeDetails" })}
       </em>
     </div>
-    <div class={styles["takeover-card__back"]} inert={!open}>
+    <div class={styles["takeover-card__back"]} inert={!cardIsOpen}>
       <div class={styles["takeover-card__pin"]}>
         <PinButton
-          held={held}
-          onClick={() => (held ? release() : hold(null))}
+          held={cardIsHeld}
+          onClick={() => (cardIsHeld ? releaseCard() : holdCard())}
           onKeyDown={(event: KeyboardEvent) => {
             // Enter held down since the front repeats onto the unpin, and would click it at once.
             if (event.key === "Enter" && event.repeat) event.preventDefault();
-            if (event.key !== "Escape" || !held) return;
+            if (event.key !== "Escape" || !cardIsHeld) return;
             // Only a held card with focus: any other Escape reaches the Expanded panel.
             event.stopPropagation();
-            release();
+            releaseCard();
           }}
-          buttonRef={(button) => {
-            pin.current = button;
-          }}
+          buttonRef={pinRef}
         />
       </div>
       <div class={styles["takeover-card__body"]}>
