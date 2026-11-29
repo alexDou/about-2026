@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TAKEOVER_CARD_TONES } from "../config";
@@ -79,7 +79,9 @@ describe("TakeoverCard stylesheet", () => {
   });
 
   it("paints each face in its colours", () => {
-    expect(rule(".takeover-card__front")).toMatch(/background:\s*var\(--takeover-card-front\)/);
+    expect(rule(".takeover-card__front")).toMatch(
+      /background-color:\s*var\(--takeover-card-front\)/,
+    );
     expect(rule(".takeover-card__front")).toMatch(/color:\s*var\(--takeover-card-front-text\)/);
     expect(rule(".takeover-card__back")).toMatch(/background:\s*var\(--takeover-card-back\)/);
     expect(rule(".takeover-card__back")).toMatch(/color:\s*var\(--takeover-card-back-text\)/);
@@ -158,5 +160,63 @@ describe("TakeoverCard stylesheet", () => {
     expect(pin).toMatch(/position:\s*absolute/);
     expect(pin).toMatch(/top:/);
     expect(pin).toMatch(/right:/);
+  });
+
+  describe("group pictures", () => {
+    /** The picture each group's front carries, in the card's `media/`. */
+    const PICTURES = {
+      "system-design": { file: "system-design.svg", strength: 0.08 },
+      ai: { file: "ai.svg", strength: 0.08 },
+      frontend: { file: "frontend.svg", strength: 0.14 },
+      backend: { file: "backend.svg", strength: 0.07 },
+      "cloud-devops": { file: "cloud-devops.svg", strength: 0.07 },
+      rnd: { file: "rnd-teamwork.png", strength: 0.14 },
+    } as const;
+
+    it("has a picture for each group", () => {
+      expect(Object.keys(PICTURES).toSorted()).toEqual(
+        Object.values(TAKEOVER_CARD_TONES).toSorted(),
+      );
+    });
+
+    it.each(Object.entries(PICTURES))(
+      "lays the %s group's picture under the veil, at the strength the spec settles",
+      (tone, { file, strength }) => {
+        expect(existsSync(resolve(import.meta.dirname, "../media", file))).toBe(true);
+        // The veil is the first layer, so it covers the picture; the picture is the second.
+        expect(rule(`.takeover-card--${tone} .takeover-card__front`)).toMatch(
+          new RegExp(
+            `background-image:\\s*linear-gradient\\(var\\(--takeover-card-veil\\),\\s*var\\(--takeover-card-veil\\)\\),\\s*url\\(["']?\\./media/${file}["']?\\)`,
+          ),
+        );
+        const group = rule(`.takeover-card--${tone}`);
+        expect(Number(property(group, "--takeover-card-picture-strength"))).toBe(strength);
+      },
+    );
+
+    it("keeps nothing but the six pictures in media/", () => {
+      const files = Object.values(PICTURES).map(({ file }) => file);
+      expect(readdirSync(resolve(import.meta.dirname, "../media")).toSorted()).toEqual(
+        files.toSorted(),
+      );
+    });
+
+    it("paints the picture contained and centred inside the front's padding, under a veil of the group's colour", () => {
+      const front = rule(".takeover-card__front");
+      expect(front).toMatch(/background-size:[^;]*contain/);
+      expect(front).toMatch(/background-position:[^;]*center/);
+      expect(front).toMatch(/background-repeat:\s*no-repeat/);
+      expect(front).toMatch(/background-origin:[^;]*content-box/);
+      expect(front).toMatch(/background-color:\s*var\(--takeover-card-front\)/);
+      const veil = rule(".takeover-card");
+      expect(veil).toMatch(
+        /--takeover-card-veil:[^;]*color-mix\([^;]*var\(--takeover-card-front\) calc\(\(1 - var\(--takeover-card-picture-strength\)\) \* 100%\)/,
+      );
+    });
+
+    it("carries no picture on the back", () => {
+      expect(rule(".takeover-card__back")).not.toMatch(/url\(/);
+      expect(rule(".takeover-card__back")).not.toMatch(/background-image/);
+    });
   });
 });
