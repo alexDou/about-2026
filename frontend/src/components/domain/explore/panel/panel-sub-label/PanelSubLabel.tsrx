@@ -10,7 +10,6 @@ import type { PanelSubLabelProps } from "./types";
 export function PanelSubLabel({ panel }: PanelSubLabelProps) {
   const id = SUBLABEL_BY_PANEL[panel];
   if (!id) return null;
-  // oxlint-disable-next-line react-hooks/rules-of-hooks -- Octane gives each call site its own slot: a hook may follow an early return.
   const { subLabel } = useSublabel(panel, id);
   return <p class={styles["panel-sub-label"]}>{subLabel}</p>;
 }

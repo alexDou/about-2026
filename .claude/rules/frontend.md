@@ -21,6 +21,7 @@ Syntax: https://tsrx.dev/features.
 
 - Write `class`, not `className`.
 - Omit dependency arrays on built-in hooks. Write one only when you need exact control over when it reruns.
+- Octane has no rules of hooks (each call site has its own slot), so `react/hooks` is off in `.oxlintrc.json`: a hook may follow an early return without a disable comment. `react-hooks/exhaustive-deps` stays on, a separate rule, and still needs a disable comment where Octane infers the dependencies.
 - Test with `@octanejs/testing-library` (`render(Component, { props })`).
 - E2E contexts run with reduced motion, so Explore's entrance does not disturb measurements. A scenario about motion starts with `Given the visitor accepts motion`.
 - Document title: `index.html` carries the static site title, shown until JS runs and on every screen that sets none. A rendered `<title>` lands after it in `<head>` and never shows, so a screen sets the title through `useDocumentTitle`, which restores the previous title on cleanup.

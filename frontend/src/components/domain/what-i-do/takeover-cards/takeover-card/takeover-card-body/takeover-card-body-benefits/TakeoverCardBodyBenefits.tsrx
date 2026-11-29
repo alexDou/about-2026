@@ -6,7 +6,6 @@ import type { TakeoverCardBodyBenefitsProps } from "./types";
 export function TakeoverCardBodyBenefits({ benefits }: TakeoverCardBodyBenefitsProps) {
   if (!benefits) return null;
 
-  // oxlint-disable-next-line react-hooks/rules-of-hooks -- Octane gives each call site its own slot: a hook may follow an early return.
   const intl = useIntl();
 
   return (
