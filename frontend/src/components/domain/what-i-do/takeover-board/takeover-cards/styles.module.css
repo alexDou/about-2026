@@ -1,14 +1,14 @@
 /*
- * Columns of one card's width, centred; a screen narrower than a card gives it the full width.
+ * The cards sit on the columns of the board's grid (a subgrid over all of them, with the board's column gap; the row gap is its own).
  * Cards keep their own height (`start`), so a card that grows leaves the one beside it as it is,
  * and its row grows with it.
  */
 .takeover-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, min(400px, 100%));
-  justify-content: center;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
   align-items: start;
-  gap: var(--element-distance-standard);
+  row-gap: var(--element-distance-standard);
   margin: 0;
   padding: 0;
   list-style: none;

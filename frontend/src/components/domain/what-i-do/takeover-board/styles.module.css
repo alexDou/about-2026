@@ -1,10 +1,19 @@
+/*
+ * One grid for the controls and the cards: columns of one card's width, centred (a screen narrower
+ * than a card gives it the full width). The controls and the cards both span the columns, so
+ * Shuffle starts where the cards' left edge is and Copy takeovers ends at their right edge, not at
+ * the page's.
+ */
 .takeover-board {
   display: grid;
+  grid-template-columns: repeat(auto-fill, min(400px, 100%));
+  justify-content: center;
   gap: var(--element-distance-standard);
 }
 
 /* Shuffle on the left, Copy takeovers on the right. */
 .takeover-board__controls {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
