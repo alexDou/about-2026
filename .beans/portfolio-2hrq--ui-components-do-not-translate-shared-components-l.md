@@ -1,10 +1,11 @@
 ---
 # portfolio-2hrq
 title: ui components do not translate; shared components level
-status: in-progress
+status: completed
 type: task
+priority: normal
 created_at: 2026-11-29T17:43:28Z
-updated_at: 2026-11-29T17:43:28Z
+updated_at: 2026-11-29T17:50:51Z
 parent: portfolio-vqi0
 ---
 
@@ -26,8 +27,17 @@ portfolio-vqi0 (Refactoring). Follows portfolio-lgqk.
 
 ## Acceptance criteria
 
-- [ ] Tests written first and red, then green (TDD)
-- [ ] No file in `components/ui/` calls `useIntl` or imports from `i18n/`
-- [ ] `components/shared/` holds `DocumentTitle` and `ExpandedPanelHeader`; the Panel pages render `ExpandedPanelHeader`
-- [ ] One Panel-title map, in `hooks/use-route/config.ts`
-- [ ] Rules updated; `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` passes
+- [x] Tests written first and red, then green (TDD)
+- [x] No file in `components/ui/` calls `useIntl` or imports from `i18n/`
+- [x] `components/shared/` holds `DocumentTitle` and `ExpandedPanelHeader`; the Panel pages render `ExpandedPanelHeader`
+- [x] One Panel-title map, in `hooks/use-route/config.ts`
+- [x] Rules updated; `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` passes
+
+## Summary of Changes
+
+- `components/ui/` no longer touches i18n: `Heading` and `Subtitle` take `text`, `WalkingToggle` takes string `labels`, `AnimatedLogo` a string `label`, `SocialLinks` profiles with string labels. Their tests render without `intlWrapper`.
+- New `components/shared/` level: `DocumentTitle` (moved from `ui/`) and `ExpandedPanelHeader` (`title`, `subtitle`, `titleHidden`; a centred `<header>` with `Heading` and `Subtitle`, styles taken from `contact-page__header`). All five Panel pages render `ExpandedPanelHeader`.
+- Formatting moved to the renderers: `ExpandAllSkills` (toggle labels), `Landing` (logo label), `AboutTopCard` and `ContactPanel` (profile labels, each with its own profile type of message ids).
+- `TITLE_BY_PANEL` moved from Explore's config to `hooks/use-route/config.ts`; Explore, `PanelLabel` and `DocumentTitle` import it.
+- Rules: `frontend.md` (ui is a component library, no i18n), `structure.md` (the `shared/` level, ui may use domain-agnostic hooks only, the import direction between levels), `AGENTS.md` (layout and shared levels). `components/ui/` is exempt from the move-down rule: a ui component stays in `ui/` with one consumer (`structure.md`, `AGENTS.md`).
+- `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` 133 passed, 2 skipped (Safari, deferred in portfolio-ii5o).

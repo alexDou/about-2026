@@ -9,6 +9,7 @@ Modular code, split on reasonable borders. No big modules: when a file or folder
 - Code used by exactly one chunk lives in that chunk: its private hooks, helpers, types, styles, constants, sub-components and tests.
 - Code used by two or more chunks moves up to the nearest shared level (see the layout below). Move it when the second consumer appears, not before. Domain code stays in its domain chunk instead (frontend.md, "Domain code stays in its domain"). A domain-agnostic hook is the exception the other way: it lives in the global `hooks/` from its first consumer (`useEscapeKey`).
 - When the last other consumer goes away, move the code back down into the one chunk that still uses it.
+- `components/ui/` is the exception: it is a component library, so a ui component lives there from its first consumer and stays when it is down to one (`Heading`, `AnimatedLogo`).
 - A chunk's `index.ts` is its public interface. Import another chunk only through its `index.ts`. Never deep-import another chunk's internal files.
 - UI text is the one exception: messages live in `i18n/`, one file per page or area, and the chunk reads them by id through `useIntl()`.
 
