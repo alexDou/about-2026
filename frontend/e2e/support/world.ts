@@ -7,8 +7,14 @@ import {
   setWorldConstructor,
   World,
 } from "@cucumber/cucumber";
-import { chromium } from "@playwright/test";
-import type { Browser, BrowserContext, Download, Page } from "@playwright/test";
+import { chromium, webkit } from "@playwright/test";
+import type {
+  Browser,
+  BrowserContext,
+  BrowserContextOptions,
+  Download,
+  Page,
+} from "@playwright/test";
 import { startStaticServer } from "./static-server.ts";
 import type { StaticServer } from "./static-server.ts";
 
@@ -45,6 +51,24 @@ export class PortfolioWorld extends World {
   apiAnswers = 0;
   /** The bodies of the Contact requests the stubbed backend received (`contact.steps.ts`). */
   contactRequests: unknown[] = [];
+  /** The titles of the What I do cards in the order a scenario noted them (`what-i-do.steps.ts`). */
+  cardOrder: string[] = [];
+  /** WebKit, Safari's engine, once a scenario asked for it. */
+  safari?: Browser;
+
+  /**
+   * Swaps the scenario's context (and page) for one made from `options`, in Chromium or, for
+   * Safari's behaviour, in WebKit. Motion stays reduced unless the options say otherwise.
+   */
+  async reopen(options: BrowserContextOptions, engine: "chromium" | "webkit" = "chromium") {
+    await this.context.close();
+    if (engine === "webkit") this.safari ??= await webkit.launch();
+    this.context = await (engine === "webkit" ? this.safari! : browser).newContext({
+      reducedMotion: "reduce",
+      ...options,
+    });
+    this.page = await this.context.newPage();
+  }
 
   url(path = "/"): string {
     return new URL(path, baseUrl).href;
@@ -74,4 +98,5 @@ Before(async function (this: PortfolioWorld) {
 
 After(async function (this: PortfolioWorld) {
   await this.context?.close();
+  await this.safari?.close();
 });
