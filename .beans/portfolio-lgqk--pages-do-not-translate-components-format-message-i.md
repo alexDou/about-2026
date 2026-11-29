@@ -1,11 +1,11 @@
 ---
 # portfolio-lgqk
 title: 'Pages do not translate: components format message ids and loop over lists'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-28T18:05:08Z
-updated_at: 2026-11-29T16:41:34Z
+updated_at: 2026-11-29T16:46:02Z
 parent: portfolio-vqi0
 ---
 
@@ -24,11 +24,11 @@ Pages stop translating: a page composes components and hands them data, and each
 
 ## Acceptance criteria
 
-- [ ] Tests written first and red, then green (TDD)
-- [ ] No page calls `useIntl`
-- [ ] Components that took formatted text take a message descriptor and format it inside
-- [ ] Components that render a list take the list and loop inside
-- [ ] Rules updated; `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` passes
+- [x] Tests written first and red, then green (TDD)
+- [x] No page calls `useIntl`
+- [x] Components that took formatted text take a message descriptor and format it inside
+- [x] Components that render a list take the list and loop inside
+- [x] Rules updated; `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` passes
 
 ## Decisions
 
@@ -39,3 +39,12 @@ Pages stop translating: a page composes components and hands them data, and each
 - Skills: `SkillGroups` takes the groups, loops, holds the accordion and resets the visit; `ExpandAllSkills` reads the overviews signal and wraps `WalkingToggle` (`labels` of `MessageId`).
 - Contact: `components/ui/subtitle/Subtitle` takes `message`.
 - One bean for all three pages.
+
+## Summary of Changes
+
+- Contact: the subtitle is `components/ui/subtitle/Subtitle` (`message`); the page calls no hook.
+- Landing: `LandingPage` renders the domain component `components/domain/landing/Landing`, which uses `useRoute` and renders `DocumentTitle`, `AnimatedLogo` and `ApiStatus`. `AnimatedLogo` takes `label: MessageId`.
+- Skills: `SkillGroups` (loops over the groups, holds the accordion and its strip, resets the visit on unmount) and `ExpandAllSkills` (reads the overviews signal, wraps `WalkingToggle`). `SkillGroup` moved under `skill-groups/` as its sub-component. `WalkingToggle` takes `labels` of `MessageId`. `SkillsPage` calls no hook and has no `@for`.
+- Document title: `components/ui/document-title/DocumentTitle` takes a page key (`DOCUMENT_TITLE_PAGES`), renders nothing and sets the title through `useDocumentTitle`. Landing and Explore render it; `index.html` keeps its static title.
+- Rules: `frontend.md` gets the page-does-not-translate rule and the `DocumentTitle` line.
+- Tests: new tests for `DocumentTitle`, `Subtitle`, `Landing`, `SkillGroups`, `ExpandAllSkills`; `WalkingToggle` and `AnimatedLogo` tests pass message ids; page tests check composition. `scripts/verify.sh` GREEN; `pnpm --dir frontend e2e` 133 passed, 2 skipped (Safari, deferred in portfolio-ii5o).
