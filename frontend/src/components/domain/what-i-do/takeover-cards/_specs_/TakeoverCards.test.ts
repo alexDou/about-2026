@@ -1,4 +1,4 @@
-import { render, screen } from "@octanejs/testing-library";
+import { fireEvent, render, screen, within } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "@/i18n";
 import type { MessageId } from "@/i18n";
@@ -70,5 +70,34 @@ describe("TakeoverCards", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.5);
     renderCards();
     expect(titles()).not.toEqual(dealt);
+  });
+});
+
+const cardOf = (title: string) => screen.getByRole("heading", { name: title }).closest("li")!;
+const tap = (title: string) =>
+  fireEvent(
+    cardOf(title).firstElementChild!,
+    new PointerEvent("click", { bubbles: true, pointerType: "touch" }),
+  );
+
+describe("TakeoverCards held open", () => {
+  it("holds several cards at once, each by its own tap", () => {
+    renderCards();
+    tap("AI features");
+    tap("RESTful APIs");
+    expect(cardOf("AI features")).toHaveClass("takeover-card--open");
+    expect(cardOf("RESTful APIs")).toHaveClass("takeover-card--open");
+    expect(cardOf("MCP servers")).not.toHaveClass("takeover-card--open");
+  });
+
+  it("lets one held card go without touching the others", () => {
+    renderCards();
+    tap("AI features");
+    tap("RESTful APIs");
+    fireEvent.keyDown(within(cardOf("AI features")).getByRole("button", { hidden: true }), {
+      key: "Escape",
+    });
+    expect(cardOf("AI features")).not.toHaveClass("takeover-card--open");
+    expect(cardOf("RESTful APIs")).toHaveClass("takeover-card--open");
   });
 });

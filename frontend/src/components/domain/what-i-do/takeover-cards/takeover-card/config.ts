@@ -10,3 +10,14 @@ export const TAKEOVER_CARD_TONES = {
   cloudDevops: "cloud-devops",
   rnd: "rnd",
 } as const;
+
+/** The pointer types a card tells apart: a mouse hovers and never taps, so it never holds by a click. */
+export const POINTER_TYPES = {
+  mouse: "mouse",
+} as const;
+
+/** Where the focus goes after a card is held or let go: the unpin, or the front. */
+export const FOCUS_TARGETS = {
+  pin: "pin",
+  front: "front",
+} as const;

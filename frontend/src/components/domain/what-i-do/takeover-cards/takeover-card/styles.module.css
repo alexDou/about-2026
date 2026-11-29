@@ -96,6 +96,16 @@
   transform: rotateY(180deg);
 }
 
+/* "See details", at the bottom of the front: only a touch screen has no hover to show the back. */
+.takeover-card__details {
+  display: none;
+  grid-row: 3;
+  align-self: end;
+  justify-self: center;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
 /* Closer to the corner than the padding lets the title come. */
 .takeover-card__group {
   grid-row: 1;
@@ -124,11 +134,12 @@
  * (`safe`), so growing only uncovers more of it.
  */
 .takeover-card__back {
+  /* The containing block of the pin, which sits in its corner. */
+  position: relative;
   grid-area: 1 / 1 / 3 / 2;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
-  gap: 0.45em;
   min-height: 0;
   padding: 0.9rem 1.1rem;
   background: var(--takeover-card-back);
@@ -149,6 +160,35 @@
 
 .takeover-card__text {
   margin: 0;
+}
+
+/*
+ * The pin sits in the back's top-right corner whatever the centred text does: neither flex nor
+ * grid puts a button at the card's corner while the text beside it is centred, hence the absolute
+ * position. The text's first lines wrap around it: the float takes its room.
+ */
+.takeover-card__pin {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+}
+
+.takeover-card__body::before {
+  content: "";
+  float: right;
+  width: 1.6rem;
+  height: 1.4rem;
+}
+
+.takeover-card__text + .takeover-card__text {
+  margin-top: 0.45em;
+}
+
+/* A touch screen shows "See details" on the front. */
+@media (hover: none) {
+  .takeover-card__details {
+    display: block;
+  }
 }
 
 /* The faces fade instead of turning; the height changes while the back is hidden. */

@@ -1,13 +1,13 @@
 ---
 # portfolio-xnrf
 title: 'Unit 5.7: Holding a Takeover card open'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-28T20:08:32Z
+updated_at: 2026-11-29T12:39:30Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-lo13
@@ -28,7 +28,7 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 - [ ] Enter, Escape and the focus moves as above; the panel closes on Escape only when no held card has focus
 - [ ] A mouse click and a tap are told apart (the click's pointer type), checked in Chromium, Firefox and Safari
 - [ ] "See details" shows on touch screens only
-- [ ] `scripts/verify.sh` GREEN
+- [x] `scripts/verify.sh` GREEN
 
 ## Blocked by
 
@@ -38,3 +38,19 @@ A card can be held with its back up. Desktop: the back's top-right pin holds the
 
 - The hidden face is not `inert` yet: both faces are in the accessibility tree and the back's text can be selected while the front shows. The prototype makes the hidden face `inert`; that goes with the role switching here.
 - Hover sets the `takeover-card--open` class at once and CSS waits the 120ms before the turn, so anything tied to the open state (the role) changes 120ms before the card visibly turns.
+
+## Summary of Changes
+
+- `takeover-card/`: a card is held by the pin (mouse), Enter on its front (focus moves to the unpin, `focus()` after the commit) or a tap/pen/assistive click on its front. The unpin, or Escape on the focused unpin, lets it go, returns the focus to the front and stops the key there, so the Expanded panel stays open; any other Escape reaches the panel. While held the front has no `role`/`tabindex` and is `inert`; the back is `inert` unless the card is open (hover or held). A mouse click on the front does nothing; an unpin under a still-hovering mouse shows the front until the pointer leaves and returns. Held Enter does not click the unpin by repeating.
+- Mouse versus tap: `utils.ts` `clickPointerType` takes the click's own `pointerType`, else (no such field, Safari) the last pointerdown's, else none when `detail` is 0.
+- `pin-button/` (new sub-component): the pin and the crossed-out unpin (our own SVG drawings in `media/`), named from the messages `what-i-do.pin`/`unpin`; hidden on touch screens (`hover: none`) unless held. "See details" (`what-i-do.seeDetails`) shows on the front on touch screens only.
+- Checked in Chromium and Firefox (Playwright, production build): hover, pin, unpin under the mouse, Enter, Escape, touch taps, See details; the 534-character back still grows 220 to 279px.
+
+## Not done
+
+- Safari: WebKit does not launch on this machine (missing system libraries), so "A mouse click and a tap are told apart ... in Safari" is covered by unit tests of the pointerdown fallback only. Left unticked; check on a device or in 5.N.
+
+## Decisions to confirm
+
+- The front's role follows `held` (the bean's wording), not the open class, so on hover both faces stay in the accessibility tree until the mouse leaves.
+- Pen and a click with no pointer (screen reader) count as a tap; focus returns to the front after any unpin, mouse and touch too.

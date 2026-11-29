@@ -1,5 +1,5 @@
 import type { MessageId } from "@/i18n";
-import type { TAKEOVER_CARD_TONES } from "./config";
+import type { FOCUS_TARGETS, TAKEOVER_CARD_TONES } from "./config";
 
 /** The id of the Takeover group a card belongs to. */
 export type TakeoverCardGroupId = keyof typeof TAKEOVER_CARD_TONES;
@@ -16,3 +16,6 @@ export type TakeoverCardProps = {
   /** On the back under the description, where the Takeover has them. */
   benefits?: MessageId;
 };
+
+/** An element of a card that takes the focus when the card is held or let go. */
+export type FocusTarget = (typeof FOCUS_TARGETS)[keyof typeof FOCUS_TARGETS];

@@ -141,4 +141,23 @@ describe("TakeoverCard stylesheet", () => {
       /opacity:\s*1/,
     );
   });
+
+  it("shows 'See details' on touch screens only, at the bottom of the front, in italics", () => {
+    const details = rule(".takeover-card__details");
+    expect(details).toMatch(/display:\s*none/);
+    expect(details).toMatch(/font-style:\s*italic/);
+    expect(details).toMatch(/align-self:\s*end/);
+    expect(rule(".takeover-card__details", base.split("@media (hover: none)")[1])).toMatch(
+      /display:\s*block/,
+    );
+  });
+
+  it("puts the pin in the back's top-right corner, and wraps the text's first lines around it", () => {
+    expect(rule(".takeover-card__back")).toMatch(/position:\s*relative/);
+    const pin = rule(".takeover-card__pin");
+    expect(pin).toMatch(/position:\s*absolute/);
+    expect(pin).toMatch(/top:/);
+    expect(pin).toMatch(/right:/);
+    expect(rule(".takeover-card__body::before")).toMatch(/float:\s*right/);
+  });
 });

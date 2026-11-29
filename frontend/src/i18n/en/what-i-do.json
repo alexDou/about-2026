@@ -53,6 +53,18 @@
       "value": "System design"
     }
   ],
+  "what-i-do.pin": [
+    {
+      "type": 0,
+      "value": "Pin"
+    }
+  ],
+  "what-i-do.seeDetails": [
+    {
+      "type": 0,
+      "value": "See details"
+    }
+  ],
   "what-i-do.takeover.accessibleResponsiveUis.description": [
     {
       "type": 0,
@@ -549,6 +561,12 @@
     {
       "type": 0,
       "value": "Test-first strategy"
+    }
+  ],
+  "what-i-do.unpin": [
+    {
+      "type": 0,
+      "value": "Unpin"
     }
   ]
 }

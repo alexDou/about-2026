@@ -1,0 +1,30 @@
+/* A round button the size of a thumb's tip, in the card's text colour. */
+.pin-button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pin-button:hover {
+  background: rgb(0 0 0 / 0.08);
+}
+
+.pin-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* A touch screen has no hover to show the back with: only a held card shows the unpin. */
+@media (hover: none) {
+  .pin-button:not(.pin-button--held) {
+    display: none;
+  }
+}

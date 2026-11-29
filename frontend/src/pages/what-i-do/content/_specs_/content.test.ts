@@ -32,13 +32,16 @@ function referencedIds(value: unknown): string[] {
 }
 
 /**
- * The messages the components read themselves (Copy takeovers, the cards' "Benefits"): the
- * content does not refer to them.
+ * The messages the components read themselves (Copy takeovers, the cards' "Benefits", pin and
+ * "See details"): the content does not refer to them.
  */
 const COMPONENT_MESSAGE_IDS = new Set([
   "what-i-do.benefits",
   "what-i-do.copied",
   "what-i-do.copyTakeovers",
+  "what-i-do.pin",
+  "what-i-do.seeDetails",
+  "what-i-do.unpin",
 ]);
 
 /** The `what-i-do.*` messages in the file that are the content's: it reads all of them. */
