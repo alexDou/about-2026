@@ -1,4 +1,4 @@
-import { Heading } from "../../components/ui/heading";
+import { ExpandedPanelHeader } from "../../components/shared/expanded-panel-header";
 import { CopySkills } from "../../components/domain/skills/copy-skills";
 import { ExpandAllSkills } from "../../components/domain/skills/expand-all-skills";
 import { SkillGroups } from "../../components/domain/skills/skill-groups";
@@ -11,7 +11,7 @@ import styles from "./styles.module.css";
  */
 export function SkillsPage() @{
   <section class={styles["skills-page"]}>
-    <Heading message="explore.panel.skills.title" />
+    <ExpandedPanelHeader title="explore.panel.skills.title" />
     <div class={styles["skills-page__header-row"]}>
       <ExpandAllSkills groups={SKILLS_CONTENT.groups} />
       <CopySkills groups={SKILLS_CONTENT.groups} />

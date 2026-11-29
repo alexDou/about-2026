@@ -25,7 +25,12 @@ export function AboutTopCard({ content, media }: AboutTopCardProps) @{
       <p class={styles["about-top-card__credo"]}>{intl.formatMessage({ id: content.credo })}</p>
     </div>
     <div class={styles["about-top-card__actions"]}>
-      <SocialLinks profiles={content.profiles} />
+      <SocialLinks
+        profiles={content.profiles.map((profile) => ({
+          ...profile,
+          label: intl.formatMessage({ id: profile.label }),
+        }))}
+      />
       <a class={styles["about-top-card__cv"]} href={content.cv.url} download>
         {intl.formatMessage({ id: content.cv.label })}
       </a>

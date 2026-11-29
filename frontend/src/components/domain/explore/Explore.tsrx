@@ -1,12 +1,13 @@
 import "octane/signals";
 import { useRef } from "octane";
-import { DOCUMENT_TITLE_PAGES, DocumentTitle } from "../../ui/document-title";
+import { DOCUMENT_TITLE_PAGES, DocumentTitle } from "../../shared/document-title";
 import { useIntl } from "../../../hooks/use-intl";
 import {
   EXPLORE_KIND,
   DEFAULT_EXPLORE,
   Outlet,
   PANEL_IDS,
+  TITLE_BY_PANEL,
   expandedExplore,
   useRoute,
 } from "../../../hooks/use-route";
@@ -14,7 +15,7 @@ import { ExpandedPanel } from "./expanded-panel";
 import { Panel } from "./panel";
 import { Slot } from "./slot";
 import { Stripe } from "./stripe";
-import { CLOSE_BY_PANEL, COLOR_TOKEN_BY_PANEL, TITLE_BY_PANEL, TONE_BY_PANEL } from "./config";
+import { CLOSE_BY_PANEL, COLOR_TOKEN_BY_PANEL, TONE_BY_PANEL } from "./config";
 import { useExploreFocus } from "./hooks/use-explore-focus";
 import { busy$ } from "./motion";
 import { useExploreSync } from "./hooks/use-explore-sync";

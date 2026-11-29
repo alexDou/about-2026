@@ -27,7 +27,13 @@ export function ContactPanel({ content, media, children }: ContactPanelProps) @{
       </div>
       <hr class={styles["contact-panel__rule"]} />
       <div class={styles["contact-panel__links"]}>
-        <SocialLinks profiles={content.profiles} look={PROFILE_LOOKS.ring} />
+        <SocialLinks
+          profiles={content.profiles.map((profile) => ({
+            ...profile,
+            label: intl.formatMessage({ id: profile.label }),
+          }))}
+          look={PROFILE_LOOKS.ring}
+        />
       </div>
       <hr class={styles["contact-panel__rule"]} />
       <div class={styles["contact-panel__required"]}>

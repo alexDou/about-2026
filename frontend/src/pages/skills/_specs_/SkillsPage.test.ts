@@ -26,7 +26,8 @@ afterEach(() => {
 describe("SkillsPage", () => {
   it("opens with the Skills heading, taken from the Panel's message", () => {
     renderPage({ "explore.panel.skills.title": "Titel" });
-    expect(screen.getByRole("heading", { level: 1, name: "Titel" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1, name: "Titel" });
+    expect(heading.closest("header")).toHaveClass("expanded-panel-header");
   });
 
   it("has the header row after the heading and before the groups, with room for two controls", () => {

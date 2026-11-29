@@ -1,21 +1,16 @@
 import { act, fireEvent, render, screen } from "@octanejs/testing-library";
 import { describe, expect, it, vi } from "vitest";
-import { intlWrapper } from "@/i18n";
 import { WalkingToggle } from "../WalkingToggle.tsrx";
-import type { WalkingToggleLabels } from "../types";
 
-/** What a click does in each position, as message ids. */
-const LABELS: WalkingToggleLabels = { off: "skills.expandAll", on: "skills.collapseAll" };
-/** The English texts of LABELS. */
-const NAMES = { off: "Expand all", on: "Collapse all" };
+/** What a click does in each position, as plain text. */
+const LABELS = { off: "Expand all", on: "Collapse all" };
 
 function setup(position?: boolean) {
   const onChange = vi.fn<(on: boolean) => void>();
   const { container, rerender } = render(WalkingToggle, {
     props: { labels: LABELS, onChange, position },
-    wrapper: intlWrapper(),
   });
-  const toggle = screen.getByRole("button", { name: NAMES.off });
+  const toggle = screen.getByRole("button", { name: LABELS.off });
   const handle = container.querySelector("svg")!;
   return { onChange, toggle, handle, container, rerender };
 }
@@ -32,19 +27,19 @@ describe("WalkingToggle", () => {
   it("takes the on label once clicked, and the off label again on the next click", () => {
     const { toggle, container } = setup();
     const hint = container.querySelector("span[aria-hidden='true']")!;
-    expect(hint).toHaveTextContent(NAMES.off);
+    expect(hint).toHaveTextContent(LABELS.off);
     fireEvent.click(toggle);
-    expect(toggle).toHaveAccessibleName(NAMES.on);
-    expect(hint).toHaveTextContent(NAMES.on);
+    expect(toggle).toHaveAccessibleName(LABELS.on);
+    expect(hint).toHaveTextContent(LABELS.on);
     fireEvent.click(toggle);
-    expect(toggle).toHaveAccessibleName(NAMES.off);
-    expect(hint).toHaveTextContent(NAMES.off);
+    expect(toggle).toHaveAccessibleName(LABELS.off);
+    expect(hint).toHaveTextContent(LABELS.off);
   });
 
   it("shows no label text of its own: the label is its hint, shown by CSS on hover or focus", () => {
     const { toggle, container } = setup();
     const hint = container.querySelector("span[aria-hidden='true']")!;
-    expect(hint).toHaveTextContent(NAMES.off);
+    expect(hint).toHaveTextContent(LABELS.off);
     // Plain markup: no popover API, no invoker attribute, so every browser shows it.
     expect(hint).not.toHaveAttribute("popover");
     expect(toggle).not.toHaveAttribute("interestfor");
@@ -112,7 +107,7 @@ describe("WalkingToggle", () => {
           props: { labels: LABELS, onChange: vi.fn<(on: boolean) => void>(), position: true },
         }),
       );
-      const toggle = screen.getByRole("button", { name: NAMES.on });
+      const toggle = screen.getByRole("button", { name: LABELS.on });
       expect(toggle.getAttribute("class")).toMatch(/walking-toggle__track--on/);
       expect(container.querySelector("svg")!.getAttribute("class")).toMatch(
         /walking-toggle__handle--walking/,
@@ -122,22 +117,20 @@ describe("WalkingToggle", () => {
     it("moves back when the page gives it the other position", async () => {
       const { rerender } = render(WalkingToggle, {
         props: { labels: LABELS, onChange: vi.fn<(on: boolean) => void>(), position: true },
-        wrapper: intlWrapper(),
       });
-      expect(screen.getByRole("button", { name: NAMES.on })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: LABELS.on })).toBeInTheDocument();
       await act(async () =>
         rerender({
           props: { labels: LABELS, onChange: vi.fn<(on: boolean) => void>(), position: false },
         }),
       );
-      expect(screen.getByRole("button", { name: NAMES.off })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: LABELS.off })).toBeInTheDocument();
     });
 
     it("reports nothing when the move came from outside, only a click's arrival", async () => {
       const onChange = vi.fn<(on: boolean) => void>();
       const { container, rerender } = render(WalkingToggle, {
         props: { labels: LABELS, onChange, position: false },
-        wrapper: intlWrapper(),
       });
       await act(async () => rerender({ props: { labels: LABELS, onChange, position: true } }));
       fireEvent.animationEnd(container.querySelector("svg")!);
@@ -152,28 +145,19 @@ describe("WalkingToggle", () => {
           props: { labels: LABELS, onChange: vi.fn<(on: boolean) => void>(), position: undefined },
         }),
       );
-      expect(screen.getByRole("button", { name: NAMES.on })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: LABELS.on })).toBeInTheDocument();
     });
 
     it("reports a click's arrival after a followed move, and its own click moves it back", async () => {
       const onChange = vi.fn<(on: boolean) => void>();
       const { container, rerender } = render(WalkingToggle, {
         props: { labels: LABELS, onChange, position: false },
-        wrapper: intlWrapper(),
       });
       await act(async () => rerender({ props: { labels: LABELS, onChange, position: true } }));
-      fireEvent.click(screen.getByRole("button", { name: NAMES.on }));
+      fireEvent.click(screen.getByRole("button", { name: LABELS.on }));
       fireEvent.animationEnd(container.querySelector("svg")!);
       expect(onChange).toHaveBeenCalledExactlyOnceWith(false);
     });
-  });
-
-  it("takes its names from the messages", () => {
-    render(WalkingToggle, {
-      props: { labels: LABELS, onChange: vi.fn<(on: boolean) => void>() },
-      wrapper: intlWrapper({ "skills.expandAll": "Alles öffnen" }),
-    });
-    expect(screen.getByRole("button", { name: "Alles öffnen" })).toBeInTheDocument();
   });
 
   it("draws a head and legs, without a face", () => {

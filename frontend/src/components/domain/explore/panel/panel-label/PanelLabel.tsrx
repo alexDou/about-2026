@@ -1,5 +1,5 @@
 import { useIntl } from "@/hooks/use-intl";
-import { TITLE_BY_PANEL } from "../../config";
+import { TITLE_BY_PANEL } from "@/hooks/use-route";
 import styles from "./styles.module.css";
 import type { PanelLabelProps } from "./types";
 

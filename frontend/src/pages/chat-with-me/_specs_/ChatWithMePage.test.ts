@@ -18,7 +18,8 @@ afterEach(resetHealth);
 describe("ChatWithMePage", () => {
   it("shows only its heading, titled by the Panel's message", () => {
     const { container } = render(ChatWithMePage, { props: {}, wrapper: intlWrapper() });
-    expect(screen.getByRole("heading", { level: 1, name: "Chat with me" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1, name: "Chat with me" });
+    expect(heading.closest("header")).toHaveClass("expanded-panel-header");
     expect(container).toHaveTextContent(/^Chat with me$/);
   });
 

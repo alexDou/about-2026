@@ -1,11 +1,9 @@
-import type { MessageId } from "@/i18n";
-
-/** What a click does in each position, as the ids of its messages. */
+/** What a click does in each position, as plain text. */
 export type WalkingToggleLabels = {
   /** Shown while off: what turning it on does ("Expand all"). */
-  off: MessageId;
+  off: string;
   /** Shown while on: what turning it off does ("Collapse all"). */
-  on: MessageId;
+  on: string;
 };
 
 export type WalkingToggleProps = {

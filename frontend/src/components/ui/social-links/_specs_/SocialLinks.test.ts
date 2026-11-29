@@ -1,29 +1,17 @@
 import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
-import { intlWrapper } from "../../../../i18n";
 import { SocialLinks } from "../SocialLinks.tsrx";
 import { PROFILE_KINDS, PROFILE_LOOKS } from "../config";
 import type { SocialLinksProps } from "../types";
 
 const profiles: SocialLinksProps["profiles"] = [
-  {
-    kind: PROFILE_KINDS.linkedin,
-    label: "about.profile.linkedin.label",
-    url: "https://li.test/me",
-  },
-  { kind: PROFILE_KINDS.xing, label: "about.name", url: "https://xing.test/me" },
-  { kind: PROFILE_KINDS.github, label: "about.profile.github.label", url: "https://gh.test/me" },
+  { kind: PROFILE_KINDS.linkedin, label: "LinkedIn", url: "https://li.test/me" },
+  { kind: PROFILE_KINDS.xing, label: "Xing", url: "https://xing.test/me" },
+  { kind: PROFILE_KINDS.github, label: "GitHub", url: "https://gh.test/me" },
 ];
 
-// Any message id will do as a label; the test overrides its text.
-const MESSAGES = {
-  "about.profile.linkedin.label": "LinkedIn",
-  "about.name": "Xing",
-  "about.profile.github.label": "GitHub",
-};
-
 const renderLinks = (look?: SocialLinksProps["look"]) =>
-  render(SocialLinks, { props: { profiles, look }, wrapper: intlWrapper(MESSAGES) });
+  render(SocialLinks, { props: { profiles, look } });
 
 describe("SocialLinks", () => {
   it("links each profile, named by its label, in the order given", () => {

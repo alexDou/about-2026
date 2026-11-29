@@ -19,7 +19,8 @@ afterEach(() => {
 describe("WhatIDoPage", () => {
   it("shows its heading, titled by the Panel's message", () => {
     render(WhatIDoPage, { props: {}, wrapper: intlWrapper() });
-    expect(screen.getByRole("heading", { level: 1, name: "What I do" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1, name: "What I do" });
+    expect(heading.closest("header")).toHaveClass("expanded-panel-header");
   });
 
   it("takes the heading from the messages", () => {

@@ -16,15 +16,6 @@ export const TONE_BY_PANEL = {
   contact: "green",
 } as const satisfies Record<PanelId, (typeof PANEL_TONES)[number]>;
 
-/** The message that titles each Panel. */
-export const TITLE_BY_PANEL = {
-  about: "explore.panel.about.title",
-  whatIDo: "explore.panel.whatIDo.title",
-  skills: "explore.panel.skills.title",
-  chatWithMe: "explore.panel.chatWithMe.title",
-  contact: "explore.panel.contact.title",
-} as const satisfies Record<PanelId, MessageId>;
-
 /** The message that titles each Expanded panel's close button. */
 export const CLOSE_BY_PANEL = {
   about: "explore.panel.about.close",

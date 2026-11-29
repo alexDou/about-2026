@@ -1,4 +1,4 @@
-import { Heading } from "../../components/ui/heading";
+import { ExpandedPanelHeader } from "../../components/shared/expanded-panel-header";
 import { AboutStatusBadges } from "../../components/domain/about/about-status-badges";
 import { AboutBioCard } from "../../components/domain/about/about-bio-card";
 import { AboutEducationCard } from "../../components/domain/about/about-education-card";
@@ -34,7 +34,7 @@ const TOP_CARD_MEDIA: AboutTopCardMedia = {
 export function AboutPage() @{
   <section class={styles["about-page"]}>
     // Read, not seen: the badges and the card open the page, as in the reference.
-    <Heading message="explore.panel.about.title" visuallyHidden />
+    <ExpandedPanelHeader title="explore.panel.about.title" titleHidden />
     <AboutStatusBadges badges={ABOUT_CONTENT.badges} />
     <AboutTopCard content={ABOUT_CONTENT} media={TOP_CARD_MEDIA} />
     <div class={styles["about-page__cards"]}>

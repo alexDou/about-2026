@@ -2,6 +2,9 @@ import type { MessageId } from "../../../../i18n";
 import type { PortraitPhoto } from "./portrait";
 import type { Profile } from "../../../ui/social-links";
 
+/** A profile link as the card gets it: its name as a message id. */
+export type AboutTopCardProfile = Omit<Profile, "label"> & { label: MessageId };
+
 /** What the card says, as message ids. */
 export type AboutTopCardContent = {
   name: MessageId;
@@ -9,7 +12,7 @@ export type AboutTopCardContent = {
   /** The greeting's first sentence; it takes the `{name}`. The Headline follows it. */
   greeting: MessageId;
   credo: MessageId;
-  profiles: readonly Profile[];
+  profiles: readonly AboutTopCardProfile[];
   cv: { label: MessageId; url: string };
 };
 

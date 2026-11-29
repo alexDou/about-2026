@@ -2,10 +2,13 @@ import type { OctaneNode } from "octane";
 import type { MessageId } from "../../../../i18n";
 import type { Profile } from "../../../ui/social-links";
 
+/** A profile link as the panel gets it: its name as a message id. */
+export type ContactPanelProfile = Omit<Profile, "label"> & { label: MessageId };
+
 /** What the panel says, as message ids, and where the Owner's profiles are. */
 export type ContactPanelContent = {
   remote: MessageId;
-  profiles: readonly Profile[];
+  profiles: readonly ContactPanelProfile[];
   notice: MessageId;
   /** The line that explains the form's asterisk. */
   required: MessageId;

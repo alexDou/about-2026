@@ -24,7 +24,7 @@ Syntax: https://tsrx.dev/features.
 - Octane has no rules of hooks (each call site has its own slot), so `react/hooks` is off in `.oxlintrc.json`: a hook may follow an early return without a disable comment. `react-hooks/exhaustive-deps` stays on, a separate rule, and still needs a disable comment where Octane infers the dependencies.
 - Test with `@octanejs/testing-library` (`render(Component, { props })`).
 - E2E contexts run with reduced motion, so Explore's entrance does not disturb measurements. A scenario about motion starts with `Given the visitor accepts motion`.
-- Document title: `index.html` carries the static site title, shown until JS runs and on every screen that sets none. A rendered `<title>` lands after it in `<head>` and never shows, so a screen renders `DocumentTitle` (`components/ui/document-title/`) with a page key from `DOCUMENT_TITLE_PAGES`. It renders nothing: `useDocumentTitle` inside it sets the title and restores the previous one on cleanup. Mount one at a time (Explore renders it for the Expanded panel, the Panels' pages render none).
+- Document title: `index.html` carries the static site title, shown until JS runs and on every screen that sets none. A rendered `<title>` lands after it in `<head>` and never shows, so a screen renders `DocumentTitle` (`components/shared/document-title/`) with a page key from `DOCUMENT_TITLE_PAGES`. It renders nothing: `useDocumentTitle` inside it sets the title and restores the previous one on cleanup. Mount one at a time (Explore renders it for the Expanded panel, the Panels' pages render none).
 
 ## Declarative, conventional React
 
@@ -38,7 +38,8 @@ Syntax: https://tsrx.dev/features.
 - A page describes the top-level logic. it can initialise services, use authentication or context wrappers, decide with branch of domain components to load depending on the route etc. It calls hooks speringly, serving the page obligations.
 - A hook isolates side effects: a network call, a resource read, complex async logic incl. react native use hooks. When you see 2 or more hooks in a component think if it makes sense to create a hook.
 - Build small components and delegate to them to render UI part that fits a boundary. eg, asection that renders benefits could live in a `Benefits` component.
-- A page does not translate. A component takes the id of its message (a `MessageId` prop: `<Heading message="explore.panel.skills.title" />`, `WalkingToggle`'s `labels`) and formats it inside with `useIntl`. A component that renders a list takes the list and loops inside (`<SkillGroups groups={SKILLS_CONTENT.groups} />`), not a `@for` in the page.
+- A page does not translate. A domain or shared component takes the id of its message (a `MessageId` prop: `<ExpandedPanelHeader title="explore.panel.skills.title" />`) and formats it inside with `useIntl`. A component that renders a list takes the list and loops inside (`<SkillGroups groups={SKILLS_CONTENT.groups} />`), not a `@for` in the page.
+- `components/ui/` is a component library, like MUI: it knows nothing of the app's i18n. A ui component takes plain text (`Heading`'s `text`, `WalkingToggle`'s `labels`, `SocialLinks`' profile labels), never a `MessageId`, and never calls `useIntl` or imports from `i18n/`. The domain or shared component that renders it formats the text.
 
 ## Shared state: signals
 

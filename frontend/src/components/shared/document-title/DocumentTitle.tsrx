@@ -1,6 +1,7 @@
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import { useIntl } from "@/hooks/use-intl";
-import { DOCUMENT_TITLE_PAGES, PANEL_NAME_BY_PAGE } from "./config";
+import { TITLE_BY_PANEL } from "@/hooks/use-route";
+import { DOCUMENT_TITLE_PAGES } from "./config";
 import type { DocumentTitleProps } from "./types";
 
 /**
@@ -17,7 +18,7 @@ export function DocumentTitle({ page }: DocumentTitleProps) @{
       ? site
       : intl.formatMessage(
           { id: "explore.expanded.documentTitle" },
-          { panel: intl.formatMessage({ id: PANEL_NAME_BY_PAGE[page] }), site },
+          { panel: intl.formatMessage({ id: TITLE_BY_PANEL[page] }), site },
         ),
   );
 
