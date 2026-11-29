@@ -158,30 +158,15 @@
   transform: rotateY(0deg);
 }
 
-.takeover-card__text {
-  margin: 0;
-}
-
 /*
  * The pin sits in the back's top-right corner whatever the centred text does: neither flex nor
  * grid puts a button at the card's corner while the text beside it is centred, hence the absolute
- * position. The text's first lines wrap around it: the float takes its room.
+ * position.
  */
 .takeover-card__pin {
   position: absolute;
   top: 0.35rem;
   right: 0.35rem;
-}
-
-.takeover-card__body::before {
-  content: "";
-  float: right;
-  width: 1.6rem;
-  height: 1.4rem;
-}
-
-.takeover-card__text + .takeover-card__text {
-  margin-top: 0.45em;
 }
 
 /* A touch screen shows "See details" on the front. */

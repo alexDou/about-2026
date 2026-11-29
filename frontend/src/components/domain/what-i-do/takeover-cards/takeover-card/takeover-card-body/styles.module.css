@@ -1,0 +1,14 @@
+/*
+ * The text's first lines wrap around the pin, which sits in the back's corner: the float takes the
+ * pin's room.
+ */
+.takeover-card-body::before {
+  content: "";
+  float: right;
+  width: 1.6rem;
+  height: 1.4rem;
+}
+
+.takeover-card-body__description {
+  margin: 0;
+}

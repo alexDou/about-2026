@@ -1,6 +1,7 @@
 import { useRef } from "octane";
 import { useIntl } from "@/hooks/use-intl";
 import { PinButton } from "./pin-button";
+import { TakeoverCardBody } from "./takeover-card-body";
 import { POINTER_TYPES, TAKEOVER_CARD_TONES } from "./config";
 import { useCardState } from "./hooks/use-card-state";
 import styles from "./styles.module.css";
@@ -97,15 +98,7 @@ export function TakeoverCard({
           buttonRef={pinRef}
         />
       </div>
-      <div class={styles["takeover-card__body"]}>
-        <p class={styles["takeover-card__text"]}>{intl.formatMessage({ id: description })}</p>
-        @if (benefits !== undefined) {
-          <p class={styles["takeover-card__text"]}>
-            <strong>{`${intl.formatMessage({ id: "what-i-do.benefits" })}:`}</strong>
-            {` ${intl.formatMessage({ id: benefits })}`}
-          </p>;
-        }
-      </div>
+      <TakeoverCardBody description={description} benefits={benefits} />
     </div>
   </li>;
 }

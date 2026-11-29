@@ -152,12 +152,11 @@ describe("TakeoverCard stylesheet", () => {
     );
   });
 
-  it("puts the pin in the back's top-right corner, and wraps the text's first lines around it", () => {
+  it("puts the pin in the back's top-right corner", () => {
     expect(rule(".takeover-card__back")).toMatch(/position:\s*relative/);
     const pin = rule(".takeover-card__pin");
     expect(pin).toMatch(/position:\s*absolute/);
     expect(pin).toMatch(/top:/);
     expect(pin).toMatch(/right:/);
-    expect(rule(".takeover-card__body::before")).toMatch(/float:\s*right/);
   });
 });
