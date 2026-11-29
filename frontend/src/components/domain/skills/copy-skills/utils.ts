@@ -1,4 +1,4 @@
-import type { SkillGroupData } from "../skill-group";
+import type { SkillGroupData } from "../skill-groups";
 import type { SkillsTextFormat } from "./types";
 
 const INDENT = "  ";

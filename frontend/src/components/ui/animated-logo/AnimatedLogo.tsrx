@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef } from "octane";
 import { useAnimationFrame } from "../../../hooks/use-animation-frame";
+import { useIntl } from "@/hooks/use-intl";
 import { GLOW_STD_DEVIATION, TONES, VIEW_BOX, WEAVE_SETTINGS } from "./config";
 import { lineClipPath, linePath, ringClipPath, ringPath, toneOf } from "./geometry";
 import styles from "./styles.module.css";
@@ -43,6 +44,7 @@ export function AnimatedLogo({
   onClick,
   settings = WEAVE_SETTINGS,
 }: AnimatedLogoProps) @{
+  const intl = useIntl();
   const id = useId().replace(/[^\w-]/g, "");
   const ringRef = useRef<SVGGElement>(null);
   const lineRef = useRef<SVGGElement>(null);
@@ -59,7 +61,12 @@ export function AnimatedLogo({
   const ringId = `${id}-ring`;
   const lineId = `${id}-line`;
 
-  <button type="button" class={styles["animated-logo"]} aria-label={label} onClick={onClick}>
+  <button
+    type="button"
+    class={styles["animated-logo"]}
+    aria-label={intl.formatMessage({ id: label })}
+    onClick={onClick}
+  >
     <svg
       class={styles["animated-logo__svg"]}
       viewBox={VIEW_BOX}

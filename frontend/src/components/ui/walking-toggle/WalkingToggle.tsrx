@@ -1,5 +1,6 @@
 import cx from "classnames";
 import { useEffect, useId, useState } from "octane";
+import { useIntl } from "@/hooks/use-intl";
 import styles from "./styles.module.css";
 import type { WalkingToggleProps } from "./types";
 
@@ -13,10 +14,11 @@ import type { WalkingToggleProps } from "./types";
  * on/off state would contradict each other ("Collapse all, on").
  */
 export function WalkingToggle({ labels, position, onChange }: WalkingToggleProps) @{
+  const intl = useIntl();
   const [on, setOn] = useState(false);
   // Whether the last move was the Visitor's click: only that is reported when the handle arrives.
   const [clicked, setClicked] = useState(false);
-  const label = on ? labels.on : labels.off;
+  const label = intl.formatMessage({ id: on ? labels.on : labels.off });
   // The walk plays only after the first change, so nothing moves on load.
   const [toggled, setToggled] = useState(false);
   // Only word characters: the id goes into `url(#…)`, the legs' clip.

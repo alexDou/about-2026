@@ -24,7 +24,7 @@ Syntax: https://tsrx.dev/features.
 - Octane has no rules of hooks (each call site has its own slot), so `react/hooks` is off in `.oxlintrc.json`: a hook may follow an early return without a disable comment. `react-hooks/exhaustive-deps` stays on, a separate rule, and still needs a disable comment where Octane infers the dependencies.
 - Test with `@octanejs/testing-library` (`render(Component, { props })`).
 - E2E contexts run with reduced motion, so Explore's entrance does not disturb measurements. A scenario about motion starts with `Given the visitor accepts motion`.
-- Document title: `index.html` carries the static site title, shown until JS runs and on every screen that sets none. A rendered `<title>` lands after it in `<head>` and never shows, so a screen sets the title through `useDocumentTitle`, which restores the previous title on cleanup.
+- Document title: `index.html` carries the static site title, shown until JS runs and on every screen that sets none. A rendered `<title>` lands after it in `<head>` and never shows, so a screen renders `DocumentTitle` (`components/ui/document-title/`) with a page key from `DOCUMENT_TITLE_PAGES`. It renders nothing: `useDocumentTitle` inside it sets the title and restores the previous one on cleanup. Mount one at a time (Explore renders it for the Expanded panel, the Panels' pages render none).
 
 ## Declarative, conventional React
 
@@ -35,9 +35,10 @@ Syntax: https://tsrx.dev/features.
 
 ## Pages, hooks and small components
 
-- A page describes the top-level logic of the screen: which components it shows, in what order, with what content. It calls no hooks; what needs one (the intl, the route, the document title) lives in a component or a hook of its own that the page renders or reads through a component.
-- A hook isolates a side effect: a network call, a resource read, complex async logic, a subscription. Plain rendering logic and markup are not a hook's job.
-- Build small components and delegate to them. A part of the markup with a meaning of its own is a component of its own: a "Benefits" block in a card's back is `TakeoverCardBodyBenefits`, not a `<p>` inside the card (`structure.md`, "The colocation rule", for where it lives).
+- A page describes the top-level logic. it can initialise services, use authentication or context wrappers, decide with branch of domain components to load depending on the route etc. It calls hooks speringly, serving the page obligations.
+- A hook isolates side effects: a network call, a resource read, complex async logic incl. react native use hooks. When you see 2 or more hooks in a component think if it makes sense to create a hook.
+- Build small components and delegate to them to render UI part that fits a boundary. eg, asection that renders benefits could live in a `Benefits` component.
+- A page does not translate. A component takes the id of its message (a `MessageId` prop: `<Heading message="explore.panel.skills.title" />`, `WalkingToggle`'s `labels`) and formats it inside with `useIntl`. A component that renders a list takes the list and loops inside (`<SkillGroups groups={SKILLS_CONTENT.groups} />`), not a `@for` in the page.
 
 ## Shared state: signals
 

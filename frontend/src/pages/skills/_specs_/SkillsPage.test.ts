@@ -69,11 +69,9 @@ describe("SkillsPage", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Copied");
   });
 
-  it("shows a band for every Skill group, in the content's order, in one accordion", () => {
-    const { container } = renderPage();
-    const accordion = container.querySelector(`.${styles["skills-page__accordion"]}`)!;
-    expect(accordion.children).toHaveLength(SKILLS_CONTENT.groups.length);
-    expect(accordion.querySelectorAll("article")).toHaveLength(0);
+  it("shows a band for every Skill group, in the content's order", () => {
+    renderPage();
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(SKILLS_CONTENT.groups.length);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Programming languages",
       "Frontend",
@@ -127,11 +125,6 @@ describe("SkillsPage", () => {
 
   it("has square corners", () => {
     expect(stylesheet).not.toMatch(/border-radius/);
-  });
-
-  it("ends the accordion's bands with a strip, and has none above them", () => {
-    expect(stylesheet).toMatch(/\.skills-page__accordion::after\s*{[^}]*content:\s*""[^}]*height:/);
-    expect(stylesheet).not.toMatch(/\.skills-page__accordion::before/);
   });
 
   it("opens one Skill's overview with its arrow", () => {

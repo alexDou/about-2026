@@ -1,7 +1,7 @@
 import "octane/signals";
-import { useIntl } from "../../../../../hooks/use-intl";
-import { headingOpen, overviews$, toggleHeading } from "../../overviews";
-import { SkillEntry } from "../../skill-entry";
+import { useIntl } from "@/hooks/use-intl";
+import { headingOpen, overviews$, toggleHeading } from "@/components/domain/skills/overviews";
+import { SkillEntry } from "@/components/domain/skills/skill-entry";
 import styles from "./styles.module.css";
 import type { SkillSubgroupProps } from "./types";
 

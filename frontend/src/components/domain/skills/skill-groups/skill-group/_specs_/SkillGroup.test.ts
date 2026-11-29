@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, within } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it } from "vitest";
-import { intlWrapper } from "../../../../../i18n";
-import { reset, toggleSkill } from "../../overviews";
-import type { SkillEntrySkill } from "../../skill-entry";
+import { intlWrapper } from "@/i18n";
+import { reset, toggleSkill } from "@/components/domain/skills/overviews";
+import type { SkillEntrySkill } from "@/components/domain/skills/skill-entry";
 import { SkillGroup } from "../SkillGroup.tsrx";
 import type { SkillGroupData } from "../types";
 

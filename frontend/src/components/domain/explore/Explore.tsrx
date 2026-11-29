@@ -1,6 +1,6 @@
 import "octane/signals";
 import { useRef } from "octane";
-import { useDocumentTitle } from "../../../hooks/use-document-title";
+import { DOCUMENT_TITLE_PAGES, DocumentTitle } from "../../ui/document-title";
 import { useIntl } from "../../../hooks/use-intl";
 import {
   EXPLORE_KIND,
@@ -45,19 +45,9 @@ export function Explore() @{
 
   useExploreFocus(expanded, root);
   useThemeColor(expanded && COLOR_TOKEN_BY_PANEL[expanded]);
-  useDocumentTitle(
-    expanded
-      ? intl.formatMessage(
-          { id: "explore.expanded.documentTitle" },
-          {
-            panel: intl.formatMessage({ id: TITLE_BY_PANEL[expanded] }),
-            site: intl.formatMessage({ id: "site.title" }),
-          },
-        )
-      : intl.formatMessage({ id: "site.title" }),
-  );
 
   <main ref={root} class={styles["explore"]}>
+    <DocumentTitle page={expanded ?? DOCUMENT_TITLE_PAGES.site} />
     <ul class={styles["explore__panels"]}>
       @for (const panel of PANEL_IDS; key panel) {
         const { href, onClick } = link(expandedExplore(panel));

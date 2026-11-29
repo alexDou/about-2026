@@ -1,6 +1,6 @@
-import type { MessageId } from "../../../../../i18n";
-import type { OverviewHeading } from "../../overviews";
-import type { SkillEntrySkill } from "../../skill-entry";
+import type { MessageId } from "@/i18n";
+import type { OverviewHeading } from "@/components/domain/skills/overviews";
+import type { SkillEntrySkill } from "@/components/domain/skills/skill-entry";
 
 /** A Skill subgroup as the block shows it. */
 export type SkillSubgroupData = {

@@ -1,3 +1,5 @@
+import type { MessageId } from "@/i18n";
+
 export type RingWeave = {
   /** Waves around the O. */
   petals: number;
@@ -24,8 +26,8 @@ export type WeaveSettings = {
 };
 
 export type AnimatedLogoProps = {
-  /** Accessible name of the logo button. */
-  label: string;
+  /** The id of the message that is the logo button's accessible name. */
+  label: MessageId;
   onClick?: (event: MouseEvent) => void;
   /** Overrides the tuned weave settings. */
   settings?: WeaveSettings;

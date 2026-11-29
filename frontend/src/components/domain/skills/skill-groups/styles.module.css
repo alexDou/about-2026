@@ -1,0 +1,13 @@
+/*
+ * One accordion for all the groups, after the CodePen "CSS Responsive animated Accordion": the
+ * bands stacked in one wrapper, a strip of the darkest tone below them. Square corners.
+ */
+.skill-groups {
+  display: grid;
+}
+
+.skill-groups::after {
+  content: "";
+  height: 1rem;
+  background: var(--skills-heading-open);
+}

@@ -2,7 +2,7 @@ import { ContactForm } from "../../components/domain/contact/contact-form";
 import { ContactPanel } from "../../components/domain/contact/contact-panel";
 import { OfflineNote } from "../../components/domain/offline-note";
 import { Heading } from "../../components/ui/heading";
-import { useIntl } from "../../hooks/use-intl";
+import { Subtitle } from "../../components/ui/subtitle";
 import { CONTACT_CONTENT } from "./content";
 import globe from "./media/globe.svg";
 import styles from "./styles.module.css";
@@ -12,14 +12,10 @@ import styles from "./styles.module.css";
  * it, which the panel lays out.
  */
 export function ContactPage() @{
-  const intl = useIntl();
-
   <section class={styles["contact-page"]}>
     <header class={styles["contact-page__header"]}>
       <Heading message={CONTACT_CONTENT.title} />
-      <p class={styles["contact-page__subtitle"]}>
-        {intl.formatMessage({ id: CONTACT_CONTENT.subtitle })}
-      </p>
+      <Subtitle message={CONTACT_CONTENT.subtitle} />
     </header>
     <OfflineNote />
     <ContactPanel content={CONTACT_CONTENT} media={{ globe }}>

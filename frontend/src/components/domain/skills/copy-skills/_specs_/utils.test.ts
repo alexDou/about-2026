@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { MessageId } from "../../../../../i18n";
 import { buildSkillsText } from "../utils";
 import type { SkillsTextFormat } from "../types";
-import type { SkillGroupData } from "../../skill-group";
+import type { SkillGroupData } from "../../skill-groups";
 
 // Message ids stand in for their texts, so the tests do not depend on the wording.
 const format: SkillsTextFormat = {

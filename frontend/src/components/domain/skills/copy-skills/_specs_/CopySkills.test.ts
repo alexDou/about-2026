@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@octanejs/testing-library";
-import type { SkillGroupData } from "../../skill-group";
+import type { SkillGroupData } from "../../skill-groups";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import type { MessageId } from "../../../../../i18n";
