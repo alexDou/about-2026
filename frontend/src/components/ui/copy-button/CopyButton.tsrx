@@ -1,14 +1,8 @@
-import cx from "classnames";
+import { ActionButton } from "../action-button";
 import { useClipboard } from "@/hooks/use-clipboard";
-import { COPIED_MS, COPY_BUTTON_PANELS } from "./config";
+import { COPIED_MS } from "./config";
 import styles from "./styles.module.css";
-import type { CopyButtonPanel, CopyButtonProps } from "./types";
-
-/** The class that gives the button each page's own colour. */
-const PANEL_CLASSES: Record<CopyButtonPanel, string> = {
-  [COPY_BUTTON_PANELS.skills]: "copy-button--skills",
-  [COPY_BUTTON_PANELS.whatIDo]: "copy-button--what-i-do",
-};
+import type { CopyButtonProps } from "./types";
 
 /**
  * A button that puts text on the clipboard. Its copied label shows to its left for a moment, in a
@@ -18,10 +12,8 @@ const PANEL_CLASSES: Record<CopyButtonPanel, string> = {
 export function CopyButton({ label, copiedLabel, panel, getText }: CopyButtonProps) @{
   const { copied, copy } = useClipboard(COPIED_MS);
 
-  <div class={cx(styles["copy-button"], styles[PANEL_CLASSES[panel]])}>
+  <div class={styles["copy-button"]}>
     <output class={styles["copy-button__status"]}>{copied ? copiedLabel : ""}</output>
-    <button type="button" class={styles["copy-button__button"]} onClick={() => copy(getText())}>
-      {label}
-    </button>
+    <ActionButton label={label} panel={panel} onClick={() => copy(getText())} />
   </div>;
 }

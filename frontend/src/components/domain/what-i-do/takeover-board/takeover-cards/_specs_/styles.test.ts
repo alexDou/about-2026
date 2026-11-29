@@ -12,7 +12,7 @@ describe("TakeoverCards stylesheet", () => {
 
   it("moves the cards of a new deal in a View Transition group, with a duration", () => {
     expect(CSS).toMatch(
-      /::view-transition-group\(:global\(\.takeover-cards__card\)\)\s*{[^}]*animation-duration:\s*\d+ms/,
+      /::view-transition-group\(:global\(\.takeover-cards__card\)\)\s*{[^}]*animation-duration:\s*var\(--shuffle-move\)/,
     );
   });
 

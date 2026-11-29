@@ -1,0 +1,35 @@
+import { fireEvent, render, screen } from "@octanejs/testing-library";
+import { describe, expect, it, vi } from "vitest";
+import { ACTION_BUTTON_PANELS, ActionButton } from "..";
+import type { ActionButtonPanel } from "..";
+
+const renderButton = (
+  onClick = vi.fn<() => void>(),
+  panel: ActionButtonPanel = ACTION_BUTTON_PANELS.skills,
+) => render(ActionButton, { props: { label: "Do it", panel, onClick } });
+
+describe("ActionButton", () => {
+  it("is a button, not a submit, named by its label", () => {
+    renderButton();
+    const button = screen.getByRole("button", { name: "Do it" });
+    expect(button).toHaveAttribute("type", "button");
+  });
+
+  it("calls onClick at each click", () => {
+    const onClick = vi.fn<() => void>();
+    renderButton(onClick);
+    fireEvent.click(screen.getByRole("button", { name: "Do it" }));
+    fireEvent.click(screen.getByRole("button", { name: "Do it" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("takes the colour of the page it sits on", () => {
+    renderButton(undefined, ACTION_BUTTON_PANELS.whatIDo);
+    expect(screen.getByRole("button")).toHaveClass("action-button", "action-button--what-i-do");
+  });
+
+  it("has a class for Skills as well", () => {
+    renderButton(undefined, ACTION_BUTTON_PANELS.skills);
+    expect(screen.getByRole("button")).toHaveClass("action-button--skills");
+  });
+});

@@ -1,5 +1,4 @@
 import { Heading } from "../../components/ui/heading";
-import { useIntl } from "../../hooks/use-intl";
 import { AboutStatusBadges } from "../../components/domain/about/about-status-badges";
 import { AboutBioCard } from "../../components/domain/about/about-bio-card";
 import { AboutEducationCard } from "../../components/domain/about/about-education-card";
@@ -33,11 +32,9 @@ const TOP_CARD_MEDIA: AboutTopCardMedia = {
 
 /** The About Panel's page: the badge row, the top card, then the lower cards. */
 export function AboutPage() @{
-  const intl = useIntl();
-
   <section class={styles["about-page"]}>
     // Read, not seen: the badges and the card open the page, as in the reference.
-    <Heading text={intl.formatMessage({ id: "explore.panel.about.title" })} visuallyHidden />
+    <Heading message="explore.panel.about.title" visuallyHidden />
     <AboutStatusBadges badges={ABOUT_CONTENT.badges} />
     <AboutTopCard content={ABOUT_CONTENT} media={TOP_CARD_MEDIA} />
     <div class={styles["about-page__cards"]}>

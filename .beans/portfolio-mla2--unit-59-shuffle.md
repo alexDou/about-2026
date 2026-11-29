@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-24T13:52:15Z
-updated_at: 2026-11-29T13:44:21Z
+updated_at: 2026-11-29T14:04:30Z
 parent: portfolio-349l
 blocked_by:
     - portfolio-rg5l
@@ -43,3 +43,11 @@ Shuffle, on the left of the control row, deals a new random order and releases e
 - Each card sits in an Octane `<ViewTransition>` named by its Takeover; the stylesheet gives the group animation 450ms and none under reduced motion. Checked in Chromium: the transition starts and moves the cards; with reduced motion no animation plays; without the API the order changes at once.
 - "Shuffle" is the message `what-i-do.shuffle`. `shuffled` moved from the cards to the board; `TakeoverCards` shows the order it is given.
 - Left as they are, for the Owner: the page still calls `useIntl` for its heading (before this bean); `CopyTakeovers` and `TakeoverCards` are now only used by the board and could sit inside its folder; `ShuffleButton` repeats `CopyButton`'s styling and could share a `ui/` button when Skills gets its Shuffle.
+
+
+## Follow-up (Owner's review)
+
+- `Heading` takes a message id (`message`) and calls `useIntl` itself, so no page needs the hook for its heading; every page uses it that way. `WhatIDoPage`, `AboutPage` and `ChatWithMePage` call no hooks now.
+- New `ui/action-button` (`ActionButton`, `ACTION_BUTTON_PANELS`): the page-coloured control button. `CopyButton` (status + button) and `ShuffleButton` use it; `COPY_BUTTON_PANELS` is gone.
+- `CopyTakeovers` and `TakeoverCards` now sit inside `takeover-board/`, their only consumer.
+- The 450ms is the token `--shuffle-move` in `styles/tokens.css`.

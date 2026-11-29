@@ -1,4 +1,4 @@
-import type { TakeoverCardsGroup, TakeoverCardsTakeover } from "../takeover-cards";
+import type { TakeoverCardsGroup, TakeoverCardsTakeover } from "./takeover-cards";
 
 export type TakeoverBoardProps = {
   /** Every Takeover group the Takeovers name, in copy order. */

@@ -23,6 +23,10 @@ describe("tokens.css", () => {
   };
   const tokens = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, resolve(v)]));
 
+  it("has a duration for Shuffle's move of the cards", () => {
+    expect(tokens["--shuffle-move"]).toMatch(/^\d+ms$/);
+  });
+
   it.each([
     ["--panel-about", "#25363a"],
     ["--panel-what-i-do", "#d1dcd9"],

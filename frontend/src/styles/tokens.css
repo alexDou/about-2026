@@ -76,6 +76,9 @@
   --seq-stripe-fade: 400ms;
   --seq-expanded-fade: 150ms;
 
+  /* Shuffle (What I do) moves every card to its new place (a View Transition). */
+  --shuffle-move: 450ms;
+
   --font-panel: "Overused Grotesk", system-ui, sans-serif;
   --font-site: "Amethysta", serif;
   --font-heading: "Playfair Display", Georgia, serif;

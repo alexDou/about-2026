@@ -1,4 +1,5 @@
-import { CopyButton, COPY_BUTTON_PANELS } from "@/components/ui/copy-button";
+import { ACTION_BUTTON_PANELS } from "@/components/ui/action-button";
+import { CopyButton } from "@/components/ui/copy-button";
 import { useIntl } from "@/hooks/use-intl";
 import type { CopyTakeoversProps } from "./types";
 import { buildTakeoversText } from "./utils";
@@ -10,7 +11,7 @@ export function CopyTakeovers({ groups, takeovers }: CopyTakeoversProps) @{
   <CopyButton
     label={intl.formatMessage({ id: "what-i-do.copyTakeovers" })}
     copiedLabel={intl.formatMessage({ id: "what-i-do.copied" })}
-    panel={COPY_BUTTON_PANELS.whatIDo}
+    panel={ACTION_BUTTON_PANELS.whatIDo}
     getText={() =>
       buildTakeoversText(groups, takeovers, {
         message: (id) => intl.formatMessage({ id }),

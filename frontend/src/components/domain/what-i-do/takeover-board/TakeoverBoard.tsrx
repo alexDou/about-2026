@@ -1,6 +1,6 @@
 import { startTransition, useState } from "octane";
-import { CopyTakeovers } from "../copy-takeovers";
-import { TakeoverCards } from "../takeover-cards";
+import { CopyTakeovers } from "./copy-takeovers";
+import { TakeoverCards } from "./takeover-cards";
 import { ShuffleButton } from "./shuffle-button";
 import styles from "./styles.module.css";
 import type { TakeoverBoardProps } from "./types";

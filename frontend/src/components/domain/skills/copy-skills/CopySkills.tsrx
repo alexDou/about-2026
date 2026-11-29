@@ -1,4 +1,5 @@
-import { CopyButton, COPY_BUTTON_PANELS } from "@/components/ui/copy-button";
+import { ACTION_BUTTON_PANELS } from "@/components/ui/action-button";
+import { CopyButton } from "@/components/ui/copy-button";
 import { useIntl } from "@/hooks/use-intl";
 import { formatCertificateDate } from "../format-certificate-date";
 import type { CopySkillsProps } from "./types";
@@ -11,7 +12,7 @@ export function CopySkills({ groups }: CopySkillsProps) @{
   <CopyButton
     label={intl.formatMessage({ id: "skills.copySkills" })}
     copiedLabel={intl.formatMessage({ id: "skills.copied" })}
-    panel={COPY_BUTTON_PANELS.skills}
+    panel={ACTION_BUTTON_PANELS.skills}
     getText={() =>
       buildSkillsText(groups, {
         message: (id) => intl.formatMessage({ id }),

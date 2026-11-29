@@ -16,7 +16,7 @@ export function ContactPage() @{
 
   <section class={styles["contact-page"]}>
     <header class={styles["contact-page__header"]}>
-      <Heading text={intl.formatMessage({ id: CONTACT_CONTENT.title })} />
+      <Heading message={CONTACT_CONTENT.title} />
       <p class={styles["contact-page__subtitle"]}>
         {intl.formatMessage({ id: CONTACT_CONTENT.subtitle })}
       </p>

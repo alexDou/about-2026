@@ -19,7 +19,7 @@ export function SkillsPage() @{
   useEffect(() => reset, []);
 
   <section class={styles["skills-page"]}>
-    <Heading text={intl.formatMessage({ id: "explore.panel.skills.title" })} />
+    <Heading message="explore.panel.skills.title" />
     <div class={styles["skills-page__header-row"]}>
       <WalkingToggle
         position={expandedOf(overviews$.get(), SKILLS_CONTENT.groups)}

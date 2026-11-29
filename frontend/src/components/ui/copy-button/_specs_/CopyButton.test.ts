@@ -1,13 +1,19 @@
 import { act, fireEvent, render, screen } from "@octanejs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { COPIED_MS } from "../config";
-import { COPY_BUTTON_PANELS, CopyButton } from "..";
+import { ACTION_BUTTON_PANELS } from "../../action-button";
+import { CopyButton } from "..";
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
 const renderButton = (getText: () => string = () => "the text") =>
   render(CopyButton, {
-    props: { label: "Copy it", copiedLabel: "Copied!", panel: COPY_BUTTON_PANELS.skills, getText },
+    props: {
+      label: "Copy it",
+      copiedLabel: "Copied!",
+      panel: ACTION_BUTTON_PANELS.skills,
+      getText,
+    },
   });
 
 const click = async () => {

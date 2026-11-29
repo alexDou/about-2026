@@ -6,7 +6,7 @@ import { TAKEOVER_CARD_TONES } from "../config";
 const css = readFileSync(resolve(import.meta.dirname, "../styles.module.css"), "utf8");
 /** The site's tokens, which some of the card's colours point at. */
 const tokens = readFileSync(
-  resolve(import.meta.dirname, "../../../../../../styles/tokens.css"),
+  resolve(import.meta.dirname, "../../../../../../../styles/tokens.css"),
   "utf8",
 );
 
