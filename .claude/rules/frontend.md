@@ -33,6 +33,12 @@ Syntax: https://tsrx.dev/features.
 - Imperative code is the exception: it needs the user's agreement before it is written, each time. When a browser API leaves no declarative way (a `meta` tag, `scrollTo`, a global key listener), say so and ask first.
 - Where an effect is left, it only syncs state with something outside React, and cleans up after itself.
 
+## Pages, hooks and small components
+
+- A page describes the top-level logic of the screen: which components it shows, in what order, with what content. It calls no hooks; what needs one (the intl, the route, the document title) lives in a component or a hook of its own that the page renders or reads through a component.
+- A hook isolates a side effect: a network call, a resource read, complex async logic, a subscription. Plain rendering logic and markup are not a hook's job.
+- Build small components and delegate to them. A part of the markup with a meaning of its own is a component of its own: a "Benefits" block in a card's back is `TakeoverCardBodyBenefits`, not a `<p>` inside the card (`structure.md`, "The colocation rule", for where it lives).
+
 ## Shared state: signals
 
 - State several components read and change is an Octane signal, shared as a module: the module holds one scope (`createScope`), one signal whose value is the state, derived signals for what components read, and plain functions that change it. Components import the handles and the functions directly; no context, no props for it. Example: `components/domain/explore/motion/motion.ts`. Use it where the thing is one per document (one Explore). Keep the rules of the state in plain pure functions next to it (`state.ts`), tested without the framework.
