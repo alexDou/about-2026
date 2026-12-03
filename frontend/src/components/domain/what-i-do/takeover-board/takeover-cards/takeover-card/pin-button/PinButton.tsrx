@@ -1,4 +1,3 @@
-import cx from "classnames";
 import { ICON_SIZES, Icon } from "@/components/ui/icon";
 import { useIntl } from "@/hooks/use-intl";
 import pinIcon from "./media/pin.svg";
@@ -15,7 +14,7 @@ export function PinButton({ held, onClick, onKeyDown, buttonRef }: PinButtonProp
 
   <button
     type="button"
-    class={cx(styles["pin-button"], held && styles["pin-button--held"])}
+    class={[styles["pin-button"], held && styles["pin-button--held"]]}
     ref={buttonRef}
     aria-label={intl.formatMessage({ id: held ? "what-i-do.unpin" : "what-i-do.pin" })}
     onClick={onClick}

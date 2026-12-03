@@ -119,7 +119,7 @@ Syntax: https://tsrx.dev/features.
 - A class name is lowercase chunks: the module's name, then what the class does. The module's name is its component's name in kebab-case, which is its folder's name (`structure.md`, "Naming"): `Slot` → `slot`, `ExpandedPanel` → `expanded-panel`. A page is the one difference: its folder drops `Page`, its class keeps it (`AboutPage` in `pages/about/` → `about-page`).
 - Nesting and variants follow BEM. The module's root element is the block (`.expanded-panel`). A part inside it is an element, `block__part` (`.expanded-panel__close-bar`). A variant is a modifier, `block--variant` or `block__part--variant` (`.slot--stripe`, `.slot__view--hidden`). Words inside a chunk are joined by `-`.
 - An element hangs off the block, never off another element: `.stripe__link`, not `.stripe__title__link`.
-- Every class of a module starts with its block, so a class read alone says where it lives. A modifier is always used next to its base class (`class={cx(styles["slot"], styles["slot--stripe"])}`).
+- Every class of a module starts with its block, so a class read alone says where it lives. A modifier is always used next to its base class (`class={[styles["slot"], styles["slot--stripe"]]}`; Octane composes a `class` array and drops falsy entries, so a conditional class is `cond && styles["…"]` in the array).
 - The CSS Module keys are the class names as written: `styles["slot__view--hidden"]`. Rspack and Vitest export them as-is, no camelCase. A variant picked at runtime builds the key from its constant: ``styles[`slot--${tone}`]``.
 - The same names serve as `view-transition-class` values, which stay global: write them `:global(.slot__view)` inside `::view-transition-*()`.
 

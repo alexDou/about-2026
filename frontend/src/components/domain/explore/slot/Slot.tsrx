@@ -1,5 +1,4 @@
 import "octane/signals";
-import cx from "classnames";
 import { entering$ } from "../motion";
 import { SLOT_VIEWS } from "./config";
 import styles from "./styles.module.css";
@@ -12,12 +11,12 @@ import type { SlotProps } from "./types";
  */
 export function Slot({ tone, view, children }: SlotProps) @{
   <li
-    class={cx(
+    class={[
       styles["slot"],
       styles[`slot--${tone}`],
       styles[`slot--${view}`],
       entering$.get() && view === SLOT_VIEWS.panel && styles["slot--entering"],
-    )}
+    ]}
   >
     <div class={styles["slot__view"]}>{children}</div>
   </li>;

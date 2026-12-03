@@ -1,4 +1,3 @@
-import cx from "classnames";
 import { ACTION_BUTTON_PANELS } from "./config";
 import styles from "./styles.module.css";
 import type { ActionButtonPanel, ActionButtonProps } from "./types";
@@ -16,7 +15,7 @@ const PANEL_CLASSES: Record<ActionButtonPanel, string> = {
 export function ActionButton({ label, panel, onClick }: ActionButtonProps) @{
   <button
     type="button"
-    class={cx(styles["action-button"], styles[PANEL_CLASSES[panel]])}
+    class={[styles["action-button"], styles[PANEL_CLASSES[panel]]]}
     onClick={onClick}
   >
     {label}

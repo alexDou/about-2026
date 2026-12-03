@@ -53,7 +53,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
   - Mobile: the other Panels shrink to rows of title height plus a little padding (at least 44px), without Sublabels, not sticky.
 - **Colors**
   - Panel palette: About `#25363a`, What I do `#d1dcd9`, Skills `#67b3a8`, Chat with me `#4c839f`, Contact `#5c8b70`. Text comes from the palette too: `#d1dcd9` on About, `#25363a` on the other four. The Landing palette stays as is.
-  - The palette colors are global tokens; each component switches a tone class by prop (`classnames`).
+  - The palette colors are global tokens; each component switches a tone class by prop (a `class` array).
   - `#25363a` reaches only about 3:1 on the blue and green Panels: enough for titles, below AA for body text. Body text in Chat with me and Contact therefore sits on a `#d1dcd9` surface (Units 4 and 7).
 - **Motion**
   - Every route change plays its transition, whatever caused it: the logo click, a Panel title, a Stripe, the close button, Escape, a direct visit to `/explore`, a reload of it and browser Back/Forward alike (a direct visit or reload of an Expanded panel shows it at once under Explore's entrance, see Stages). The site does not track the cause of a change or what was open before (ADR 0004).

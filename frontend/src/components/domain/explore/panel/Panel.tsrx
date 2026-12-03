@@ -1,5 +1,4 @@
 import "octane/signals";
-import cx from "classnames";
 import { entering$, titleShown } from "../motion";
 import { PanelLabel } from "./panel-label";
 import { PanelSubLabel } from "./panel-sub-label";
@@ -11,7 +10,7 @@ import type { PanelProps } from "./types";
  * one. Its title fades in as the last step of Explore's entrance and tells Explore's motion.
  */
 export function Panel({ panel, href, onClick }: PanelProps) @{
-  <div class={cx(styles["panel"], entering$.get() && styles["panel--entering"])}>
+  <div class={[styles["panel"], entering$.get() && styles["panel--entering"]]}>
     <div
       class={styles["panel__content"]}
       onAnimationEnd={(event) => {

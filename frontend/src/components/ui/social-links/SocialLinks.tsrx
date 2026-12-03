@@ -1,4 +1,3 @@
-import cx from "classnames";
 import { Icon, ICON_SIZES } from "../icon";
 import { PROFILE_ICONS, PROFILE_LOOKS } from "./config";
 import styles from "./styles.module.css";
@@ -6,11 +5,11 @@ import type { SocialLinksProps } from "./types";
 
 /** The Owner's profiles elsewhere, one icon link each, named by its label. */
 export function SocialLinks({ profiles, look = PROFILE_LOOKS.plain }: SocialLinksProps) @{
-  <ul class={cx(styles["social-links"], styles[`social-links--${look}`])}>
+  <ul class={[styles["social-links"], styles[`social-links--${look}`]]}>
     @for (const profile of profiles; key profile.kind) {
       <li>
         <a
-          class={cx(styles["social-links__link"], styles[`social-links__link--${look}`])}
+          class={[styles["social-links__link"], styles[`social-links__link--${look}`]]}
           href={profile.url}
           aria-label={profile.label}
         >

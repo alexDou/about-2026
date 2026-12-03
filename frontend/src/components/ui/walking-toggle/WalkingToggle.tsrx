@@ -1,4 +1,3 @@
-import cx from "classnames";
 import { useEffect, useState } from "octane";
 import { useSvgId } from "@/hooks/use-svg-id";
 import styles from "./styles.module.css";
@@ -43,7 +42,7 @@ export function WalkingToggle({ labels, position, onChange }: WalkingToggleProps
   <span class={styles["walking-toggle"]}>
     <button
       type="button"
-      class={cx(styles["walking-toggle__track"], on && styles["walking-toggle__track--on"])}
+      class={[styles["walking-toggle__track"], on && styles["walking-toggle__track--on"]]}
       aria-label={label}
       onClick={() => {
         setOn(!on);
@@ -52,10 +51,10 @@ export function WalkingToggle({ labels, position, onChange }: WalkingToggleProps
       }}
     />
     <svg
-      class={cx(
+      class={[
         styles["walking-toggle__handle"],
         toggled && styles["walking-toggle__handle--walking"],
-      )}
+      ]}
       viewBox="0 0 24 36"
       aria-hidden="true"
       focusable="false"
