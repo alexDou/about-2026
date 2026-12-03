@@ -15,13 +15,13 @@ import { ExpandedPanel } from "./expanded-panel";
 import { Panel } from "./panel";
 import { Slot } from "./slot";
 import { Stripe } from "./stripe";
-import { CLOSE_BY_PANEL, COLOR_TOKEN_BY_PANEL, TONE_BY_PANEL } from "./config";
+import { CLOSE_BY_PANEL, CLOSE_TONE_BY_PANEL, COLOR_TOKEN_BY_PANEL, TONE_BY_PANEL } from "./config";
 import { useExploreFocus } from "./hooks/use-explore-focus";
 import { busy$ } from "./motion";
 import { useExploreSync } from "./hooks/use-explore-sync";
 import { useThemeColor } from "./hooks/use-theme-color";
 import styles from "./styles.module.css";
-import { ignoredWhileBusy, nextPanel, scrollingUpFirst, viewOf } from "./utils";
+import { ignoredWhileBusy, scrollingUpFirst, viewOf } from "./utils";
 
 /**
  * The five Panels, each in its own slot: all in their default look, or one of them expanded to
@@ -62,7 +62,7 @@ export function Explore() @{
           } @else if (expanded === panel) {
             <ExpandedPanel
               closeLabel={intl.formatMessage({ id: CLOSE_BY_PANEL[panel] })}
-              nextTone={TONE_BY_PANEL[nextPanel(panel)]}
+              closeTone={CLOSE_TONE_BY_PANEL[panel]}
               onClose={close}
             >
               <Outlet />

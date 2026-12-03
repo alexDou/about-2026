@@ -1,4 +1,4 @@
-import { EXPLORE_KIND, PANEL_IDS, exploreAt, isPlainClick } from "@/hooks/use-route";
+import { EXPLORE_KIND, exploreAt, isPlainClick } from "@/hooks/use-route";
 import type { ExploreState, ExploreViewTransition, PanelId } from "@/hooks/use-route";
 import { SLOT_VIEWS } from "./slot";
 import type { SlotView } from "./slot";
@@ -38,11 +38,6 @@ export const exploreViewTransition: ExploreViewTransition = {
 export function viewOf(expanded: PanelId | null, panel: PanelId): SlotView {
   if (expanded === null) return SLOT_VIEWS.panel;
   return expanded === panel ? SLOT_VIEWS.expanded : SLOT_VIEWS.stripe;
-}
-
-/** The Panel after `panel` in Explore order; the last one is followed by the first. */
-export function nextPanel(panel: PanelId): PanelId {
-  return PANEL_IDS[(PANEL_IDS.indexOf(panel) + 1) % PANEL_IDS.length]!;
 }
 
 /**

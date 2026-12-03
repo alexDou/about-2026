@@ -1,7 +1,6 @@
 /*
- * The button is its SVG: a circle in `--close-button-fill`, two thin rings and an (x) in
- * `--close-button-ink`, both set by a tone below. Without one, it is transparent and drawn in the
- * text colour.
+ * The button is its SVG: a transparent circle, two thin rings and an (x) in `--close-button-ink`,
+ * set by a tone below. Without one, it is drawn in the text colour.
  */
 .close-button {
   display: block;
@@ -15,29 +14,24 @@
   cursor: pointer;
 }
 
-/* The tones: a Panel's colour inside, its text colour for the rings and (x) (tokens.css). */
+/* The tones: a Panel's text colour for the rings and (x) (tokens.css). */
 .close-button--ink {
-  --close-button-fill: var(--panel-about);
   --close-button-ink: var(--text-on-dark);
 }
 
 .close-button--mist {
-  --close-button-fill: var(--panel-what-i-do);
   --close-button-ink: var(--text-on-light);
 }
 
 .close-button--teal {
-  --close-button-fill: var(--panel-skills);
   --close-button-ink: var(--text-on-light);
 }
 
 .close-button--blue {
-  --close-button-fill: var(--panel-chat);
   --close-button-ink: var(--text-on-light);
 }
 
 .close-button--green {
-  --close-button-fill: var(--panel-contact);
   --close-button-ink: var(--text-on-light);
 }
 
@@ -49,17 +43,13 @@
 }
 
 .close-button__fill {
-  fill: var(--close-button-fill, transparent);
+  fill: transparent;
   transition: fill 120ms ease;
 }
 
-/* A hover darkens the fill a little toward the ink. */
+/* A hover tints the circle a little with the ink. */
 .close-button:hover .close-button__fill {
-  fill: color-mix(
-    in srgb,
-    var(--close-button-fill, transparent) 82%,
-    var(--close-button-ink, currentColor)
-  );
+  fill: color-mix(in srgb, var(--close-button-ink, currentColor) 18%, transparent);
 }
 
 .close-button__ring {

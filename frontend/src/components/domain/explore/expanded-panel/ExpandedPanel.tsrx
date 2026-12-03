@@ -4,12 +4,12 @@ import styles from "./styles.module.css";
 import type { ExpandedPanelProps } from "./types";
 
 /**
- * The one Panel opened to fill Explore: its page, a close button in the next Panel's tone, and
+ * The one Panel opened to fill Explore: its page, a close button in the tone it is given, and
  * Escape to close.
  */
 export function ExpandedPanel({
   closeLabel,
-  nextTone,
+  closeTone,
   onClose,
   children,
 }: ExpandedPanelProps) @{
@@ -18,7 +18,7 @@ export function ExpandedPanel({
   <div class={styles["expanded-panel"]}>
     // First, so it comes first in the tab order; it sits over the page's top-right corner.
     <div class={styles["expanded-panel__close"]}>
-      <CloseButton label={closeLabel} tone={nextTone} onClick={onClose} />
+      <CloseButton label={closeLabel} tone={closeTone} onClick={onClose} />
     </div>
     <div class={styles["expanded-panel__page"]}>{children}</div>
   </div>;

@@ -66,17 +66,17 @@ Feature: Open and close a Panel
     And the close button is a target of at least 24 by 24 pixels
     And the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content
 
-  Scenario Outline: The close button is painted as the next Panel: its colour, its text colour for the rings and (x)
+  Scenario Outline: The close button is transparent, drawn in the next Panel's text colour, in What I do's colour on About and dark on Contact
     When I open "<path>"
-    Then the close button is filled in "<fill>" and drawn in "<ink>"
+    Then the close button is transparent and drawn in "<ink>"
 
     Examples:
-      | path       | fill              | ink             |
-      | /about     | --panel-what-i-do | --text-on-light |
-      | /what-i-do | --panel-skills    | --text-on-light |
-      | /skills    | --panel-chat      | --text-on-light |
-      | /chat      | --panel-contact   | --text-on-light |
-      | /contact   | --panel-about     | --text-on-dark  |
+      | path       | ink               |
+      | /about     | --panel-what-i-do |
+      | /what-i-do | --text-on-light   |
+      | /skills    | --text-on-light   |
+      | /chat      | --text-on-light   |
+      | /contact   | --text-on-light   |
 
   Scenario: Every change is a history entry and Back and Forward walk through them
     Given I open "/explore"

@@ -17,7 +17,7 @@ describe("CloseButton", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it("draws a filled circle, an outer and an inner ring and an (x), hidden from screen readers", () => {
+  it("draws a circle, an outer and an inner ring and an (x), hidden from screen readers", () => {
     const { container } = render(CloseButton, { props: { label: "Close", onClick: () => {} } });
     const svg = container.querySelector("button > svg.close-button__icon")!;
     expect(svg).toHaveAttribute("aria-hidden", "true");
@@ -34,7 +34,7 @@ describe("CloseButton", () => {
     expect(screen.getByRole("button").getAttribute("class")).toBe("close-button");
   });
 
-  it("takes a Panel's tone: its colour for the circle, its text colour for the rings and (x)", () => {
+  it("takes a Panel's tone: its text colour for the rings and (x)", () => {
     render(CloseButton, { props: { label: "Close", onClick: () => {}, tone: "blue" } });
     expect(screen.getByRole("button")).toHaveClass("close-button", "close-button--blue");
   });

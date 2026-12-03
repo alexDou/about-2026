@@ -16,6 +16,20 @@ export const TONE_BY_PANEL = {
   contact: "green",
 } as const satisfies Record<PanelId, (typeof PANEL_TONES)[number]>;
 
+/**
+ * The tone each Expanded panel's close button is drawn in: the next Panel's, in Explore order.
+ * Two Panels keep their own: About, whose ground is What I do's text colour (it is drawn in What
+ * I do's colour), and Contact, on which About's light text colour falls below 3:1 (it is drawn
+ * dark).
+ */
+export const CLOSE_TONE_BY_PANEL = {
+  about: "ink",
+  whatIDo: "teal",
+  skills: "blue",
+  chatWithMe: "green",
+  contact: "green",
+} as const satisfies Record<PanelId, (typeof PANEL_TONES)[number]>;
+
 /** The message that titles each Expanded panel's close button. */
 export const CLOSE_BY_PANEL = {
   about: "explore.panel.about.close",

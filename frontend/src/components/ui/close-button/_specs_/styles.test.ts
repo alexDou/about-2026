@@ -20,10 +20,9 @@ describe("close-button stylesheet", () => {
     expect(rule(".close-button")).toMatch(/border:\s*0/);
   });
 
-  it("fills the circle from --close-button-fill, transparent by default", () => {
-    expect(rule(".close-button__fill")).toMatch(
-      /fill:\s*var\(--close-button-fill,\s*transparent\)/,
-    );
+  it("leaves the circle transparent, whatever the tone", () => {
+    expect(rule(".close-button__fill")).toMatch(/fill:\s*transparent/);
+    expect(css).not.toMatch(/--close-button-fill/);
   });
 
   it("draws the rings and the (x) from --close-button-ink, the text colour by default", () => {
@@ -38,14 +37,14 @@ describe("close-button stylesheet", () => {
   });
 
   it.each([
-    ["ink", "--panel-about", "--text-on-dark"],
-    ["mist", "--panel-what-i-do", "--text-on-light"],
-    ["teal", "--panel-skills", "--text-on-light"],
-    ["blue", "--panel-chat", "--text-on-light"],
-    ["green", "--panel-contact", "--text-on-light"],
-  ])("paints the %s tone as its Panel: %s inside, %s for the rings and (x)", (tone, fill, ink) => {
-    const declarations = rule(`.close-button--${tone}`);
-    expect(declarations).toMatch(new RegExp(`--close-button-fill:\\s*var\\(${fill}\\)`));
-    expect(declarations).toMatch(new RegExp(`--close-button-ink:\\s*var\\(${ink}\\)`));
+    ["ink", "--text-on-dark"],
+    ["mist", "--text-on-light"],
+    ["teal", "--text-on-light"],
+    ["blue", "--text-on-light"],
+    ["green", "--text-on-light"],
+  ])("draws the rings and (x) of the %s tone in its Panel's text colour, %s", (tone, ink) => {
+    expect(rule(`.close-button--${tone}`)).toMatch(
+      new RegExp(`--close-button-ink:\\s*var\\(${ink}\\)`),
+    );
   });
 });

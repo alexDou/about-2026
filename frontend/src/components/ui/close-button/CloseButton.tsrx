@@ -2,9 +2,9 @@ import styles from "./styles.module.css";
 import type { CloseButtonProps } from "./types";
 
 /**
- * A small round close button: a filled circle with a thin outer ring, a thin inner ring and an (x),
- * in one SVG, painted in a Panel's tone. Its parent places it; the label names it for screen
- * readers.
+ * A small round close button: a transparent circle with a thin outer ring, a thin inner ring and
+ * an (x), in one SVG, drawn in a Panel's text colour. Its parent places it; the label names it for
+ * screen readers.
  */
 export function CloseButton({ label, onClick, tone }: CloseButtonProps) @{
   <button

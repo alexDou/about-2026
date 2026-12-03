@@ -111,32 +111,29 @@ Then(
 );
 
 Then(
-  "the close button is filled in {string} and drawn in {string}",
-  async function (this: PortfolioWorld, fill: string, ink: string) {
-    const colours = await this.page.getByRole("button", { name: /^Close / }).evaluate(
-      (el, tokens) => {
-        // A token's colour as the browser computes it, to compare with the SVG's paint.
-        const colour = (token: string) => {
-          const probe = document.createElement("i");
-          probe.style.color = `var(${token})`;
-          document.body.append(probe);
-          const value = getComputedStyle(probe).color;
-          probe.remove();
-          return value;
-        };
-        const [disc, outer, inner] = [...el.querySelectorAll("circle")];
-        return {
-          fill: getComputedStyle(disc!).fill,
-          rings: [getComputedStyle(outer!).stroke, getComputedStyle(inner!).stroke],
-          cross: getComputedStyle(el.querySelector("path")!).stroke,
-          expected: { fill: colour(tokens.fill), ink: colour(tokens.ink) },
-        };
-      },
-      { fill, ink },
-    );
-    expect(colours.fill).toBe(colours.expected.fill);
-    expect(colours.rings).toEqual([colours.expected.ink, colours.expected.ink]);
-    expect(colours.cross).toBe(colours.expected.ink);
+  "the close button is transparent and drawn in {string}",
+  async function (this: PortfolioWorld, ink: string) {
+    const colours = await this.page.getByRole("button", { name: /^Close / }).evaluate((el, ink) => {
+      // A token's colour as the browser computes it, to compare with the SVG's paint.
+      const colour = (token: string) => {
+        const probe = document.createElement("i");
+        probe.style.color = `var(${token})`;
+        document.body.append(probe);
+        const value = getComputedStyle(probe).color;
+        probe.remove();
+        return value;
+      };
+      const [disc, outer, inner] = [...el.querySelectorAll("circle")];
+      return {
+        fill: getComputedStyle(disc!).fill,
+        rings: [getComputedStyle(outer!).stroke, getComputedStyle(inner!).stroke],
+        cross: getComputedStyle(el.querySelector("path")!).stroke,
+        expected: colour(ink),
+      };
+    }, ink);
+    expect(colours.fill).toBe("rgba(0, 0, 0, 0)");
+    expect(colours.rings).toEqual([colours.expected, colours.expected]);
+    expect(colours.cross).toBe(colours.expected);
   },
 );
 

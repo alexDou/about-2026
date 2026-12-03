@@ -144,15 +144,22 @@ describe("Explore", () => {
     });
 
     it.each([
-      ["/about", "mist"],
+      // About's ground is the next Panel's text colour: About keeps its own, What I do's colour.
+      ["/about", "ink"],
       ["/what-i-do", "teal"],
       ["/skills", "blue"],
       ["/chat", "green"],
-      ["/contact", "ink"],
-    ])("paints the close button on %s in the next Panel's tone, %s", async (path, tone) => {
-      await renderExploreAt(path);
-      expect(screen.getByRole("button", { name: /^Close / })).toHaveClass(`close-button--${tone}`);
-    });
+      // About's light text colour is too faint on Contact: Contact keeps its own, dark one.
+      ["/contact", "green"],
+    ])(
+      "paints the close button on %s in the %s tone: the next Panel's, but their own on About and Contact",
+      async (path, tone) => {
+        await renderExploreAt(path);
+        expect(screen.getByRole("button", { name: /^Close / })).toHaveClass(
+          `close-button--${tone}`,
+        );
+      },
+    );
 
     it("titles the close button from the messages", async () => {
       await renderExploreAt("/skills", { "explore.panel.skills.close": "Skills schließen" });

@@ -7,8 +7,8 @@ export type CloseButtonProps = {
   label: string;
   onClick: () => void;
   /**
-   * A Panel's tone: the circle in its colour, the rings and (x) in its text colour. Defaults to
-   * none: transparent, drawn in the colour of the surrounding text.
+   * A Panel's tone: the rings and (x) in its text colour. Defaults to none: drawn in the colour of
+   * the surrounding text. The circle is transparent either way.
    */
   tone?: CloseButtonTone;
 };
