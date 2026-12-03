@@ -60,11 +60,23 @@ Feature: Open and close a Panel
     Then I am on "/skills"
     And the page heading reads "Skills"
 
-  Scenario: The close button is a titled corner, exactly in the Expanded panel's top-right corner
+  Scenario: The close button is a titled round (x) in the Expanded panel's top-right corner
     When I open "/skills"
     Then the close button "Close Skills" is titled by its label
     And the close button is a target of at least 24 by 24 pixels
-    And the close button sits in the Expanded panel's top-right corner
+    And the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content
+
+  Scenario Outline: The close button is painted as the next Panel: its colour, its text colour for the rings and (x)
+    When I open "<path>"
+    Then the close button is filled in "<fill>" and drawn in "<ink>"
+
+    Examples:
+      | path       | fill              | ink             |
+      | /about     | --panel-what-i-do | --text-on-light |
+      | /what-i-do | --panel-skills    | --text-on-light |
+      | /skills    | --panel-chat      | --text-on-light |
+      | /chat      | --panel-contact   | --text-on-light |
+      | /contact   | --panel-about     | --text-on-dark  |
 
   Scenario: Every change is a history entry and Back and Forward walk through them
     Given I open "/explore"
@@ -93,7 +105,7 @@ Feature: Open and close a Panel
     Then the Stripes are narrower than 120px and run top to bottom
     When I scroll down 100px
     Then the Stripes are still in view
-    And the close button sits in the Expanded panel's top-right corner
+    And the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content
 
   Scenario: On a wide screen the About badges share one line, half over the top card
     Given the window is 1280 by 800
@@ -114,8 +126,9 @@ Feature: Open and close a Panel
     And the page content is 2000px tall
     Then the close button covers none of the badges
     And the badges sit in rows of three above the top card
+    And the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content
     When I scroll down 300px
-    Then the close button sits in the Expanded panel's top-right corner
+    Then the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content
 
   Scenario: Every Explore state starts at the top
     Given the window is 1280 by 400

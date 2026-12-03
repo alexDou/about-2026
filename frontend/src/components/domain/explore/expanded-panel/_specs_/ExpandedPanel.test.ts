@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createElement } from "octane";
 import { ExpandedPanel } from "../ExpandedPanel.tsrx";
 
-const props = { closeLabel: "Close Skills" } as const;
+const props = { closeLabel: "Close Skills", nextTone: "blue" } as const;
 
 describe("ExpandedPanel", () => {
   it("shows the page", () => {
@@ -21,6 +21,11 @@ describe("ExpandedPanel", () => {
     expect(button).toHaveAttribute("title", "Close Skills");
     const link = screen.getByRole("link", { name: "A link" });
     expect(button.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("paints its close button in the next Panel's tone", () => {
+    render(ExpandedPanel, { props: { ...props, onClose: () => {} } });
+    expect(screen.getByRole("button", { name: "Close Skills" })).toHaveClass("close-button--blue");
   });
 
   it("closes on the close button", () => {

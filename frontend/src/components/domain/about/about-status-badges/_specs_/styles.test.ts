@@ -32,7 +32,7 @@ describe("about-status-badges stylesheet", () => {
     expect(narrow).toMatch(/margin-bottom:\s*0/);
   });
 
-  it("keeps no room for the close button: the corner sits in the page's side padding", () => {
+  it("keeps no room for the close button: it sits in the page's side padding", () => {
     expect(row).not.toMatch(/close-button|close-bar/);
   });
 

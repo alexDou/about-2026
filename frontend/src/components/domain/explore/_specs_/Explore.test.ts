@@ -143,6 +143,17 @@ describe("Explore", () => {
       await waitFor(() => expect(window.location.pathname).toBe("/explore"));
     });
 
+    it.each([
+      ["/about", "mist"],
+      ["/what-i-do", "teal"],
+      ["/skills", "blue"],
+      ["/chat", "green"],
+      ["/contact", "ink"],
+    ])("paints the close button on %s in the next Panel's tone, %s", async (path, tone) => {
+      await renderExploreAt(path);
+      expect(screen.getByRole("button", { name: /^Close / })).toHaveClass(`close-button--${tone}`);
+    });
+
     it("titles the close button from the messages", async () => {
       await renderExploreAt("/skills", { "explore.panel.skills.close": "Skills schließen" });
       expect(screen.getByRole("button", { name: "Skills schließen" })).toBeInTheDocument();

@@ -23,6 +23,11 @@ describe("tokens.css", () => {
   };
   const tokens = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, resolve(v)]));
 
+  it("keeps the close button at least at the 24px (1.5rem) WCAG 2.5.8 minimum target", () => {
+    expect(tokens["--close-button-size"]).toMatch(/^[\d.]+rem$/);
+    expect(parseFloat(tokens["--close-button-size"]!)).toBeGreaterThanOrEqual(1.5);
+  });
+
   it("has a duration for Shuffle's move of the cards", () => {
     expect(tokens["--shuffle-move"]).toMatch(/^\d+ms$/);
   });
@@ -40,7 +45,6 @@ describe("tokens.css", () => {
     ["--font-heading", '"Playfair Display", Georgia, serif'],
     ["--line-height-site", "1.4"],
     ["--line-height-heading", "1.28"],
-    ["--color-accent", "#e4572e"],
     ["--element-distance-standard", "1.8rem"],
   ])("defines %s as %s", (name, value) => {
     expect(tokens[name]).toBe(value);

@@ -82,19 +82,61 @@ Then(
   },
 );
 
+/** The close button's gaps: to the page's content on its left, the panel's edge, and the top. */
+async function closeGaps(world: PortfolioWorld) {
+  return world.page.getByRole("button", { name: /^Close / }).evaluate((el) => {
+    const button = el.getBoundingClientRect();
+    const slot = el.closest("li")!;
+    const page = slot.querySelector("section")!;
+    // The content's right edge: the page's box less its side padding.
+    const contentRight =
+      page.getBoundingClientRect().right - parseFloat(getComputedStyle(page).paddingRight);
+    return {
+      left: button.left - contentRight,
+      right: slot.getBoundingClientRect().right - button.right,
+      // The window's top once the page has scrolled (the button is sticky).
+      top: button.top - Math.max(slot.getBoundingClientRect().top, 0),
+    };
+  });
+}
+
 Then(
-  "the close button sits in the Expanded panel's top-right corner",
+  "the close button sits in the Expanded panel's top-right corner, as far from the top as from the edge, clear of the page content",
   async function (this: PortfolioWorld) {
-    // The visible top-right corner of the Expanded panel's slot: its right edge, and the window's
-    // top once the page has scrolled (the button is sticky).
-    const { button, slot } = await this.page
-      .getByRole("button", { name: /^Close / })
-      .evaluate((el) => ({
-        button: el.getBoundingClientRect().toJSON() as DOMRect,
-        slot: el.closest("li")!.getBoundingClientRect().toJSON() as DOMRect,
-      }));
-    expect(button.right).toBeCloseTo(slot.right, 0);
-    expect(button.top).toBeCloseTo(Math.max(slot.top, 0), 0);
+    const { left, right, top } = await closeGaps(this);
+    expect(right).toBeGreaterThan(0);
+    expect(top).toBeCloseTo(right, 0);
+    expect(left).toBeGreaterThan(0);
+  },
+);
+
+Then(
+  "the close button is filled in {string} and drawn in {string}",
+  async function (this: PortfolioWorld, fill: string, ink: string) {
+    const colours = await this.page.getByRole("button", { name: /^Close / }).evaluate(
+      (el, tokens) => {
+        // A token's colour as the browser computes it, to compare with the SVG's paint.
+        const colour = (token: string) => {
+          const probe = document.createElement("i");
+          probe.style.color = `var(${token})`;
+          document.body.append(probe);
+          const value = getComputedStyle(probe).color;
+          probe.remove();
+          return value;
+        };
+        const [disc, outer, inner] = [...el.querySelectorAll("circle")];
+        return {
+          fill: getComputedStyle(disc!).fill,
+          rings: [getComputedStyle(outer!).stroke, getComputedStyle(inner!).stroke],
+          cross: getComputedStyle(el.querySelector("path")!).stroke,
+          expected: { fill: colour(tokens.fill), ink: colour(tokens.ink) },
+        };
+      },
+      { fill, ink },
+    );
+    expect(colours.fill).toBe(colours.expected.fill);
+    expect(colours.rings).toEqual([colours.expected.ink, colours.expected.ink]);
+    expect(colours.cross).toBe(colours.expected.ink);
   },
 );
 

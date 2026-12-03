@@ -9,10 +9,7 @@
   display: grid;
   max-width: 60rem;
   margin: 0 auto;
-  /*
-   * 1rem at the top, as under the old close bar; the side padding is wider than the Expanded
-   * panel's close corner, so nothing on the page lies under it.
-   */
+  /* 1rem at the top; the close button sits in the side padding. */
   padding: 1rem var(--element-distance-standard) var(--about-page-edge-gap);
 }
 
@@ -21,10 +18,4 @@
   display: grid;
   gap: var(--element-distance-standard);
   margin-top: var(--about-page-edge-gap);
-}
-
-@media (width < 840px) {
-  .about-page {
-    padding-right: 2rem;
-  }
 }

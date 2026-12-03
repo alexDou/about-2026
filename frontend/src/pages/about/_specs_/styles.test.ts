@@ -18,13 +18,12 @@ describe("about-page stylesheet", () => {
     expect(rule(".about-page__cards")).toMatch(/margin-top:\s*var\(--about-page-edge-gap\)/);
   });
 
-  it("keeps the lower cards closer to each other than to the top card", () => {
-    expect(rule(".about-page__cards")).toMatch(/gap:\s*var\(--element-distance-standard\)/);
+  it("has the standard side padding on every width, which the Expanded panel's close button sits in", () => {
+    expect(css).not.toMatch(/padding-right:/);
   });
 
-  it("keeps a side padding wider than the 1.4rem close corner, 2rem on phones", () => {
-    const phone = css.slice(css.indexOf("@media (width < 840px)"));
-    expect(phone).toMatch(/padding-right:\s*2rem/);
+  it("keeps the lower cards closer to each other than to the top card", () => {
+    expect(rule(".about-page__cards")).toMatch(/gap:\s*var\(--element-distance-standard\)/);
   });
 
   it("is a grid, so the badge row's hang and the top card's margin add up instead of collapsing", () => {

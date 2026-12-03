@@ -25,8 +25,8 @@
   /* The left room of a subgroup's name and Skills: more than a group name's. */
   --skills-subgroup-indent: 3.2rem;
 
-  /* The corner close button's red: a muted vermilion, the warm counterpart to the cool panels. */
-  --color-accent: #e4572e;
+  /* The Expanded panel's close button (CloseButton): 24px at the default 16px root size, the WCAG 2.5.8 minimum target. */
+  --close-button-size: 1.5rem;
 
   --element-distance-standard: 1.8rem;
   --element-distance-small: 0.4rem;

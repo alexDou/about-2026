@@ -1,7 +1,7 @@
 /*
- * The page and its close corner, in the Expanded panel's slot (and its tone, see Slot); the page
- * scrolls with the document. Both share one grid cell: the corner adds no room of its own, and
- * the pages keep the room at their top and right that it needs.
+ * The page and its close button, in the Expanded panel's slot (and its tone, see Slot); the page
+ * scrolls with the document. Both share one grid cell: the button adds no room of its own, it
+ * sits in the page's side padding.
  */
 .expanded-panel {
   display: grid;
@@ -15,11 +15,17 @@
 }
 
 /*
- * The close corner, exactly in the panel's top-right corner, and sticky: it stays there in view
- * while the page scrolls. It comes before the page in the document, which would paint over it
- * (the About badge row is positioned): `z-index` keeps it on top.
+ * The close button in the panel's top-right corner, the same gap from the top and from the edge
+ * where the next Panel begins; sticky, so it stays there in view while the page scrolls. The gap
+ * centres it in the page's side padding, where the content reaches the padding (phones, narrow
+ * panels). It comes before the page in the document, which would paint over it (the About badge
+ * row is positioned): `z-index` keeps it on top.
  */
 .expanded-panel__close {
+  --expanded-panel-close-gap: calc(
+    (var(--element-distance-standard) - var(--close-button-size)) / 2
+  );
+
   position: sticky;
   top: 0;
   z-index: 1;
@@ -27,4 +33,5 @@
   justify-self: end;
   align-self: start;
   display: flex;
+  padding: var(--expanded-panel-close-gap) var(--expanded-panel-close-gap) 0 0;
 }

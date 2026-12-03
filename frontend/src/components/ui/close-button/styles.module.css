@@ -1,0 +1,88 @@
+/*
+ * The button is its SVG: a circle in `--close-button-fill`, two thin rings and an (x) in
+ * `--close-button-ink`, both set by a tone below. Without one, it is transparent and drawn in the
+ * text colour.
+ */
+.close-button {
+  display: block;
+  width: var(--close-button-size);
+  height: var(--close-button-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The tones: a Panel's colour inside, its text colour for the rings and (x) (tokens.css). */
+.close-button--ink {
+  --close-button-fill: var(--panel-about);
+  --close-button-ink: var(--text-on-dark);
+}
+
+.close-button--mist {
+  --close-button-fill: var(--panel-what-i-do);
+  --close-button-ink: var(--text-on-light);
+}
+
+.close-button--teal {
+  --close-button-fill: var(--panel-skills);
+  --close-button-ink: var(--text-on-light);
+}
+
+.close-button--blue {
+  --close-button-fill: var(--panel-chat);
+  --close-button-ink: var(--text-on-light);
+}
+
+.close-button--green {
+  --close-button-fill: var(--panel-contact);
+  --close-button-ink: var(--text-on-light);
+}
+
+/* An SVG is a replaced element and keeps its own default size: it is sized to the button. */
+.close-button__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.close-button__fill {
+  fill: var(--close-button-fill, transparent);
+  transition: fill 120ms ease;
+}
+
+/* A hover darkens the fill a little toward the ink. */
+.close-button:hover .close-button__fill {
+  fill: color-mix(
+    in srgb,
+    var(--close-button-fill, transparent) 82%,
+    var(--close-button-ink, currentColor)
+  );
+}
+
+.close-button__ring {
+  fill: none;
+  stroke: var(--close-button-ink, currentColor);
+  stroke-width: 1;
+}
+
+.close-button__cross {
+  fill: none;
+  stroke: var(--close-button-ink, currentColor);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Outside the circle, in the text colour, which keeps its contrast on the Panel around it. */
+.close-button:focus-visible {
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-button__fill {
+    transition: none;
+  }
+}

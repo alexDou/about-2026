@@ -21,7 +21,7 @@ import { busy$ } from "./motion";
 import { useExploreSync } from "./hooks/use-explore-sync";
 import { useThemeColor } from "./hooks/use-theme-color";
 import styles from "./styles.module.css";
-import { ignoredWhileBusy, scrollingUpFirst, viewOf } from "./utils";
+import { ignoredWhileBusy, nextPanel, scrollingUpFirst, viewOf } from "./utils";
 
 /**
  * The five Panels, each in its own slot: all in their default look, or one of them expanded to
@@ -62,6 +62,7 @@ export function Explore() @{
           } @else if (expanded === panel) {
             <ExpandedPanel
               closeLabel={intl.formatMessage({ id: CLOSE_BY_PANEL[panel] })}
+              nextTone={TONE_BY_PANEL[nextPanel(panel)]}
               onClose={close}
             >
               <Outlet />
