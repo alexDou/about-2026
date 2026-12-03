@@ -1,4 +1,4 @@
-import { useId } from "octane";
+import { useSvgId } from "@/hooks/use-svg-id";
 import { polygonPath } from "../utils";
 import { BadgeFrame } from "../../../../ui/badge-frame";
 import styles from "./styles.module.css";
@@ -8,7 +8,7 @@ const HEXAGON = polygonPath(60, 60, 58, 6);
 
 /** A purple hexagon in three bands: light, the text on a dark one, cyan. */
 export function AiReadyBadge({ text, title }: AiReadyBadgeProps) @{
-  const id = useId().replace(/[^\w-]/g, "");
+  const id = useSvgId();
   const clipId = `${id}-clip`;
   const [first = "", ...rest] = text.split(" ");
 

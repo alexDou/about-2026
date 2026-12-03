@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef } from "octane";
+import { useLayoutEffect, useRef } from "octane";
+import { useSvgId } from "@/hooks/use-svg-id";
 import { useAnimationFrame } from "../../../hooks/use-animation-frame";
 import { GLOW_STD_DEVIATION, TONES, VIEW_BOX, WEAVE_SETTINGS } from "./config";
 import { lineClipPath, linePath, ringClipPath, ringPath, toneOf } from "./geometry";
@@ -43,7 +44,7 @@ export function AnimatedLogo({
   onClick,
   settings = WEAVE_SETTINGS,
 }: AnimatedLogoProps) @{
-  const id = useId().replace(/[^\w-]/g, "");
+  const id = useSvgId();
   const ringRef = useRef<SVGGElement>(null);
   const lineRef = useRef<SVGGElement>(null);
 

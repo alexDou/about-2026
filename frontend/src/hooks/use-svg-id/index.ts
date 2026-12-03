@@ -1,0 +1,1 @@
+export { useSvgId } from "./useSvgId";

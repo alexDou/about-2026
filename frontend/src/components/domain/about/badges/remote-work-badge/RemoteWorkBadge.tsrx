@@ -1,4 +1,4 @@
-import { useId } from "octane";
+import { useSvgId } from "@/hooks/use-svg-id";
 import { ARC_SIDES, ARC_TEXT_SEPARATOR } from "../config";
 import { arcPath, starPath } from "../utils";
 import { BadgeFrame } from "../../../../ui/badge-frame";
@@ -13,7 +13,7 @@ const BOTTOM_ARC = arcPath(60, 60, 45, ARC_SIDES.bottom);
 
 /** A zig-zag blue seal: the text before the slash on the top arc, the rest on the bottom arc. */
 export function RemoteWorkBadge({ text, title }: RemoteWorkBadgeProps) @{
-  const id = useId().replace(/[^\w-]/g, "");
+  const id = useSvgId();
   const topId = `${id}-top`;
   const bottomId = `${id}-bottom`;
   const [top = "", ...bottom] = text.split(ARC_TEXT_SEPARATOR);

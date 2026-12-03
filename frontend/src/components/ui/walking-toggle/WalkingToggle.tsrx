@@ -1,5 +1,6 @@
 import cx from "classnames";
-import { useEffect, useId, useState } from "octane";
+import { useEffect, useState } from "octane";
+import { useSvgId } from "@/hooks/use-svg-id";
 import styles from "./styles.module.css";
 import type { WalkingToggleProps } from "./types";
 
@@ -19,8 +20,8 @@ export function WalkingToggle({ labels, position, onChange }: WalkingToggleProps
   const label = on ? labels.on : labels.off;
   // The walk plays only after the first change, so nothing moves on load.
   const [toggled, setToggled] = useState(false);
-  // Only word characters: the id goes into `url(#…)`, the legs' clip.
-  const id = useId().replace(/[^\w-]/g, "");
+  // The id of the legs' clip, for `url(#…)`.
+  const id = useSvgId();
 
   // A position from outside moves the switch, with the walk, and it reports nothing for it.
   useEffect(() => {
