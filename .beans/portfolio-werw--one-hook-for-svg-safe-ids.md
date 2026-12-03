@@ -1,12 +1,13 @@
 ---
 # portfolio-werw
 title: One hook for SVG-safe ids
-status: todo
+status: completed
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-18T14:42:38Z
-updated_at: 2026-11-18T14:42:38Z
+updated_at: 2026-12-03T04:51:34Z
 parent: portfolio-vqi0
 ---
 
@@ -20,10 +21,16 @@ One domain-agnostic hook in the global `hooks/` (e.g. `hooks/use-svg-id/useSvgId
 
 ## Acceptance criteria
 
-- [ ] Tests written first and red, then green (TDD)
-- [ ] The five copies use the hook; no `useId().replace(` left in `src/`
-- [ ] `scripts/verify.sh` GREEN
+- [x] Tests written first and red, then green (TDD)
+- [x] The five copies use the hook; no `useId().replace(` left in `src/`
+- [x] `scripts/verify.sh` GREEN
 
 ## Blocked by
 
 - None (can start immediately)
+
+## Summary of Changes
+
+- New global hook `hooks/use-svg-id/useSvgId.ts`: wraps `useId()` and keeps only word characters and hyphens, so the id works in `url(#…)` and `href="#…"`. Tested: allowed characters, one id per call site, stable across renders.
+- AnimatedLogo, WalkingToggle, AiReadyBadge, ContractBadge and RemoteWorkBadge call `useSvgId()` instead of their own copy, imported through `@/hooks/use-svg-id`.
+- Out of scope, left as is: AnimatedLogo still imports `use-animation-frame` by a relative path (pre-existing).
