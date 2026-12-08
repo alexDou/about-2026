@@ -1,15 +1,22 @@
 ---
-paths: ["frontend/**/*.{ts,tsx,tsrx,css,mjs}"]
+paths: ["frontend/**/*.{ts,tsx,tsrx}"]
 ---
 # Octane: what differs from React
 
 Condensed from https://octanejs.dev/docs (fetched 2026-11-07, Octane 0.16.7). Octane is React 19's component and hook API, compiled ahead of time into template clones and direct DOM writes: no virtual DOM, no diffing. **Anything not listed here behaves like React 19.** Octane is beta, so its APIs can still change. Look up a detail on the page linked in each heading.
 
+## In this project
+
+- Write `class`, not `className`.
+- Leave out dependency arrays on built-in hooks; write one only when you need exact control over when it reruns. oxlint's `react/hooks` (rules of hooks) is off in `.oxlintrc.json`; `react-hooks/exhaustive-deps` stays on and needs a disable comment where Octane infers the dependencies.
+- Strong mode is off (`OctaneRspackPlugin` runs without `strong`, no file has `'use strong'`).
+- Styling is CSS Modules, not Octane's scoped `<style>` blocks.
+
 ## Roots and rendering ([core-apis](https://octanejs.dev/docs/core-apis))
 
 - `createRoot(el).render(App, props)` and `hydrateRoot(el, App)` take the component and its props, not an element.
 - `createPortal(Component, target, props)` takes the same component + props shape. Events bubble through the logical tree (context crosses too), while listeners added with `addEventListener` follow the physical DOM.
-- A `<title>` rendered anywhere is hoisted into `<head>`, so no effect is needed for it. This project's static `<title>` in `index.html` changes that: see frontend.md.
+- A `<title>` rendered anywhere is hoisted into `<head>`.
 
 ## Hooks ([differences-from-react](https://octanejs.dev/docs/differences-from-react))
 
@@ -26,7 +33,7 @@ Condensed from https://octanejs.dev/docs (fetched 2026-11-07, Octane 0.16.7). Oc
   - `useLazyRef(factory)`: a ref whose value is created once. It replaces `if (ref.current === null) ref.current = create()`.
   - `useLayoutSnapshot(() => measure(), { initial, equal? })`: renders from a DOM measurement taken after commit and before paint. It replaces `useLayoutEffect(() => setX(measure()))`, but does not observe resizes between commits.
   - `createResizeObserver(cb)`: a native `ResizeObserver` that delivers coalesced entries in a separate task. Use it whenever a resize callback sets state or writes layout; it avoids the "ResizeObserver loop completed" error. Clean up with the returned instance's `disconnect()` or `unobserve()`.
-- `useRef(fn)` stores the function itself. `useDebugValue` exists but does nothing.
+- `useRef(fn)` stores the function itself.
 
 ## Events and forms
 
@@ -41,13 +48,13 @@ Condensed from https://octanejs.dev/docs (fetched 2026-11-07, Octane 0.16.7). Oc
 
 ## Props, refs, context
 
-- `class` (or `className`) composes clsx-style from strings, arrays, objects and nesting, with falsy values dropped. `['a','b']` renders `"a b"`; React would give `"a,b"`.
+- `class` composes clsx-style from strings, arrays, objects and nesting, with falsy values dropped. `['a','b']` renders `"a b"`; React would give `"a,b"`.
 - `ref` is an ordinary prop on components. There is no `forwardRef` and no `createRef`. Pass `ref={[a, b]}` to attach several refs.
 - Provide context by rendering it directly: `<Theme value={v}>`. `Theme.Provider` is unsupported (`OCTANE_CONTEXT_PROVIDER`). `use(Theme)` and `useContext(Theme)` are equivalent.
 
 ## Async, Suspense, errors
 
-- Creating a promise during render is the supported pattern. The compiler memoizes each promise that feeds a `use()` (`.then` chains included), keyed on its real inputs. Leave out React's `cache()`, and don't hoist fetches into effects or state to avoid re-creating them.
+- Creating a promise during render is the supported pattern. The compiler memoizes each promise that feeds a `use()` (`.then` chains included), keyed on its real inputs. Leave out React's `cache()`, and keep fetches in render rather than hoisting them into effects or state.
 - Independent `use()` calls start in parallel and suspend once. Dependent ones stay sequential.
 - No class components, so error boundaries are `@try { } @pending { } @catch (error, reset) { }` in `.tsrx`, or the `ErrorBoundary fallback={…}` component. Uncaught errors go to `console.error`.
 - Production builds shorten framework errors to Octane's own codes (not React's numbers). Decode them at https://octanejs.dev/errors or with `octane explain '<message>'`.
@@ -62,48 +69,19 @@ Condensed from https://octanejs.dev/docs (fetched 2026-11-07, Octane 0.16.7). Oc
 
 Class components, legacy roots, Server Components / RSC / `cache()`, `StrictMode` double-invoke, `Profiler`, `SuspenseList`, `forwardRef`, `createRef`, and most `React.Children` utilities (keyed `@for` is the collection API). `Activity`, `ViewTransition`, `lazy`, `memo`, `useId`, `useSyncExternalStore` and the resource hints (`preload`, `preinit`, `preconnect`, `prefetchDNS`) all exist.
 
-## TSRX, Octane's dialect ([tsrx-vs-tsx](https://octanejs.dev/docs/tsrx-vs-tsx), syntax at https://tsrx.dev/features)
-
-- `.tsrx` and `.tsx` share one runtime. `.tsrx` adds template control flow (`@if`, `@for`, `@switch`, `@try`), the `@{ … }` body, text holes, and a keyed fast path for `@for`. `.tsx` JSX compiles to element descriptors instead of templates.
-- An `@{ … }` body is setup statements followed by exactly one output node. A `@{ … }` nested inside JSX is a child render scope: it can capture parent locals and has its own hook state.
-- Inside a directive arm, a bare expression statement is setup and renders nothing. `@if (x) { value; }` outputs nothing; write `<>{value}</>` to render it.
-- Use a text hole `{expr as string}` when the compiler can't prove `expr` is a string (literals and string concatenation need no cast). Leave `{expr}` bare for any renderable value. The cast only affects compilation.
-- A keyed `.map()` returning JSX still works outside Strong mode, but `@for (…; key item.id) { } @empty { }` is the preferred form.
-
-## Scoped `<style>` blocks ([styling](https://octanejs.dev/docs/styling))
-
-- In `.tsrx`, a `<style>` block styles its siblings and everything below them, never the element that contains it. Its selectors and the elements it reaches share a hash class.
-  - Put the block and the markup it styles in one fragment: `<><style>…</style><div/></>`.
-  - The CSS is static. Pass runtime values through CSS custom properties.
-- `const theme = <style>…</style>` creates a class map with `theme.$class` plus one key per class. `<style apply={theme} />` applies it to a scope.
-- `:global(…)` is allowed only at the start or end of a selector. Keyframe names are scoped unless declared with `-global-name`.
-- This CSS is shipped inside the JS through `injectStyle`. The bundler's CSS pipeline (CSS Modules, Lightning CSS, PostCSS) never processes it.
-
-## Signals, Octane-only ([signals](https://octanejs.dev/docs/signals))
+## Signals ([signals](https://octanejs.dev/docs/signals))
 
 - `signal$`, `derived$` (can be async; inside, `await read(x$)` keeps tracking) and `query$(select, load)` (return `skip` from `select` to stay idle) come from `octane/signals`. `useSignal$` comes from `octane/signals/client`.
-- Handles have `.get()`, which subscribes when called during render, and `.set(v | fn)`, `.latest(fallback)`, `.snapshot()` (idle, pending, ready or error) and `.refetch()` / `.reset()`. Use `createScope` for state whose lifetime you manage, and `optimistic$` / `action$` for optimistic saves.
-- Every module that reads a signal during render needs a runtime import from `octane/signals*`. Add `import 'octane/signals'` if it imports nothing else from there.
-- End handle names with `$`. Module-level signals are shared per document (per request on the server).
-
-## Strong mode, opt-in ([strong-mode](https://octanejs.dev/docs/strong-mode))
-
-- Enable it with a leading `'use strong'` directive placed before any imports, or for the whole app with `new OctaneRspackPlugin({ strong: true })`. A standalone Rspack setup does not read `octane.config.ts`.
-- It is a pure-render contract:
-  - Rejected during render: setting state, reading or writing `ref.current`, calling a state getter, reading clocks, randomness or browser globals, and mutating snapshots.
-  - Rejected in effects: a synchronous state update during setup, and an explicit effect dependency list that differs from the inferred one.
-  - Rejected elsewhere: `.map()` returning JSX, index keys, `.tsx`/`.jsx` modules, and raw `dangerouslySetInnerHTML` (wrap the value in `trustHTML(sanitized)`).
-- Replacements: `useLazyRef`, `useLayoutSnapshot`, `useLinkedState`, `useEffectEvent`, `useSyncExternalStore`, `useId`.
-- The compiler memoizes render work, so never rely on how many times a render runs. `octane explain OCTANE_STRONG_<CODE>` prints a code's fix.
-
-## Build ([build-tools](https://octanejs.dev/docs/build-tools))
-
-- `@octanejs/rspack-plugin` is a low-level plugin. It compiles `.tsrx`/`.tsx`, picks the client or server runtime from the Rspack target and handles HMR. Options: `transpile: false` when another loader strips TypeScript, `hmr: false`, `strong`, `environment`.
-- Server-only APIs: `octane/server` (`renderToString` returns `{ html, css }`), `<Hydrate when={…}>` and `attachBehaviorRoot`.
+- Handles have `.get()`, which subscribes when called during render, and `.set(v | fn)`, `.latest(fallback)`, `.snapshot()` (idle, pending, ready or error) and `.refetch()` / `.reset()`. `optimistic$` / `action$` serve optimistic saves.
+- A handle, and any function that returns handles, has a name ending in `$` (`busy$`); the compiler refuses otherwise.
+- Every module that reads a handle while rendering has a runtime import from `octane/signals*`: `import "octane/signals";` when it imports nothing else from there (allowed in `.oxlintrc.json`).
+- Write a signal from event handlers and effects. A render, a commit or a layout effect only reads it. Create signals at module level.
+- A `derived$` renders its readers again whenever one of its inputs changes, even when its own value does not. Cheap here; do not rely on it to skip renders.
+- Tests: the pure state functions get plain values; a component test sets the signals through the module's own functions and asserts on the state or on what shows; a test file whose owner never unmounts resets the module in `afterEach`.
 
 ## React libraries ([bindings](https://octanejs.dev/docs/bindings), [react-compat](https://octanejs.dev/docs/react-compat))
 
 - React-facing libraries don't run on Octane. Install the `@octanejs/*` port, which keeps the library's API under a new import path (`zustand` → `@octanejs/zustand`). `pnpm dlx @octanejs/cli add <react-pkg>` finds the port and lists how it diverges from upstream. Ports are beta, so check that the part you need is covered.
-- Ports relevant here: `@octanejs/testing-library` and `@octanejs/i18next`. There is **no react-intl port**.
+- Ports in use: `@octanejs/testing-library` (`render(Component, { props })`) and `@octanejs/tanstack-router`. There is **no react-intl port**: messages go through `@formatjs/intl`.
 - A library with no port can run inside `ReactCompat` from `octane/react`. That bundles real React 19.2+ and creates a separate root per island.
 - CLI (`pnpm dlx @octanejs/cli …`): `doctor` checks the setup, `analyze` reports every compiler diagnostic, `explain` decodes an error.

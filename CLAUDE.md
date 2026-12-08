@@ -29,7 +29,7 @@
 ## Rules (`.claude/rules/`)
 
 - `structure.md` is always loaded: where files go, the colocation rule.
-- `frontend.md`, `backend.md`, `api-contract.md` and `opengrep.md` load automatically when you read or edit a file under their `paths`.
+- `frontend/` (`conventions.md`, plus `octane.md`, `tsrx.md`, `oxc.md`, `formatjs-intl.md`, `app.md`), `backend.md`, `api-contract.md` and `opengrep.md` load automatically when you read or edit a file under their `paths`.
 - `testing.md` loads for test files: check presence, composition, palette, layout mode and functionality, never the exact value of a padding, margin or gap.
 
 ## Workflow
