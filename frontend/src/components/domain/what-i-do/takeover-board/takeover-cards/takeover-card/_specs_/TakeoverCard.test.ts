@@ -1,23 +1,23 @@
 import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "@/i18n";
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 import { TakeoverCard } from "..";
-import type { TakeoverCardProps } from "../types";
+import type { TTakeoverCardProps } from "../types";
 
-const PLAIN: TakeoverCardProps = {
+const PLAIN: TTakeoverCardProps = {
   group: "backend",
-  groupName: "what-i-do.group.backend.name" as MessageId,
-  title: "what-i-do.takeover.restfulApis.title" as MessageId,
-  description: "what-i-do.takeover.restfulApis.description" as MessageId,
+  groupName: "what-i-do.group.backend.name" as TMessageId,
+  title: "what-i-do.takeover.restfulApis.title" as TMessageId,
+  description: "what-i-do.takeover.restfulApis.description" as TMessageId,
 };
 
-const WITH_BENEFITS: TakeoverCardProps = {
+const WITH_BENEFITS: TTakeoverCardProps = {
   group: "systemDesign",
-  groupName: "what-i-do.group.systemDesign.name" as MessageId,
-  title: "what-i-do.takeover.businessRequirements.title" as MessageId,
-  description: "what-i-do.takeover.businessRequirements.description" as MessageId,
-  benefits: "what-i-do.takeover.businessRequirements.benefits" as MessageId,
+  groupName: "what-i-do.group.systemDesign.name" as TMessageId,
+  title: "what-i-do.takeover.businessRequirements.title" as TMessageId,
+  description: "what-i-do.takeover.businessRequirements.description" as TMessageId,
+  benefits: "what-i-do.takeover.businessRequirements.benefits" as TMessageId,
 };
 
 const MESSAGES = {
@@ -34,7 +34,7 @@ const MESSAGES = {
   "what-i-do.seeDetails": "See details",
 };
 
-const renderCard = (props: TakeoverCardProps) =>
+const renderCard = (props: TTakeoverCardProps) =>
   render(TakeoverCard, { props, wrapper: intlWrapper(MESSAGES) });
 
 const card = () => screen.getByRole("listitem");

@@ -1,10 +1,10 @@
-import type { WeaveSettings } from "./types";
+import type { TWeaveSettings } from "./types";
 
 /**
  * Tuned in the support_files/logo/ playground (see support_files/logo/panel.js).
  * Colors live in styles.module.css.
  */
-export const WEAVE_SETTINGS: WeaveSettings = {
+export const WEAVE_SETTINGS: TWeaveSettings = {
   ring: { petals: 18, weave: 33, spread: 8, wobble: 0.07, speed: 100, thickness: 66 },
   line: { wavelength: 44, weave: 52, spread: 7, wobble: 0.37, speed: 100, thickness: 65 },
 };

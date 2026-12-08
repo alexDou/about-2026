@@ -44,7 +44,7 @@ Rules for any React-style app, independent of its framework, toolchain and domai
 
 - Props and data shapes are `type` aliases in the chunk's `types.ts`.
 - Prefer `type` over `interface`, unless you need to extend an existing interface.
-- When you can derive a type from a parent's type, do so: `type Props = ParentProps & { enhance: string }`, `type Props = Parent['item']`. You can use `Omit` and `Pick`, but once you notice you have to pick or omit too much, prefer to declare a standalone type.
+- When you can derive a type from a parent's type, do so: `type TProps = TParentProps & { enhance: string }`, `type TProps = TParent['item']`. You can use `Omit` and `Pick`, but once you notice you have to pick or omit too much, prefer to declare a standalone type.
 - Default types are null for objects, empty array for arrays, empty string for strings, 0 for numbers, false for booleans. Once you encounter default value check it for a code smell. Use `Nullable`, `NotNullable`, `Optional`, `Required` and other utility types either provided or custom to express the intent of a type.
 - Scope global types to a `types/` folder, and chunk-specific types to the chunk's `types.ts`.
 - Avoid using `any`.

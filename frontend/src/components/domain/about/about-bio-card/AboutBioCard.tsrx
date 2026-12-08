@@ -2,10 +2,10 @@ import { Card } from "../../../ui/card";
 import { CardHeading } from "../../../ui/card-heading";
 import { useIntl } from "../../../../hooks/use-intl";
 import styles from "./styles.module.css";
-import type { AboutBioCardProps } from "./types";
+import type { TAboutBioCardProps } from "./types";
 
 /** The Bio card: the Owner's two paragraphs. */
-export function AboutBioCard({ heading, bio }: AboutBioCardProps) @{
+export function AboutBioCard({ heading, bio }: TAboutBioCardProps) @{
   const intl = useIntl();
 
   <Card>

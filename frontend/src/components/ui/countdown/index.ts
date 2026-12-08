@@ -1,2 +1,2 @@
 export { Countdown } from "./Countdown.tsrx";
-export type { CountdownProps } from "./types";
+export type { TCountdownProps } from "./types";

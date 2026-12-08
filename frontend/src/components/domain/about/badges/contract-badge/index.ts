@@ -1,2 +1,2 @@
 export { ContractBadge } from "./ContractBadge.tsrx";
-export type { ContractBadgeProps } from "./types";
+export type { TContractBadgeProps } from "./types";

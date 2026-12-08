@@ -1,8 +1,8 @@
 import type { CLOSE_BUTTON_TONES } from "./config";
 
-export type CloseButtonTone = (typeof CLOSE_BUTTON_TONES)[keyof typeof CLOSE_BUTTON_TONES];
+export type TCloseButtonTone = (typeof CLOSE_BUTTON_TONES)[keyof typeof CLOSE_BUTTON_TONES];
 
-export type CloseButtonProps = {
+export type TCloseButtonProps = {
   /** What the button does, for its accessible name and its hover title. */
   label: string;
   onClick: () => void;
@@ -10,5 +10,5 @@ export type CloseButtonProps = {
    * A Panel's tone: the rings and (x) in its text colour. Defaults to none: drawn in the colour of
    * the surrounding text. The circle is transparent either way.
    */
-  tone?: CloseButtonTone;
+  tone?: TCloseButtonTone;
 };

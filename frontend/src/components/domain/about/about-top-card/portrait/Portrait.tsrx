@@ -1,13 +1,13 @@
 import { BRUSH_ID, BRUSH_VIEW_BOX, PHOTO_SIZES } from "./config";
 import styles from "./styles.module.css";
-import type { PortraitProps } from "./types";
+import type { TPortraitProps } from "./types";
 import { srcset } from "./utils";
 
 /**
  * The Owner's cut-out photo over a brush stroke. The stroke is drawn from its file through
  * `<use>`, so it takes its colour from CSS; an `<img>` could not.
  */
-export function Portrait({ photo, brush, alt }: PortraitProps) @{
+export function Portrait({ photo, brush, alt }: TPortraitProps) @{
   const [smallest] = photo.webp;
 
   <div class={styles["portrait"]}>

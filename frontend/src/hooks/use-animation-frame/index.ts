@@ -1,2 +1,2 @@
 export { useAnimationFrame } from "./useAnimationFrame";
-export type { AnimationFrameOptions, FrameCallback } from "./types";
+export type { TAnimationFrameOptions, TFrameCallback } from "./types";

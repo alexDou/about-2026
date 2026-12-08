@@ -3,7 +3,7 @@ import { CardHeading } from "../../../ui/card-heading";
 import { useIntl } from "../../../../hooks/use-intl";
 import { RoleEntry } from "./role-entry";
 import styles from "./styles.module.css";
-import type { AboutRolesCardProps } from "./types";
+import type { TAboutRolesCardProps } from "./types";
 
 /** The Roles card: the work history, newest first. */
 export function AboutRolesCard({
@@ -11,7 +11,7 @@ export function AboutRolesCard({
   technologiesLabel,
   roleLine,
   roles,
-}: AboutRolesCardProps) @{
+}: TAboutRolesCardProps) @{
   const intl = useIntl();
 
   <Card>

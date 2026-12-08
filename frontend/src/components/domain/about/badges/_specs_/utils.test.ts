@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { arcPath, polygonPath, scallopPath, starPath } from "../utils";
 
-type Point = { x: number; y: number };
+type TPoint = { x: number; y: number };
 
 /** The vertices of a closed `M x y L x y … Z` path, as numbers. */
-function vertices(path: string): Point[] {
+function vertices(path: string): TPoint[] {
   return [...path.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map(([, x, y]) => ({
     x: Number(x),
     y: Number(y),
   }));
 }
 
-const distance = (a: Point, from: Point) => Math.hypot(a.x - from.x, a.y - from.y);
+const distance = (a: TPoint, from: TPoint) => Math.hypot(a.x - from.x, a.y - from.y);
 
 describe("polygonPath", () => {
   it("is a closed path of `sides` vertices on the circle, the first straight above the centre", () => {

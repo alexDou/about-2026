@@ -2,9 +2,9 @@ import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { AboutLanguagesHobbiesCard } from "../AboutLanguagesHobbiesCard.tsrx";
-import type { AboutLanguagesHobbiesCardProps } from "../types";
+import type { TAboutLanguagesHobbiesCardProps } from "../types";
 
-const props: AboutLanguagesHobbiesCardProps = {
+const props: TAboutLanguagesHobbiesCardProps = {
   headings: { languages: "about.heading.languages", hobbies: "about.heading.hobbies" },
   languageLines: { plain: "about.language.line", withCefr: "about.language.lineCefr" },
   languages: [

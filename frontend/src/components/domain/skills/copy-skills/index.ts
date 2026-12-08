@@ -1,2 +1,2 @@
 export { CopySkills } from "./CopySkills.tsrx";
-export type { CopySkillsProps } from "./types";
+export type { TCopySkillsProps } from "./types";

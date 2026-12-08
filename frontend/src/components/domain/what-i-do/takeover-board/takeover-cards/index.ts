@@ -1,2 +1,2 @@
 export { TakeoverCards } from "./TakeoverCards.tsrx";
-export type { TakeoverCardsGroup, TakeoverCardsProps, TakeoverCardsTakeover } from "./types";
+export type { TTakeoverCardsGroup, TTakeoverCardsProps, TTakeoverCardsTakeover } from "./types";

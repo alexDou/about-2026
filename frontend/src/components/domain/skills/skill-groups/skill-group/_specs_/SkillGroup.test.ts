@@ -2,13 +2,13 @@ import { act, fireEvent, render, screen, within } from "@octanejs/testing-librar
 import { afterEach, describe, expect, it } from "vitest";
 import { intlWrapper } from "@/i18n";
 import { reset, toggleSkill } from "@/components/domain/skills/overviews";
-import type { SkillEntrySkill } from "@/components/domain/skills/skill-entry";
+import type { TSkillEntrySkill } from "@/components/domain/skills/skill-entry";
 import { SkillGroup } from "../SkillGroup.tsrx";
-import type { SkillGroupData } from "../types";
+import type { TSkillGroupData } from "../types";
 
-type TestSkillId = "react" | "vue" | "css" | "seo" | "postgresMysql" | "redis" | "mongodb";
+type TTestSkillId = "react" | "vue" | "css" | "seo" | "postgresMysql" | "redis" | "mongodb";
 
-const skill = (id: TestSkillId): SkillEntrySkill => ({
+const skill = (id: TTestSkillId): TSkillEntrySkill => ({
   id,
   name: `skills.skill.${id}.name`,
   overview: `skills.skill.${id}.overview`,
@@ -32,7 +32,7 @@ const FRONTEND = {
       skills: [skill("css"), skill("seo")],
     },
   ],
-} satisfies SkillGroupData;
+} satisfies TSkillGroupData;
 
 /** Testing-like: a plain list, no subgroups. */
 const FLAT = {
@@ -40,9 +40,9 @@ const FLAT = {
   name: "skills.group.testing.name",
   skills: [skill("postgresMysql"), skill("redis")],
   subgroups: [],
-} satisfies SkillGroupData;
+} satisfies TSkillGroupData;
 
-const renderGroup = (group: SkillGroupData) =>
+const renderGroup = (group: TSkillGroupData) =>
   render(SkillGroup, { props: { group }, wrapper: intlWrapper() });
 
 const toggle = () => screen.getByRole("button", { name: /^(Frontend|Testing & quality)$/ });

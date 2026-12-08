@@ -1,3 +1,3 @@
-import type { BadgeProps } from "../types";
+import type { TBadgeProps } from "../types";
 
-export type RelocationBadgeProps = BadgeProps;
+export type TRelocationBadgeProps = TBadgeProps;

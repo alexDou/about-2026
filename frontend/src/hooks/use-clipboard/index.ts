@@ -1,2 +1,2 @@
 export { useClipboard } from "./useClipboard";
-export type { UseClipboardResult } from "./types";
+export type { TUseClipboardResult } from "./types";

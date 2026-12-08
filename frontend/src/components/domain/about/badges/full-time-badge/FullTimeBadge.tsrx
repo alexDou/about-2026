@@ -1,7 +1,7 @@
 import { starPath } from "../utils";
 import { BadgeFrame } from "../../../../ui/badge-frame";
 import styles from "./styles.module.css";
-import type { FullTimeBadgeProps } from "./types";
+import type { TFullTimeBadgeProps } from "./types";
 
 /** Three stars, the middle one larger, above and below the ribbon. */
 const STARS = [
@@ -14,7 +14,7 @@ const STARS = [
 ];
 
 /** A round stamp with a green ribbon across it, the text on the ribbon. */
-export function FullTimeBadge({ text, title }: FullTimeBadgeProps) @{
+export function FullTimeBadge({ text, title }: TFullTimeBadgeProps) @{
   <BadgeFrame text={text} title={title}>
     <circle class={styles["full-time-badge__stamp"]} cx="60" cy="60" r="56" />
     <circle class={styles["full-time-badge__inner-ring"]} cx="60" cy="60" r="45" />

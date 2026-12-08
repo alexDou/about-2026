@@ -1,14 +1,14 @@
 import { CONTACT_PROFILE_URLS } from "./config";
-import type { ContactContent, ContactProfileKind } from "./types";
+import type { TContactContent, TContactProfileKind } from "./types";
 
-const profile = (kind: ContactProfileKind) => ({
+const profile = (kind: TContactProfileKind) => ({
   kind,
   label: `contact.profile.${kind}.label` as const,
   url: CONTACT_PROFILE_URLS[kind],
 });
 
 /** The Contact Panel's content: which message each piece of it reads. */
-export const CONTACT_CONTENT: ContactContent = {
+export const CONTACT_CONTENT: TContactContent = {
   title: "contact.page.title",
   subtitle: "contact.page.subtitle",
   remote: "contact.remote",

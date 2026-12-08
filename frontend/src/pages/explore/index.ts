@@ -1,2 +1,2 @@
 export { ExplorePage } from "./ExplorePage.tsrx";
-export type { ExplorePageProps } from "./types";
+export type { TExplorePageProps } from "./types";

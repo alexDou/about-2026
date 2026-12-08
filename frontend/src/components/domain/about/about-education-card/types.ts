@@ -1,15 +1,15 @@
-import type { MessageId } from "../../../../i18n";
+import type { TMessageId } from "../../../../i18n";
 
-export type AboutEducationCardProps = {
-  heading: MessageId;
+export type TAboutEducationCardProps = {
+  heading: TMessageId;
   education: {
-    degree: MessageId;
-    school: MessageId;
-    place: MessageId;
-    year: MessageId;
+    degree: TMessageId;
+    school: TMessageId;
+    place: TMessageId;
+    year: TMessageId;
     /** One sentence on the product and business thinking the degree built. */
-    business: MessageId;
+    business: TMessageId;
     /** "{school} · {place} · {year}". */
-    line: MessageId;
+    line: TMessageId;
   };
 };

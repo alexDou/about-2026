@@ -1,6 +1,6 @@
-import type { OverviewGroup } from "../overviews";
+import type { TOverviewGroup } from "../overviews";
 
-export type ExpandAllSkillsProps = {
+export type TExpandAllSkillsProps = {
   /** Every group the Skills Panel shows: the switch opens and closes all of them. */
-  groups: readonly OverviewGroup[];
+  groups: readonly TOverviewGroup[];
 };

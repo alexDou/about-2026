@@ -1,19 +1,19 @@
 import { EXPLORE_KIND, PANEL_IDS } from "../../../../hooks/use-route";
-import type { ExploreState, PanelId } from "../../../../hooks/use-route";
-import type { ExploreMotionState } from "./types";
+import type { TExploreState, TPanelId } from "../../../../hooks/use-route";
+import type { TExploreMotionState } from "./types";
 
 /**
  * Explore's motion before Explore mounts and after it unmounts: its entrance is still to
  * play. The first route starts it.
  */
-export const NOT_STARTED: ExploreMotionState = {
+export const NOT_STARTED: TExploreMotionState = {
   started: false,
   scrolling: false,
   titles: PANEL_IDS,
 };
 
 /** The state of an Explore that starts on `explore`, its entrance still to play unless `reducedMotion`. */
-export function initialState(explore: ExploreState, reducedMotion: boolean): ExploreMotionState {
+export function initialState(explore: TExploreState, reducedMotion: boolean): TExploreMotionState {
   return {
     started: true,
     scrolling: false,
@@ -28,10 +28,10 @@ export function initialState(explore: ExploreState, reducedMotion: boolean): Exp
  * not replay it. Returns `state` itself where nothing changes.
  */
 export function routeChanged(
-  state: ExploreMotionState,
-  explore: ExploreState,
+  state: TExploreMotionState,
+  explore: TExploreState,
   reducedMotion: boolean,
-): ExploreMotionState {
+): TExploreMotionState {
   if (!state.started) return initialState(explore, reducedMotion);
   if (explore.kind !== EXPLORE_KIND.expanded || state.titles.length === 0) return state;
   return { ...state, titles: [] };
@@ -41,17 +41,17 @@ export function routeChanged(
  * The page scrolls up (`on`) before a switch from a scrolled page, or has. The route changes when
  * it has: the page never closes out of sight, and the browser has nothing to clamp.
  */
-export function scrollingUp(state: ExploreMotionState, on: boolean): ExploreMotionState {
+export function scrollingUp(state: TExploreMotionState, on: boolean): TExploreMotionState {
   return state.scrolling === on ? state : { ...state, scrolling: on };
 }
 
 /** The title of `panel` ended its fade-in of the entrance. Returns `state` where none waits for it. */
-export function titleFaded(state: ExploreMotionState, panel: PanelId): ExploreMotionState {
+export function titleFaded(state: TExploreMotionState, panel: TPanelId): TExploreMotionState {
   if (!state.titles.includes(panel)) return state;
   return { ...state, titles: state.titles.filter((title) => title !== panel) };
 }
 
 /** Explore is playing its entrance or scrolling up before a switch: its clicks are ignored. */
-export function isBusy(state: ExploreMotionState): boolean {
+export function isBusy(state: TExploreMotionState): boolean {
   return state.scrolling || state.titles.length > 0;
 }

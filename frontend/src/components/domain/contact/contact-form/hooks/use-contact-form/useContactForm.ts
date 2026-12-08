@@ -4,7 +4,7 @@ import {
   contactRequestSchema,
   submitContact,
 } from "../../../../../../services/api";
-import type { ContactFieldError } from "../../../../../../services/api";
+import type { TContactFieldError } from "../../../../../../services/api";
 import {
   CONTACT_FIELD,
   CONTACT_FIELDS,
@@ -14,43 +14,43 @@ import {
   WIDGET_LOAD,
 } from "../../config";
 import type {
-  ContactFieldErrors,
-  ContactFieldName,
-  ContactFormValues,
-  HumanCheck,
-  HumanCheckChange,
+  TContactFieldErrors,
+  TContactFieldName,
+  TContactFormValues,
+  THumanCheck,
+  THumanCheckChange,
 } from "../../types";
 import { fieldError } from "../../utils";
 import { useHumanCheckWidget } from "../use-human-check-widget";
-import type { ContactFormState, FocusRequest } from "./types";
+import type { TContactFormState, TFocusRequest } from "./types";
 
-const EMPTY_VALUES: ContactFormValues = {
+const EMPTY_VALUES: TContactFormValues = {
   [CONTACT_FIELD.name]: "",
   [CONTACT_FIELD.company]: "",
   [CONTACT_FIELD.position]: "",
   [CONTACT_FIELD.contact]: "",
 };
 
-const NOT_CHECKED: HumanCheck = { state: HUMAN_CHECK_STATE.unverified, payload: "" };
+const NOT_CHECKED: THumanCheck = { state: HUMAN_CHECK_STATE.unverified, payload: "" };
 
 /** The form's state: what is typed, what is wrong, where the form stands, and sending it. */
-export function useContactForm(): ContactFormState {
-  const [values, setValues] = useState<ContactFormValues>(EMPTY_VALUES);
-  const [status, setStatus] = useState<ContactFormState["status"]>(FORM_STATUS.editing);
+export function useContactForm(): TContactFormState {
+  const [values, setValues] = useState<TContactFormValues>(EMPTY_VALUES);
+  const [status, setStatus] = useState<TContactFormState["status"]>(FORM_STATUS.editing);
   // The fields the Visitor has typed in or left: only those show what is wrong with them.
-  const [touched, setTouched] = useState<Partial<Record<ContactFieldName, true>>>({});
+  const [touched, setTouched] = useState<Partial<Record<TContactFieldName, true>>>({});
   // What the backend refused. A field's error goes when its value changes.
-  const [refused, setRefused] = useState<ContactFieldErrors>({});
-  const [notice, setNotice] = useState<ContactFormState["notice"]>(undefined);
-  const [focusRequest, setFocusRequest] = useState<FocusRequest | undefined>(undefined);
+  const [refused, setRefused] = useState<TContactFieldErrors>({});
+  const [notice, setNotice] = useState<TContactFormState["notice"]>(undefined);
+  const [focusRequest, setFocusRequest] = useState<TFocusRequest | undefined>(undefined);
   const [sentName, setSentName] = useState("");
   const [website, setWebsite] = useState("");
-  const [, setHumanCheck, getHumanCheck] = useState<HumanCheck>(NOT_CHECKED);
+  const [, setHumanCheck, getHumanCheck] = useState<THumanCheck>(NOT_CHECKED);
   const [humanCheckRound, setHumanCheckRound] = useState(0);
   const [retryLocked, setRetryLocked] = useState(false);
   const widgetLoad = useHumanCheckWidget();
 
-  const errors: ContactFieldErrors = {};
+  const errors: TContactFieldErrors = {};
   let valid = true;
   for (const { name } of CONTACT_FIELDS) {
     const wrong = fieldError(name, values[name]);
@@ -74,28 +74,28 @@ export function useContactForm(): ContactFormState {
     renewHumanCheck();
   }
 
-  function changeHumanCheck(event: HumanCheckChange) {
+  function changeHumanCheck(event: THumanCheckChange) {
     const { state, payload } = event.detail;
     setHumanCheck({ state, payload: payload ?? "" });
     // The widget ends its solving with an error and does not submit: nothing else will tell.
     if (state === HUMAN_CHECK_STATE.error) failToSend();
   }
 
-  function setValue(field: ContactFieldName, value: string) {
+  function setValue(field: TContactFieldName, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     setTouched((current) => ({ ...current, [field]: true }));
     setRefused((current) => ({ ...current, [field]: undefined }));
     if (notice === FORM_NOTICE.invalidFields) setNotice(undefined);
   }
 
-  function leaveField(field: ContactFieldName) {
+  function leaveField(field: TContactFieldName) {
     setTouched((current) => ({ ...current, [field]: true }));
   }
 
   /** The backend refused these fields: show each under its field and focus the first. A refusal
    * that names no field of the form gets a notice, so the Visitor is told something. */
-  function refuseFields(fields: ContactFieldError[]) {
-    const found: ContactFieldErrors = {};
+  function refuseFields(fields: TContactFieldError[]) {
+    const found: TContactFieldErrors = {};
     for (const { field, error } of fields) {
       const known = CONTACT_FIELDS.find(({ name }) => name === field);
       if (known) found[known.name] = error;

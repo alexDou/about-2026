@@ -1,2 +1,2 @@
 export { Landing } from "./Landing.tsrx";
-export type { LandingProps } from "./types";
+export type { TLandingProps } from "./types";

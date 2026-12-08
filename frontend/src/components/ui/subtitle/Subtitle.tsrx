@@ -1,7 +1,7 @@
 import styles from "./styles.module.css";
-import type { SubtitleProps } from "./types";
+import type { TSubtitleProps } from "./types";
 
 /** The line under a page's heading. */
-export function Subtitle({ text }: SubtitleProps) @{
+export function Subtitle({ text }: TSubtitleProps) @{
   <p class={styles["subtitle"]}>{text}</p>;
 }

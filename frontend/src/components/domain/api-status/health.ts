@@ -1,14 +1,14 @@
 import { createScope } from "octane/signals";
 import { fetchHealth } from "../../../services/api";
 import { API_HEALTH, HEALTH_TIMEOUT_MS } from "./config";
-import type { ApiHealth } from "./types";
+import type { TApiHealth } from "./types";
 
 /**
  * The backend's health, shared by everything that shows it (the Landing badge, the offline notes):
  * one value in one signal, one request at a time. The site has one backend, so one state.
  */
 const scope = createScope({ scopeKey: "api-health" });
-const state$ = scope.signal$<ApiHealth>("state", API_HEALTH.checking);
+const state$ = scope.signal$<TApiHealth>("state", API_HEALTH.checking);
 
 /** The request in flight, if any. Only its response counts. */
 let pending: AbortController | undefined;
@@ -18,7 +18,7 @@ let pageLoadAsked = false;
 export const health$ = scope.derived$("health", () => state$.get());
 
 /** Takes the response to `request`, unless a newer request has replaced it. */
-function apiResponse(request: AbortController, health: ApiHealth) {
+function apiResponse(request: AbortController, health: TApiHealth) {
   if (pending !== request) return;
   pending = undefined;
   state$.set(health);

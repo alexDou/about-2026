@@ -1,1 +1,1 @@
-export type ChatWithMePageProps = Record<string, never>;
+export type TChatWithMePageProps = Record<string, never>;

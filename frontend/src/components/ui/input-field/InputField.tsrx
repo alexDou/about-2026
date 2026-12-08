@@ -1,7 +1,7 @@
 import { useId } from "octane";
 import { INPUT_FIELD_LAYOUTS, INPUT_FIELD_TONES } from "./config";
 import styles from "./styles.module.css";
-import type { InputFieldProps } from "./types";
+import type { TInputFieldProps } from "./types";
 
 /**
  * A labelled text field: the label above or beside it, the asterisk when required, then the hint,
@@ -22,7 +22,7 @@ export function InputField({
   onValueInput,
   onLeave,
   inputRef,
-}: InputFieldProps) @{
+}: TInputFieldProps) @{
   const inputId = useId();
   const hintId = useId();
   const errorId = useId();

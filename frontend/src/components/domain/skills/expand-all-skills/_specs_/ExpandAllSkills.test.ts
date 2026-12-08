@@ -2,10 +2,10 @@ import { act, fireEvent, render, screen } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it } from "vitest";
 import { intlWrapper } from "@/i18n";
 import { expandedOf, overviews$, reset, toggleGroup } from "../../overviews";
-import type { OverviewGroup } from "../../overviews";
+import type { TOverviewGroup } from "../../overviews";
 import { ExpandAllSkills } from "../ExpandAllSkills.tsrx";
 
-const GROUPS: readonly OverviewGroup[] = [
+const GROUPS: readonly TOverviewGroup[] = [
   { id: "testing", skills: [{ id: "cucumber" }], subgroups: [] },
 ];
 

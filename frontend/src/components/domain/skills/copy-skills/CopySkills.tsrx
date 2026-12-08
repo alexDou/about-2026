@@ -2,11 +2,11 @@ import { ACTION_BUTTON_PANELS } from "@/components/ui/action-button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { useIntl } from "@/hooks/use-intl";
 import { formatCertificateDate } from "../format-certificate-date";
-import type { CopySkillsProps } from "./types";
+import type { TCopySkillsProps } from "./types";
 import { buildSkillsText } from "./utils";
 
 /** Copy skills: puts all the Skills on the clipboard as plain, structured text, whatever is open on screen. */
-export function CopySkills({ groups }: CopySkillsProps) @{
+export function CopySkills({ groups }: TCopySkillsProps) @{
   const intl = useIntl();
 
   <CopyButton

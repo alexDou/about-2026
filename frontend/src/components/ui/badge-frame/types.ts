@@ -1,6 +1,6 @@
 import type { OctaneNode } from "octane";
 
-export type BadgeFrameProps = {
+export type TBadgeFrameProps = {
   /** The accessible name of the image: the words on the badge. */
   text: string;
   /** The expressive line the browser shows on hover. */

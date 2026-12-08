@@ -1,1 +1,1 @@
-export type SkillsPageProps = Record<string, never>;
+export type TSkillsPageProps = Record<string, never>;

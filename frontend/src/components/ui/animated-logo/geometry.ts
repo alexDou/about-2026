@@ -1,9 +1,9 @@
 // Weave geometry for the animated "a" logo, adapted from Loop Lab's pathData().
 // All coordinates are in source-image px (see VIEW_BOX in config.ts).
 import { SEGMENT_TYPES } from "./config";
-import type { LineWeave, RingWeave } from "./types";
+import type { TLineWeave, TRingWeave } from "./types";
 
-type LineSegment = {
+type TLineSegment = {
   type: typeof SEGMENT_TYPES.line;
   x0: number;
   y0: number;
@@ -11,7 +11,7 @@ type LineSegment = {
   y1: number;
   len: number;
 };
-type ArcSegment = {
+type TArcSegment = {
   type: typeof SEGMENT_TYPES.arc;
   cx: number;
   cy: number;
@@ -20,13 +20,13 @@ type ArcSegment = {
   a1: number;
   len: number;
 };
-type Segment = LineSegment | ArcSegment;
-type Point = { x: number; y: number; tx: number; ty: number };
+type TSegment = TLineSegment | TArcSegment;
+type TPoint = { x: number; y: number; tx: number; ty: number };
 
 /** The O: center and mid-band radius. */
 const O = { cx: 306, cy: 306, rMid: 84.5 } as const;
 
-const line = (x0: number, y0: number, x1: number, y1: number): LineSegment => ({
+const line = (x0: number, y0: number, x1: number, y1: number): TLineSegment => ({
   type: SEGMENT_TYPES.line,
   x0,
   y0,
@@ -34,7 +34,7 @@ const line = (x0: number, y0: number, x1: number, y1: number): LineSegment => ({
   y1,
   len: Math.hypot(x1 - x0, y1 - y0),
 });
-const arc = (cx: number, cy: number, r: number, a0: number, a1: number): ArcSegment => ({
+const arc = (cx: number, cy: number, r: number, a0: number, a1: number): TArcSegment => ({
   type: SEGMENT_TYPES.arc,
   cx,
   cy,
@@ -45,7 +45,7 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number): ArcSegm
 });
 
 /** Curved line centerline: M190,159.5 H407 A45.5 → 452.5,205 V346 A44.5 → 497,390.5 H544 */
-const SEGMENTS: readonly Segment[] = [
+const SEGMENTS: readonly TSegment[] = [
   line(190, 159.5, 407, 159.5),
   arc(407, 205, 45.5, -Math.PI / 2, 0),
   line(452.5, 205, 452.5, 346),
@@ -58,7 +58,7 @@ const LAST_SEGMENT = SEGMENTS[SEGMENTS.length - 1];
 const fmt = (n: number) => n.toFixed(2);
 
 /** Point and unit tangent on the centerline at arc length `s` (extrapolates past both ends). */
-function centerline(s: number): Point {
+function centerline(s: number): TPoint {
   let rest = Math.max(0, Math.min(s, LINE_LEN));
   for (const seg of SEGMENTS) {
     if (rest <= seg.len || seg === LAST_SEGMENT) {
@@ -96,7 +96,7 @@ function layerTwist(layer: number, weave: number, phase: number) {
 }
 
 /** One woven line of the O (a closed rosette, radius remapped into the ring band). */
-export function ringPath(cfg: RingWeave, layer: number, phase: number): string {
+export function ringPath(cfg: TRingWeave, layer: number, phase: number): string {
   const { amp, lo, hi } = band(cfg.spread);
   const { base, twist } = layerTwist(layer, cfg.weave, phase);
   const rIn = O.rMid - cfg.thickness / 2;
@@ -113,7 +113,7 @@ export function ringPath(cfg: RingWeave, layer: number, phase: number): string {
 }
 
 /** One woven line of the curved stroke: the same weave unrolled along the centerline. */
-export function linePath(cfg: LineWeave, layer: number, phase: number): string {
+export function linePath(cfg: TLineWeave, layer: number, phase: number): string {
   const { amp, lo, hi } = band(cfg.spread);
   const { base, twist } = layerTwist(layer, cfg.weave, phase);
   const k = (2 * Math.PI) / cfg.wavelength;

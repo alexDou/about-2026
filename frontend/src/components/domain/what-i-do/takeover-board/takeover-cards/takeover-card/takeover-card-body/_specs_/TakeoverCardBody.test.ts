@@ -1,9 +1,9 @@
 import { render, screen } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "@/i18n";
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 import { TakeoverCardBody } from "..";
-import type { TakeoverCardBodyProps } from "../types";
+import type { TTakeoverCardBodyProps } from "../types";
 
 const MESSAGES = {
   "what-i-do.benefits": "Benefits",
@@ -11,10 +11,10 @@ const MESSAGES = {
   "what-i-do.takeover.businessRequirements.benefits": "Fewer surprises.",
 };
 
-const DESCRIPTION = "what-i-do.takeover.businessRequirements.description" as MessageId;
-const BENEFITS = "what-i-do.takeover.businessRequirements.benefits" as MessageId;
+const DESCRIPTION = "what-i-do.takeover.businessRequirements.description" as TMessageId;
+const BENEFITS = "what-i-do.takeover.businessRequirements.benefits" as TMessageId;
 
-const renderBody = (props: TakeoverCardBodyProps) =>
+const renderBody = (props: TTakeoverCardBodyProps) =>
   render(TakeoverCardBody, { props, wrapper: intlWrapper(MESSAGES) });
 
 describe("TakeoverCardBody", () => {

@@ -1,2 +1,2 @@
 export { ContactPage } from "./ContactPage.tsrx";
-export type { ContactPageProps } from "./types";
+export type { TContactPageProps } from "./types";

@@ -1,31 +1,31 @@
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 
 /** A Takeover group as the copy needs it: its name. The groups' order is the copy order. */
-export type CopyTakeoversGroup = {
+export type TCopyTakeoversGroup = {
   id: string;
-  name: MessageId;
+  name: TMessageId;
 };
 
 /** A Takeover as the copy needs it: its group, its texts and, where it has them, its Benefits. */
-export type CopyTakeoversTakeover = {
+export type TCopyTakeoversTakeover = {
   /** The id of the group the Takeover belongs to. */
   group: string;
-  title: MessageId;
-  description: MessageId;
-  benefits?: MessageId;
+  title: TMessageId;
+  description: TMessageId;
+  benefits?: TMessageId;
 };
 
 /** How the text builder turns the content into words, so it stays a pure function. */
-export type TakeoversTextFormat = {
+export type TTakeoversTextFormat = {
   /** A message's text, in the Visitor's language. */
-  message: (id: MessageId) => string;
+  message: (id: TMessageId) => string;
   /** The word that starts a Takeover's Benefits line ("Benefits"). */
   benefits: string;
 };
 
-export type CopyTakeoversProps = {
+export type TCopyTakeoversProps = {
   /** The Takeover groups, in copy order. */
-  groups: readonly CopyTakeoversGroup[];
+  groups: readonly TCopyTakeoversGroup[];
   /** The Takeovers, in copy order inside each group. */
-  takeovers: readonly CopyTakeoversTakeover[];
+  takeovers: readonly TCopyTakeoversTakeover[];
 };

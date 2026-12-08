@@ -1,4 +1,4 @@
-import type { ErrorResponse } from "./types";
+import type { TErrorResponse } from "./types";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -16,9 +16,9 @@ export class ApiError extends Error {
   }
 }
 
-function isErrorResponse(body: unknown): body is ErrorResponse {
+function isErrorResponse(body: unknown): body is TErrorResponse {
   return (
-    typeof body === "object" && body !== null && typeof (body as ErrorResponse).detail === "string"
+    typeof body === "object" && body !== null && typeof (body as TErrorResponse).detail === "string"
   );
 }
 

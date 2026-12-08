@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { ACTION_BUTTON_PANELS, ActionButton } from "..";
-import type { ActionButtonPanel } from "..";
+import type { TActionButtonPanel } from "..";
 
 const renderButton = (
   onClick = vi.fn<() => void>(),
-  panel: ActionButtonPanel = ACTION_BUTTON_PANELS.skills,
+  panel: TActionButtonPanel = ACTION_BUTTON_PANELS.skills,
 ) => render(ActionButton, { props: { label: "Do it", panel, onClick } });
 
 describe("ActionButton", () => {

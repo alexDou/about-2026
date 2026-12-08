@@ -1,13 +1,13 @@
 import { EXPLORE_KIND, exploreAt, isPlainClick } from "@/hooks/use-route";
-import type { ExploreState, ExploreViewTransition, PanelId } from "@/hooks/use-route";
+import type { TExploreState, TExploreViewTransition, TPanelId } from "@/hooks/use-route";
 import { SLOT_VIEWS } from "./slot";
-import type { SlotView } from "./slot";
+import type { TSlotView } from "./slot";
 import { CHANGE_KINDS } from "./config";
 import { scrollEnded, scrollStarted, scrollToTop } from "./motion";
-import type { ChangeKind } from "./types";
+import type { TChangeKind } from "./types";
 
 /** How Explore moves from `from` to `to`; `null` when it stays. */
-export function changeKind(from: ExploreState, to: ExploreState): ChangeKind | null {
+export function changeKind(from: TExploreState, to: TExploreState): TChangeKind | null {
   if (from === to) return null;
   if (to.kind === EXPLORE_KIND.default) return CHANGE_KINDS.close;
   return from.kind === EXPLORE_KIND.default ? CHANGE_KINDS.open : CHANGE_KINDS.switch;
@@ -19,8 +19,8 @@ export function changeKind(from: ExploreState, to: ExploreState): ChangeKind | n
  * (`null`), or when Explore stays.
  */
 export function transitionTypes(
-  from: ExploreState | null,
-  to: ExploreState | null,
+  from: TExploreState | null,
+  to: TExploreState | null,
 ): string[] | false {
   if (from === null || to === null) return false;
   const kind = changeKind(from, to);
@@ -29,13 +29,13 @@ export function transitionTypes(
 }
 
 /** The router's View Transition for every navigation (`createAppRouter`). */
-export const exploreViewTransition: ExploreViewTransition = {
+export const exploreViewTransition: TExploreViewTransition = {
   types: ({ fromLocation, toLocation }) =>
     transitionTypes(exploreAt(fromLocation?.pathname), exploreAt(toLocation.pathname)),
 };
 
 /** What stands in `panel`'s slot while `expanded` is the Expanded panel (`null`: none is). */
-export function viewOf(expanded: PanelId | null, panel: PanelId): SlotView {
+export function viewOf(expanded: TPanelId | null, panel: TPanelId): TSlotView {
   if (expanded === null) return SLOT_VIEWS.panel;
   return expanded === panel ? SLOT_VIEWS.expanded : SLOT_VIEWS.stripe;
 }

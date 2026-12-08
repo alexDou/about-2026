@@ -212,7 +212,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
   - `POST /api/contact`, JSON `{ name, company, position?, contact?, altcha, website? }`.
   - Responses: `204` sent, `422` invalid fields, `400` failed human check, `429` limit reached, `502` the email could not be sent. A `422` body is `{ detail, fields: [{ field, error }] }` with `error` `required` or `tooLong`, one entry per refused field. `altcha` is at most 2048 characters and `website` at most 200.
   - The backend answers in the order honeypot, human check, field validation, mail (Unit 8 puts the rate limit before the human check), so a bot learns nothing about the field rules. A body with no readable payload fails the human check (`400`).
-  - The Contact client sits in the existing API service beside the health check, with a POST helper next to its GET helper. The zod schema lives there and the `ContactRequest` type is derived from it; the backend's Pydantic model mirrors fields and limits. Contract tests on both sides.
+  - The Contact client sits in the existing API service beside the health check, with a POST helper next to its GET helper. The zod schema lives there and the `TContactRequest` type is derived from it; the backend's Pydantic model mirrors fields and limits. Contract tests on both sides.
 - **Email**:
   - Sent through the `send_email` binding of Cloudflare Email Service, to the Owner's mailbox. That mailbox is the account's only verified destination, so the binding cannot reach anyone else. No confirmation email to the Visitor, no phone push.
   - The sender address is on the Owner's domain, added to Cloudflare with Email Routing in Unit 8.

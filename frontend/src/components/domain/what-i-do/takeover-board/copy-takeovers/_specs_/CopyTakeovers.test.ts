@@ -1,27 +1,27 @@
 import { act, fireEvent, render, screen } from "@octanejs/testing-library";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "@/i18n";
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 import { CopyTakeovers } from "..";
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
 const GROUPS = [
-  { id: "ai", name: "what-i-do.group.ai.name" as MessageId },
-  { id: "backend", name: "what-i-do.group.backend.name" as MessageId },
+  { id: "ai", name: "what-i-do.group.ai.name" as TMessageId },
+  { id: "backend", name: "what-i-do.group.backend.name" as TMessageId },
 ];
 
 const TAKEOVERS = [
   {
     group: "backend",
-    title: "what-i-do.takeover.restfulApis.title" as MessageId,
-    description: "what-i-do.takeover.restfulApis.description" as MessageId,
+    title: "what-i-do.takeover.restfulApis.title" as TMessageId,
+    description: "what-i-do.takeover.restfulApis.description" as TMessageId,
   },
   {
     group: "ai",
-    title: "what-i-do.takeover.aiDrivenDevelopment.title" as MessageId,
-    description: "what-i-do.takeover.aiDrivenDevelopment.description" as MessageId,
-    benefits: "what-i-do.takeover.aiDrivenDevelopment.benefits" as MessageId,
+    title: "what-i-do.takeover.aiDrivenDevelopment.title" as TMessageId,
+    description: "what-i-do.takeover.aiDrivenDevelopment.description" as TMessageId,
+    benefits: "what-i-do.takeover.aiDrivenDevelopment.benefits" as TMessageId,
   },
 ];
 

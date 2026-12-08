@@ -1,9 +1,9 @@
 import { useIntl } from "../../../../../hooks/use-intl";
 import styles from "./styles.module.css";
-import type { RoleEntryProps } from "./types";
+import type { TRoleEntryProps } from "./types";
 
 /** One position: title, company with period and place, an optional intro, highlights, technologies. */
-export function RoleEntry({ role, technologiesLabel, roleLine }: RoleEntryProps) @{
+export function RoleEntry({ role, technologiesLabel, roleLine }: TRoleEntryProps) @{
   const intl = useIntl();
 
   <div class={styles["role-entry"]}>

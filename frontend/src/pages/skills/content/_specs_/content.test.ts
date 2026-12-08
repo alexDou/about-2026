@@ -2,7 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { createIntl } from "@formatjs/intl";
 import { describe, expect, it } from "vitest";
-import { enMessages, type MessageId } from "../../../../i18n";
+import { enMessages, type TMessageId } from "../../../../i18n";
 import {
   CERTIFICATE_IDS,
   CERTIFICATE_IMAGE_DIR,
@@ -11,7 +11,7 @@ import {
   SKILL_SUBGROUP_IDS,
 } from "../config";
 import { SKILLS_CONTENT } from "..";
-import type { Certificate, Skill, SkillGroup } from "../types";
+import type { TCertificate, TSkill, TSkillGroup } from "../types";
 
 const intl = createIntl({
   locale: "en",
@@ -32,7 +32,7 @@ const frontendFile = (path: string) => resolve(import.meta.dirname, "../../../..
 const IMAGE_BUDGET_BYTES = 180_000;
 
 /** The English text of one message; throws when it is missing or does not format. */
-const en = (id: MessageId) => intl.formatMessage({ id });
+const en = (id: TMessageId) => intl.formatMessage({ id });
 
 /** Fields that hold no message id: `id` is a name, `verifyUrl` and `image` are addresses. */
 const NOT_IDS = new Set(["id", "verifyUrl", "image"]);
@@ -71,24 +71,24 @@ const SKILLS_IDS = Object.keys(enMessages).filter(
 );
 
 /** Every Skill, wherever it sits: directly in a group or inside a subgroup. */
-const allSkills: Skill[] = SKILLS_CONTENT.groups.flatMap((group) => [
+const allSkills: TSkill[] = SKILLS_CONTENT.groups.flatMap((group) => [
   ...group.skills,
   ...group.subgroups.flatMap((subgroup) => subgroup.skills),
 ]);
 
 /** A group's Skill names: its own first, then one list per subgroup. */
-const skillNames = (group: SkillGroup): string[][] => [
+const skillNames = (group: TSkillGroup): string[][] => [
   group.skills.map((skill) => en(skill.name)),
   ...group.subgroups.map((subgroup) => subgroup.skills.map((skill) => en(skill.name))),
 ];
 
-const allCertificates: Certificate[] = allSkills.flatMap((skill) => [...skill.certificates]);
+const allCertificates: TCertificate[] = allSkills.flatMap((skill) => [...skill.certificates]);
 
 describe("Skills content", () => {
   it("refers only to messages that exist and format, and every skills.* message is used", () => {
     const referenced = referencedIds(SKILLS_CONTENT);
     for (const id of referenced) expect(enMessages).toHaveProperty([id]);
-    expect(referenced.map((id) => en(id as MessageId))).not.toContain("");
+    expect(referenced.map((id) => en(id as TMessageId))).not.toContain("");
     expect([...new Set(referenced)].toSorted()).toEqual(SKILLS_IDS.toSorted());
   });
 
@@ -272,7 +272,7 @@ describe("Skills content", () => {
   });
 
   it("leaves no placeholder text", () => {
-    for (const id of SKILLS_IDS) expect(en(id as MessageId)).not.toMatch(/placeholder/i);
+    for (const id of SKILLS_IDS) expect(en(id as TMessageId)).not.toMatch(/placeholder/i);
   });
 
   it("keeps a Skill group one level deep, and gives groups and subgroups no statement", () => {

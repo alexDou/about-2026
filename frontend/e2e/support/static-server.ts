@@ -16,10 +16,10 @@ const MIME: Record<string, string> = {
   ".map": "application/json",
 };
 
-export type StaticServer = { url: string; close: () => Promise<void> };
+export type TStaticServer = { url: string; close: () => Promise<void> };
 
 /** Serves the Rspack production build (`dist/`) on a random port, with SPA fallback. */
-export async function startStaticServer(dir = "dist"): Promise<StaticServer> {
+export async function startStaticServer(dir = "dist"): Promise<TStaticServer> {
   const root = resolve(dir);
   const server: Server = createServer(async (req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname));

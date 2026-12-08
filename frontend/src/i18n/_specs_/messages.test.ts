@@ -4,7 +4,7 @@ import { createIntl } from "@formatjs/intl";
 import { type MessageFormatElement, parse } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { PANEL_IDS } from "../../hooks/use-route";
-import { enMessages, type MessageId } from "..";
+import { enMessages, type TMessageId } from "..";
 
 // A path, not a URL: jsdom replaces the global `URL`, which `node:fs` then rejects.
 const EN_DIR = join(import.meta.dirname, "../en");
@@ -33,7 +33,7 @@ function format(
       throw error;
     },
   });
-  return intl.formatMessage({ id: id as MessageId }, values);
+  return intl.formatMessage({ id: id as TMessageId }, values);
 }
 
 /**
@@ -148,13 +148,13 @@ describe("English messages", () => {
   });
 });
 
-describe("MessageId", () => {
+describe("TMessageId", () => {
   it("accepts the ids of the English messages and rejects any other", () => {
     // Checked by the typecheck (tsrs), not at run time.
     expectTypeOf<
       "site.title" | "landing.logo.label" | "explore.panel.skills.title"
-    >().toExtend<MessageId>();
-    expectTypeOf<"explore.panel.skills.subtitle">().not.toExtend<MessageId>();
+    >().toExtend<TMessageId>();
+    expectTypeOf<"explore.panel.skills.subtitle">().not.toExtend<TMessageId>();
   });
 });
 

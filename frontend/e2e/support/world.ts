@@ -16,16 +16,16 @@ import type {
   Page,
 } from "@playwright/test";
 import { startStaticServer } from "./static-server.ts";
-import type { StaticServer } from "./static-server.ts";
+import type { TStaticServer } from "./static-server.ts";
 
 setDefaultTimeout(30_000);
 
-let server: StaticServer;
+let server: TStaticServer;
 let browser: Browser;
 let baseUrl: string;
 
 /** A View Transition as `motion.steps.ts` records it in the page. */
-export type RecordedTransition = {
+export type TRecordedTransition = {
   types: string[];
   animations: { pseudo: string; duration: number; delay: number; easing: string }[];
   /** The opacity of every old snapshot, while the transition plays. */
@@ -46,7 +46,7 @@ export class PortfolioWorld extends World {
   download?: Download;
   /** How many recorded View Transitions the scenario has checked, and the last one. */
   transitionsSeen = 0;
-  transition?: RecordedTransition;
+  transition?: TRecordedTransition;
   /** How many times the stubbed backend has answered (`offline.steps.ts`). */
   apiAnswers = 0;
   /** The bodies of the Contact requests the stubbed backend received (`contact.steps.ts`). */

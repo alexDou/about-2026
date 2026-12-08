@@ -147,7 +147,7 @@ Then("the page heading is in capitals", async function (this: PortfolioWorld) {
 });
 
 /**
- * A challenge along the contract (`ChallengeResponse`): one the real widget can solve in the
+ * A challenge along the contract (`TChallengeResponse`): one the real widget can solve in the
  * browser, as the backend does not sign it here.
  */
 const CHALLENGE = {

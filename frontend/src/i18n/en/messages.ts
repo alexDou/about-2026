@@ -21,7 +21,7 @@ const files = {
 
 /**
  * The English messages, one file per area, as FormatJS ASTs (`formatjs compile --ast`). They are the
- * source of `MessageId`. JSON types the AST's `type` as a plain number, hence the cast.
+ * source of `TMessageId`. JSON types the AST's `type` as a plain number, hence the cast.
  */
 export const enMessages = files as unknown as Readonly<
   Record<keyof typeof files, MessageFormatElement[]>

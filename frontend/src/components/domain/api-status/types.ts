@@ -1,6 +1,6 @@
 import type { API_HEALTH } from "./config";
 
-export type ApiStatusProps = Record<string, never>;
+export type TApiStatusProps = Record<string, never>;
 
 /** Whether the backend is reachable, as far as the last health check knows. */
-export type ApiHealth = (typeof API_HEALTH)[keyof typeof API_HEALTH];
+export type TApiHealth = (typeof API_HEALTH)[keyof typeof API_HEALTH];

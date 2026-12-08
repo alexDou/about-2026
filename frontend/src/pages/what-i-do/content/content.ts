@@ -1,13 +1,23 @@
-import type { MessageId } from "../../../i18n";
+import type { TMessageId } from "../../../i18n";
 import { TAKEOVER_GROUP_IDS, TAKEOVER_GROUPS } from "./config";
-import type { Takeover, TakeoverGroup, TakeoverGroupId, TakeoverId, WhatIDoContent } from "./types";
+import type {
+  TTakeover,
+  TTakeoverGroup,
+  TTakeoverGroupId,
+  TTakeoverId,
+  TWhatIDoContent,
+} from "./types";
 
-const group = (id: TakeoverGroupId): TakeoverGroup => ({
+const group = (id: TTakeoverGroupId): TTakeoverGroup => ({
   id,
   name: `what-i-do.group.${id}.name`,
 });
 
-const takeover = (id: TakeoverId, groupId: TakeoverGroupId, benefits?: MessageId): Takeover => ({
+const takeover = (
+  id: TTakeoverId,
+  groupId: TTakeoverGroupId,
+  benefits?: TMessageId,
+): TTakeover => ({
   id,
   group: groupId,
   title: `what-i-do.takeover.${id}.title`,
@@ -16,7 +26,7 @@ const takeover = (id: TakeoverId, groupId: TakeoverGroupId, benefits?: MessageId
 });
 
 /** The What I do Panel's content: which message each piece of it reads. */
-export const WHAT_I_DO_CONTENT: WhatIDoContent = {
+export const WHAT_I_DO_CONTENT: TWhatIDoContent = {
   groups: TAKEOVER_GROUP_IDS.map(group),
   takeovers: [
     takeover("businessRequirements", TAKEOVER_GROUPS.systemDesign),

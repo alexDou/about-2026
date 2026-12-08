@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from "octane";
-import type { AnimationFrameOptions, FrameCallback } from "./types";
+import type { TAnimationFrameOptions, TFrameCallback } from "./types";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -8,8 +8,8 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
  * Pauses while the tab is hidden and whenever the user prefers reduced motion.
  */
 export function useAnimationFrame(
-  callback: FrameCallback,
-  { minIntervalMs = 32, maxDeltaMs = 80 }: AnimationFrameOptions = {},
+  callback: TFrameCallback,
+  { minIntervalMs = 32, maxDeltaMs = 80 }: TAnimationFrameOptions = {},
 ): void {
   const onFrame = useEffectEvent(callback);
 

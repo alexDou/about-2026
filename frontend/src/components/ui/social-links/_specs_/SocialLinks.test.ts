@@ -2,15 +2,15 @@ import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { SocialLinks } from "../SocialLinks.tsrx";
 import { PROFILE_KINDS, PROFILE_LOOKS } from "../config";
-import type { SocialLinksProps } from "../types";
+import type { TSocialLinksProps } from "../types";
 
-const profiles: SocialLinksProps["profiles"] = [
+const profiles: TSocialLinksProps["profiles"] = [
   { kind: PROFILE_KINDS.linkedin, label: "LinkedIn", url: "https://li.test/me" },
   { kind: PROFILE_KINDS.xing, label: "Xing", url: "https://xing.test/me" },
   { kind: PROFILE_KINDS.github, label: "GitHub", url: "https://gh.test/me" },
 ];
 
-const renderLinks = (look?: SocialLinksProps["look"]) =>
+const renderLinks = (look?: TSocialLinksProps["look"]) =>
   render(SocialLinks, { props: { profiles, look } });
 
 describe("SocialLinks", () => {

@@ -2,10 +2,10 @@ import { Card } from "../../../ui/card";
 import { CardHeading } from "../../../ui/card-heading";
 import { useIntl } from "../../../../hooks/use-intl";
 import styles from "./styles.module.css";
-import type { AboutEducationCardProps } from "./types";
+import type { TAboutEducationCardProps } from "./types";
 
 /** The Education card: the degree, where and when, and what it built. */
-export function AboutEducationCard({ heading, education }: AboutEducationCardProps) @{
+export function AboutEducationCard({ heading, education }: TAboutEducationCardProps) @{
   const intl = useIntl();
 
   <Card>

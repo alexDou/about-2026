@@ -1,1 +1,1 @@
-export type ExplorePageProps = Record<string, never>;
+export type TExplorePageProps = Record<string, never>;

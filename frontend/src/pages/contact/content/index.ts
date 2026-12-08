@@ -1,2 +1,2 @@
 export { CONTACT_CONTENT } from "./content";
-export type { ContactContent, ContactProfile, ContactProfileKind } from "./types";
+export type { TContactContent, TContactProfile, TContactProfileKind } from "./types";

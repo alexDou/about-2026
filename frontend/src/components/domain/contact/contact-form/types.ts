@@ -1,4 +1,4 @@
-import type { MessageId } from "../../../../i18n";
+import type { TMessageId } from "../../../../i18n";
 import type {
   CONTACT_FIELD,
   FIELD_ERROR,
@@ -8,65 +8,65 @@ import type {
   WIDGET_LOAD,
 } from "./config";
 
-export type ContactFieldName = (typeof CONTACT_FIELD)[keyof typeof CONTACT_FIELD];
+export type TContactFieldName = (typeof CONTACT_FIELD)[keyof typeof CONTACT_FIELD];
 
-export type FormStatus = (typeof FORM_STATUS)[keyof typeof FORM_STATUS];
+export type TFormStatus = (typeof FORM_STATUS)[keyof typeof FORM_STATUS];
 
-export type FieldError = (typeof FIELD_ERROR)[keyof typeof FIELD_ERROR];
+export type TFieldError = (typeof FIELD_ERROR)[keyof typeof FIELD_ERROR];
 
-export type WidgetLoad = (typeof WIDGET_LOAD)[keyof typeof WIDGET_LOAD];
+export type TWidgetLoad = (typeof WIDGET_LOAD)[keyof typeof WIDGET_LOAD];
 
-export type FormNotice = (typeof FORM_NOTICE)[keyof typeof FORM_NOTICE];
+export type TFormNotice = (typeof FORM_NOTICE)[keyof typeof FORM_NOTICE];
 
 /** The fields found wrong, each with what is wrong. */
-export type ContactFieldErrors = Partial<Record<ContactFieldName, FieldError>>;
+export type TContactFieldErrors = Partial<Record<TContactFieldName, TFieldError>>;
 
 /** What the Visitor has typed, as typed. */
-export type ContactFormValues = Record<ContactFieldName, string>;
+export type TContactFormValues = Record<TContactFieldName, string>;
 
 /** A field's label, and the hint under it when it has one, as message ids. */
-export type ContactFieldContent = {
-  label: MessageId;
-  hint?: MessageId;
+export type TContactFieldContent = {
+  label: TMessageId;
+  hint?: TMessageId;
   /** What a required field says when it is empty. */
-  requiredError?: MessageId;
+  requiredError?: TMessageId;
 };
 
 /** What the form says, as message ids. */
-export type ContactFormContent = {
-  fields: Record<ContactFieldName, ContactFieldContent>;
+export type TContactFormContent = {
+  fields: Record<TContactFieldName, TContactFieldContent>;
   /** Takes the `{max}`. */
-  tooLong: MessageId;
+  tooLong: TMessageId;
   /** Takes the `{count}` and the `{max}`. */
-  counter: MessageId;
+  counter: TMessageId;
   /** The notice for a refusal that names no field of the form. */
-  invalid: MessageId;
+  invalid: TMessageId;
   /** The notice for a request that was not sent. Read out when it shows. */
-  failed: MessageId;
+  failed: TMessageId;
   /** The ALTCHA widget could not load: the Visitor is pointed to the social links. */
-  widgetFailed: MessageId;
+  widgetFailed: TMessageId;
   /** Under it while Send is locked. Takes the `{seconds}` left. Not read out as they change. */
-  retryIn: MessageId;
+  retryIn: TMessageId;
   /** Under it once Send is free again. */
-  retryNow: MessageId;
-  send: MessageId;
-  sending: MessageId;
+  retryNow: TMessageId;
+  send: TMessageId;
+  sending: TMessageId;
   /** Takes the `{name}`. */
-  thanks: MessageId;
+  thanks: TMessageId;
 };
 
-export type ContactFormProps = {
-  content: ContactFormContent;
+export type TContactFormProps = {
+  content: TContactFormContent;
 };
 
-export type HumanCheckState = (typeof HUMAN_CHECK_STATE)[keyof typeof HUMAN_CHECK_STATE];
+export type THumanCheckState = (typeof HUMAN_CHECK_STATE)[keyof typeof HUMAN_CHECK_STATE];
 
 /** Where the human check stands: the widget's state and its solved payload. */
-export type HumanCheck = {
-  state: HumanCheckState;
+export type THumanCheck = {
+  state: THumanCheckState;
   /** Empty until the widget has solved the challenge. */
   payload: string;
 };
 
 /** The widget's `statechange` event: `payload` is null until it is solved. */
-export type HumanCheckChange = CustomEvent<{ state: HumanCheckState; payload: string | null }>;
+export type THumanCheckChange = CustomEvent<{ state: THumanCheckState; payload: string | null }>;

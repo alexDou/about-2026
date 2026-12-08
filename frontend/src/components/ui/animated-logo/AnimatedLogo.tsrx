@@ -4,7 +4,7 @@ import { useAnimationFrame } from "../../../hooks/use-animation-frame";
 import { GLOW_STD_DEVIATION, TONES, VIEW_BOX, WEAVE_SETTINGS } from "./config";
 import { lineClipPath, linePath, ringClipPath, ringPath, toneOf } from "./geometry";
 import styles from "./styles.module.css";
-import type { AnimatedLogoProps, WeaveSettings } from "./types";
+import type { TAnimatedLogoProps, TWeaveSettings } from "./types";
 
 /** Phase advance per second at speed 1 (Loop Lab "Motion" scale). */
 const PHASE_PER_SPEED = 1 / 150;
@@ -18,7 +18,7 @@ function strandClass(tone: number) {
 function drawWeave(
   ringGroup: SVGGElement | null,
   lineGroup: SVGGElement | null,
-  { ring, line }: WeaveSettings,
+  { ring, line }: TWeaveSettings,
   elapsed: number,
 ) {
   const ringPhase = elapsed * ring.speed * PHASE_PER_SPEED;
@@ -43,7 +43,7 @@ export function AnimatedLogo({
   label,
   onClick,
   settings = WEAVE_SETTINGS,
-}: AnimatedLogoProps) @{
+}: TAnimatedLogoProps) @{
   const id = useSvgId();
   const ringRef = useRef<SVGGElement>(null);
   const lineRef = useRef<SVGGElement>(null);

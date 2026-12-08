@@ -1,2 +1,2 @@
 export { formatCertificateDate } from "./formatCertificateDate";
-export type { CertificateDateValue } from "./types";
+export type { TCertificateDateValue } from "./types";

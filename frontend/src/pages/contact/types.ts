@@ -1,1 +1,1 @@
-export type ContactPageProps = Record<string, never>;
+export type TContactPageProps = Record<string, never>;

@@ -1,2 +1,2 @@
 export { CopyTakeovers } from "./CopyTakeovers.tsrx";
-export type { CopyTakeoversGroup, CopyTakeoversProps, CopyTakeoversTakeover } from "./types";
+export type { TCopyTakeoversGroup, TCopyTakeoversProps, TCopyTakeoversTakeover } from "./types";

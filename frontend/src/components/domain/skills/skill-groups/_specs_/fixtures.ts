@@ -1,7 +1,7 @@
-import type { SkillGroupData } from "../skill-group";
+import type { TSkillGroupData } from "../skill-group";
 
 /** Two small groups: one with a subgroup, one with a plain list of Skills. */
-export const GROUPS: readonly SkillGroupData[] = [
+export const GROUPS: readonly TSkillGroupData[] = [
   {
     id: "frontend",
     name: "skills.group.frontend.name",

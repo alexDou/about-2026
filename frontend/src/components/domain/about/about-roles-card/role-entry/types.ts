@@ -1,18 +1,18 @@
-import type { MessageId } from "../../../../../i18n";
+import type { TMessageId } from "../../../../../i18n";
 
-export type RoleEntryRole = {
-  title: MessageId;
-  company: MessageId;
-  period: MessageId;
-  place: MessageId;
-  intro?: MessageId;
-  highlights: readonly MessageId[];
-  technologies: MessageId;
+export type TRoleEntryRole = {
+  title: TMessageId;
+  company: TMessageId;
+  period: TMessageId;
+  place: TMessageId;
+  intro?: TMessageId;
+  highlights: readonly TMessageId[];
+  technologies: TMessageId;
 };
 
-export type RoleEntryProps = {
-  role: RoleEntryRole;
-  technologiesLabel: MessageId;
+export type TRoleEntryProps = {
+  role: TRoleEntryRole;
+  technologiesLabel: TMessageId;
   /** "{company} · {period} · {place}". */
-  roleLine: MessageId;
+  roleLine: TMessageId;
 };

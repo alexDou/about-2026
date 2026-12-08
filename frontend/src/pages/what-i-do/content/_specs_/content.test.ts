@@ -1,6 +1,6 @@
 import { createIntl } from "@formatjs/intl";
 import { describe, expect, it } from "vitest";
-import { enMessages, type MessageId } from "../../../../i18n";
+import { enMessages, type TMessageId } from "../../../../i18n";
 import { TAKEOVER_GROUPS, TAKEOVER_GROUP_IDS, TAKEOVER_IDS } from "../config";
 import { WHAT_I_DO_CONTENT } from "..";
 
@@ -14,7 +14,7 @@ const intl = createIntl({
 });
 
 /** The English text of one message; throws when it is missing or does not format. */
-const en = (id: MessageId) => intl.formatMessage({ id });
+const en = (id: TMessageId) => intl.formatMessage({ id });
 
 /** Fields that hold no message id: `id` and `group` are names. */
 const NOT_IDS = new Set(["id", "group"]);
@@ -56,7 +56,7 @@ describe("What I do content", () => {
   it("refers only to messages that exist and format, and every what-i-do.* message is used", () => {
     const referenced = referencedIds(WHAT_I_DO_CONTENT);
     for (const id of referenced) expect(enMessages).toHaveProperty([id]);
-    expect(referenced.map((id) => en(id as MessageId))).not.toContain("");
+    expect(referenced.map((id) => en(id as TMessageId))).not.toContain("");
     expect([...new Set(referenced)].toSorted()).toEqual(WHAT_I_DO_IDS.toSorted());
   });
 
@@ -95,7 +95,7 @@ describe("What I do content", () => {
 
   it("has no placeholder text left", () => {
     for (const id of WHAT_I_DO_IDS) {
-      expect([id, en(id as MessageId)]).not.toEqual([id, expect.stringMatching(/placeholder/i)]);
+      expect([id, en(id as TMessageId)]).not.toEqual([id, expect.stringMatching(/placeholder/i)]);
     }
     expect(takeovers.map((takeover) => takeover.id).join(" ")).not.toMatch(/placeholder/i);
   });

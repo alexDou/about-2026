@@ -1,10 +1,10 @@
 import { useIntl } from "@/hooks/use-intl";
 import { TakeoverCardBodyBenefits } from "./takeover-card-body-benefits";
 import styles from "./styles.module.css";
-import type { TakeoverCardBodyProps } from "./types";
+import type { TTakeoverCardBodyProps } from "./types";
 
 /** The text of a card's back: the description, and the Benefits where there are some. */
-export function TakeoverCardBody({ description, benefits }: TakeoverCardBodyProps) @{
+export function TakeoverCardBody({ description, benefits }: TTakeoverCardBodyProps) @{
   const intl = useIntl();
 
   <div class={styles["takeover-card-body"]}>

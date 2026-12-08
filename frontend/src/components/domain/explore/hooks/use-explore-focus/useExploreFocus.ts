@@ -1,7 +1,7 @@
 import { useEffect, useState } from "octane";
 import { expandedExplore, pathOf } from "../../../../../hooks/use-route";
-import type { PanelId } from "../../../../../hooks/use-route";
-import type { RefObject } from "../../types";
+import type { TPanelId } from "../../../../../hooks/use-route";
+import type { TRefObject } from "../../types";
 import { PAGE_HEADING } from "./config";
 
 /**
@@ -9,10 +9,10 @@ import { PAGE_HEADING } from "./config";
  * opening (or switching) puts it on the Expanded panel's heading, closing returns it to the Panel
  * that was open. The first render moves nothing.
  */
-export function useExploreFocus(expanded: PanelId | null, root: RefObject<HTMLElement>): void {
+export function useExploreFocus(expanded: TPanelId | null, root: TRefObject<HTMLElement>): void {
   const [shown, setShown] = useState<{
-    current: PanelId | null;
-    before: PanelId | null | undefined;
+    current: TPanelId | null;
+    before: TPanelId | null | undefined;
   }>({ current: expanded, before: undefined });
 
   if (expanded !== shown.current) {

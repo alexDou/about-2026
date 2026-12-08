@@ -7,7 +7,7 @@ export const CONTACT_LIMITS = { name: 80, company: 100, position: 120, contact: 
 export const ALTCHA_MAX_LENGTH = 2048;
 export const WEBSITE_MAX_LENGTH = CONTACT_LIMITS.contact;
 
-/** Where the human check's widget fetches its challenge: `GET`, answered with a `ChallengeResponse`. */
+/** Where the human check's widget fetches its challenge: `GET`, answered with a `TChallengeResponse`. */
 export const CONTACT_CHALLENGE_URL = "/api/contact/challenge";
 
 /** What `POST /api/contact` answers. A filled honeypot gets a silent `sent` too. */

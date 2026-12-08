@@ -1,12 +1,12 @@
-import type { MessageId } from "../../../../i18n";
-import type { RoleEntryRole } from "./role-entry";
+import type { TMessageId } from "../../../../i18n";
+import type { TRoleEntryRole } from "./role-entry";
 
-export type AboutRolesCardProps = {
-  heading: MessageId;
+export type TAboutRolesCardProps = {
+  heading: TMessageId;
   /** The label before each Role's technologies line. */
-  technologiesLabel: MessageId;
+  technologiesLabel: TMessageId;
   /** "{company} · {period} · {place}", the line under each Role's title. */
-  roleLine: MessageId;
+  roleLine: TMessageId;
   /** In the order they show: newest first. */
-  roles: readonly RoleEntryRole[];
+  roles: readonly TRoleEntryRole[];
 };

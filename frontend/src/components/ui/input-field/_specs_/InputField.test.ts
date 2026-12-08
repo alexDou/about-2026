@@ -2,9 +2,9 @@ import { fireEvent, render, screen } from "@octanejs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { InputField } from "../InputField.tsrx";
 import { INPUT_FIELD_LAYOUTS, INPUT_FIELD_TONES } from "../config";
-import type { InputFieldProps } from "../types";
+import type { TInputFieldProps } from "../types";
 
-const renderField = (props: Partial<InputFieldProps> = {}) =>
+const renderField = (props: Partial<TInputFieldProps> = {}) =>
   render(InputField, {
     props: {
       name: "company",
@@ -49,8 +49,8 @@ describe("InputField", () => {
   });
 
   it("reports what is typed, and when the field is left", () => {
-    const onValueInput = vi.fn<InputFieldProps["onValueInput"]>();
-    const onLeave = vi.fn<InputFieldProps["onLeave"]>();
+    const onValueInput = vi.fn<TInputFieldProps["onValueInput"]>();
+    const onLeave = vi.fn<TInputFieldProps["onLeave"]>();
     renderField({ onValueInput, onLeave });
     const input = screen.getByLabelText("Company");
     fireEvent.input(input, { target: { value: "Acme" } });

@@ -3,7 +3,7 @@ import { CopyTakeovers } from "./copy-takeovers";
 import { TakeoverCards } from "./takeover-cards";
 import { ShuffleButton } from "./shuffle-button";
 import styles from "./styles.module.css";
-import type { TakeoverBoardProps } from "./types";
+import type { TTakeoverBoardProps } from "./types";
 import { reshuffled, shuffled } from "./utils";
 
 /**
@@ -12,7 +12,7 @@ import { reshuffled, shuffled } from "./utils";
  * Shuffle deals a new one. A new deal remounts the cards, so a held card turns back to its front,
  * and the cards move to their new places as a View Transition where the browser has them.
  */
-export function TakeoverBoard({ groups, takeovers }: TakeoverBoardProps) @{
+export function TakeoverBoard({ groups, takeovers }: TTakeoverBoardProps) @{
   const [deal, setDeal] = useState(() => ({
     number: 0,
     order: shuffled(takeovers, Math.random),

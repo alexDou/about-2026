@@ -1,13 +1,13 @@
 import { act, fireEvent, render, screen } from "@octanejs/testing-library";
-import type { SkillGroupData } from "../../skill-groups";
+import type { TSkillGroupData } from "../../skill-groups";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
-import type { MessageId } from "../../../../../i18n";
+import type { TMessageId } from "../../../../../i18n";
 import { CopySkills } from "..";
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
-const GROUPS: SkillGroupData[] = [
+const GROUPS: TSkillGroupData[] = [
   {
     id: "programming",
     name: "skills.group.programming.name",
@@ -15,7 +15,7 @@ const GROUPS: SkillGroupData[] = [
       {
         id: "typescript",
         name: "skills.skill.typescript.name",
-        overview: "skills.skill.typescript.overview" as MessageId,
+        overview: "skills.skill.typescript.overview" as TMessageId,
         certificates: [
           {
             id: "testdomeTypescript",

@@ -5,7 +5,7 @@ import { type IntlShape, useIntl } from "..";
 
 // Checked by the typecheck (tsrs), not at run time.
 const formatUnknownId = (intl: IntlShape) =>
-  // @ts-expect-error: "landing.logo.title" is not a MessageId.
+  // @ts-expect-error: "landing.logo.title" is not a TMessageId.
   intl.formatMessage({ id: "landing.logo.title" });
 
 describe("useIntl", () => {

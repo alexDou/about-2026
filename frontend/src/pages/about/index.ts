@@ -1,2 +1,2 @@
 export { AboutPage } from "./AboutPage.tsrx";
-export type { AboutPageProps } from "./types";
+export type { TAboutPageProps } from "./types";

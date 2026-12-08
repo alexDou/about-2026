@@ -3,9 +3,9 @@ import { createElement } from "octane";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { ContactPanel } from "../ContactPanel.tsrx";
-import type { ContactPanelProps } from "../types";
+import type { TContactPanelProps } from "../types";
 
-const content: ContactPanelProps["content"] = {
+const content: TContactPanelProps["content"] = {
   remote: "contact.remote",
   profiles: [
     { kind: "linkedin", label: "contact.profile.linkedin.label", url: "https://li.test/me" },
@@ -15,7 +15,7 @@ const content: ContactPanelProps["content"] = {
   required: "contact.required",
 };
 
-const media: ContactPanelProps["media"] = { globe: "globe.svg" };
+const media: TContactPanelProps["media"] = { globe: "globe.svg" };
 
 const MESSAGES = {
   "contact.remote": "Remote, worldwide",

@@ -1,2 +1,2 @@
 export { WalkingToggle } from "./WalkingToggle.tsrx";
-export type { WalkingToggleLabels, WalkingToggleProps } from "./types";
+export type { TWalkingToggleLabels, TWalkingToggleProps } from "./types";

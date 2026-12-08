@@ -1,2 +1,2 @@
 export { useSublabel } from "./useSublabel";
-export type { UseSublabel } from "./types";
+export type { TUseSublabel } from "./types";

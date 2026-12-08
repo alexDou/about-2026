@@ -1,19 +1,19 @@
-import type { MessageId } from "../../../../i18n";
-import type { OverviewHeading } from "../overviews";
-import type { CertificateViewCertificate } from "./certificate-view";
+import type { TMessageId } from "../../../../i18n";
+import type { TOverviewHeading } from "../overviews";
+import type { TCertificateViewCertificate } from "./certificate-view";
 
 /** What a Skill entry shows of a Skill. */
-export type SkillEntrySkill = {
+export type TSkillEntrySkill = {
   id: string;
-  name: MessageId;
+  name: TMessageId;
   /** A short statement in the Owner's words. */
-  overview: MessageId;
+  overview: TMessageId;
   /** The Certificates that back it, if any: each opens in its Certificate view. */
-  certificates: readonly CertificateViewCertificate[];
+  certificates: readonly TCertificateViewCertificate[];
 };
 
-export type SkillEntryProps = {
-  skill: SkillEntrySkill;
+export type TSkillEntryProps = {
+  skill: TSkillEntrySkill;
   /** The headings of the Skill's group: they follow when its overview opens or closes. */
-  headings: readonly OverviewHeading[];
+  headings: readonly TOverviewHeading[];
 };

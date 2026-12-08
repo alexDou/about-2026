@@ -1,6 +1,6 @@
 import { useEffect, useState } from "octane";
 import { WIDGET_LOAD } from "../../config";
-import type { WidgetLoad } from "../../types";
+import type { TWidgetLoad } from "../../types";
 import { loadHumanCheckWidget } from "./load";
 
 /**
@@ -8,8 +8,8 @@ import { loadHumanCheckWidget } from "./load";
  * `<altcha-widget>` is defined, `failed` (and logged) if the chunk cannot load. The browser keeps
  * a failed `import()`, so only a reload brings the widget.
  */
-export function useHumanCheckWidget(): WidgetLoad {
-  const [load, setLoad] = useState<WidgetLoad>(WIDGET_LOAD.loading);
+export function useHumanCheckWidget(): TWidgetLoad {
+  const [load, setLoad] = useState<TWidgetLoad>(WIDGET_LOAD.loading);
   useEffect(() => {
     let mounted = true;
     loadHumanCheckWidget().then(

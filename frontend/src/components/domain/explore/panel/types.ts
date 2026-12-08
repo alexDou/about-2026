@@ -1,9 +1,9 @@
-import type { PanelId, RouteLink } from "@/hooks/use-route";
+import type { TPanelId, TRouteLink } from "@/hooks/use-route";
 
-export type PanelProps = {
-  panel: PanelId;
+export type TPanelProps = {
+  panel: TPanelId;
   /** The Panel's URL, for the browser's own handling (new tab). */
-  href: RouteLink["href"];
+  href: TRouteLink["href"];
   /** Opens the Panel in the app. */
-  onClick: RouteLink["onClick"];
+  onClick: TRouteLink["onClick"];
 };

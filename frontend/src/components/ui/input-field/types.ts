@@ -1,10 +1,10 @@
 import type { INPUT_FIELD_LAYOUTS, INPUT_FIELD_TONES } from "./config";
 
-export type InputFieldLayout = (typeof INPUT_FIELD_LAYOUTS)[keyof typeof INPUT_FIELD_LAYOUTS];
+export type TInputFieldLayout = (typeof INPUT_FIELD_LAYOUTS)[keyof typeof INPUT_FIELD_LAYOUTS];
 
-export type InputFieldTone = (typeof INPUT_FIELD_TONES)[keyof typeof INPUT_FIELD_TONES];
+export type TInputFieldTone = (typeof INPUT_FIELD_TONES)[keyof typeof INPUT_FIELD_TONES];
 
-export type InputFieldProps = {
+export type TInputFieldProps = {
   /** The field's name in the request it belongs to. */
   name: string;
   label: string;
@@ -18,9 +18,9 @@ export type InputFieldProps = {
   autoComplete: string;
   value: string;
   /** Defaults to the label above its input. */
-  layout?: InputFieldLayout;
+  layout?: TInputFieldLayout;
   /** Defaults to the light fill. */
-  tone?: InputFieldTone;
+  tone?: TInputFieldTone;
   onValueInput: (value: string) => void;
   onLeave: () => void;
   /** Gets the input element when it mounts, and null when it goes. */

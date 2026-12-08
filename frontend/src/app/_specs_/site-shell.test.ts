@@ -4,12 +4,12 @@ import { describe, expect, it } from "vitest";
 
 const read = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
 
-type Group = { agents: string[]; rules: string[] };
+type TGroup = { agents: string[]; rules: string[] };
 
 /** Splits a robots.txt into its groups: consecutive User-agent lines, then their rules. */
-function parseRobots(text: string): Group[] {
-  const groups: Group[] = [];
-  let current: Group | undefined;
+function parseRobots(text: string): TGroup[] {
+  const groups: TGroup[] = [];
+  let current: TGroup | undefined;
   let inRules = false;
   for (const raw of text.split("\n")) {
     const line = raw.replace(/#.*/, "").trim();

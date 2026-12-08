@@ -1,33 +1,33 @@
 import { CERTIFICATE_IMAGE_DIR } from "./config";
 import type {
-  Certificate,
-  CertificateDate,
-  CertificateId,
-  CertificateIssuerId,
-  Skill,
-  SkillGroup,
-  SkillGroupId,
-  SkillId,
-  SkillSubgroup,
-  SkillSubgroupId,
-  SkillsContent,
+  TCertificate,
+  TCertificateDate,
+  TCertificateId,
+  TCertificateIssuerId,
+  TSkill,
+  TSkillGroup,
+  TSkillGroupId,
+  TSkillId,
+  TSkillSubgroup,
+  TSkillSubgroupId,
+  TSkillsContent,
 } from "./types";
 
-const skill = (id: SkillId, certificates: readonly Certificate[] = []): Skill => ({
+const skill = (id: TSkillId, certificates: readonly TCertificate[] = []): TSkill => ({
   id,
   name: `skills.skill.${id}.name`,
   overview: `skills.skill.${id}.overview`,
   certificates,
 });
 
-type CertificateExtras = Pick<Certificate, "ranking" | "verifyUrl">;
+type TCertificateExtras = Pick<TCertificate, "ranking" | "verifyUrl">;
 
 const certificate = (
-  id: CertificateId,
-  issuer: CertificateIssuerId,
-  date: CertificateDate,
-  extras: CertificateExtras = {},
-): Certificate => ({
+  id: TCertificateId,
+  issuer: TCertificateIssuerId,
+  date: TCertificateDate,
+  extras: TCertificateExtras = {},
+): TCertificate => ({
   id,
   title: `skills.certificate.${id}.title`,
   issuer: `skills.issuer.${issuer}`,
@@ -39,17 +39,17 @@ const certificate = (
   ...extras,
 });
 
-const subgroup = (id: SkillSubgroupId, skills: readonly Skill[]): SkillSubgroup => ({
+const subgroup = (id: TSkillSubgroupId, skills: readonly TSkill[]): TSkillSubgroup => ({
   id,
   name: `skills.subgroup.${id}.name`,
   skills,
 });
 
 const group = (
-  id: SkillGroupId,
-  skills: readonly Skill[],
-  subgroups: readonly SkillSubgroup[] = [],
-): SkillGroup => ({
+  id: TSkillGroupId,
+  skills: readonly TSkill[],
+  subgroups: readonly TSkillSubgroup[] = [],
+): TSkillGroup => ({
   id,
   name: `skills.group.${id}.name`,
   skills,
@@ -60,7 +60,7 @@ const group = (
  * The Skills Panel's content: which message each piece of it reads. The Skills are the ones fixed
  * in Unit 3.1. The Certificates are the ones in the spec; TestDome's and CSS Wizard's carry no verification link.
  */
-export const SKILLS_CONTENT: SkillsContent = {
+export const SKILLS_CONTENT: TSkillsContent = {
   groups: [
     group("programming", [
       skill("typescript", [

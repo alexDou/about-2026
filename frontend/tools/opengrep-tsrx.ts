@@ -11,7 +11,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { compileToVolarMappings } from "octane/compiler";
 
 /** The parts of a Volar mapping this tool reads: parallel arrays of offset segments. */
-export interface OffsetMapping {
+export interface IOffsetMapping {
   sourceOffsets: number[];
   generatedOffsets: number[];
   lengths: number[];
@@ -19,7 +19,7 @@ export interface OffsetMapping {
 }
 
 /** One finding, located in the .tsrx source. */
-export interface TsrxFinding {
+export interface ITsrxFinding {
   path: string;
   line: number;
   column: number;
@@ -27,15 +27,15 @@ export interface TsrxFinding {
   message: string;
 }
 
-interface OpengrepResult {
+interface IOpengrepResult {
   check_id: string;
   path: string;
   start: { offset: number };
   extra: { message: string };
 }
 
-interface OpengrepOutput {
-  results: OpengrepResult[];
+interface IOpengrepOutput {
+  results: IOpengrepResult[];
   errors: { message?: string; path?: string }[];
 }
 
@@ -46,7 +46,7 @@ const VIRTUAL_SUFFIX = ".tsx";
  * The source offset a generated offset came from. Inside a mapped segment it is exact; between
  * segments (code the compiler added) it falls back to the nearest segment before it.
  */
-export function toSourceOffset(mappings: readonly OffsetMapping[], generated: number): number {
+export function toSourceOffset(mappings: readonly IOffsetMapping[], generated: number): number {
   let inside: { source: number; length: number } | undefined;
   let before: { generated: number; source: number } | undefined;
   for (const mapping of mappings) {
@@ -81,10 +81,10 @@ function tsrxFiles(dir: string): string[] {
 }
 
 /** Scans every .tsrx file under `dirs` with the rules in `rulesDir`. Throws when a step fails. */
-export function scanTsrx(rulesDir: string, dirs: readonly string[]): TsrxFinding[] {
+export function scanTsrx(rulesDir: string, dirs: readonly string[]): ITsrxFinding[] {
   const workDir = mkdtempSync(join(tmpdir(), "opengrep-tsrx-"));
   try {
-    const sources = new Map<string, { text: string; mappings: OffsetMapping[] }>();
+    const sources = new Map<string, { text: string; mappings: IOffsetMapping[] }>();
     for (const file of dirs.flatMap((dir) => tsrxFiles(resolve(dir)))) {
       const path = relative(REPO_ROOT, file);
       const text = readFileSync(file, "utf8");
@@ -104,7 +104,7 @@ export function scanTsrx(rulesDir: string, dirs: readonly string[]): TsrxFinding
       { cwd: workDir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
     );
     if (run.error) throw new Error(`opengrep did not run: ${run.error.message}`);
-    const output = JSON.parse(run.stdout) as OpengrepOutput;
+    const output = JSON.parse(run.stdout) as IOpengrepOutput;
     if (output.errors.length > 0) {
       const first = output.errors[0];
       throw new Error(`opengrep reported errors: ${first?.path ?? ""} ${first?.message ?? ""}`);

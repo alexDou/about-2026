@@ -1,2 +1,2 @@
 export { RelocationBadge } from "./RelocationBadge.tsrx";
-export type { RelocationBadgeProps } from "./types";
+export type { TRelocationBadgeProps } from "./types";

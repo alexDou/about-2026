@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import type { MessageId } from "@/i18n";
-import type { CopyTakeoversGroup, CopyTakeoversTakeover, TakeoversTextFormat } from "../types";
+import type { TMessageId } from "@/i18n";
+import type { TCopyTakeoversGroup, TCopyTakeoversTakeover, TTakeoversTextFormat } from "../types";
 import { buildTakeoversText } from "../utils";
 
 // Message ids stand in for their texts, so the tests do not depend on the wording.
-const format: TakeoversTextFormat = { message: (id) => `<${id}>`, benefits: "Benefits" };
+const format: TTakeoversTextFormat = { message: (id) => `<${id}>`, benefits: "Benefits" };
 
-const id = (name: string) => name as MessageId;
+const id = (name: string) => name as TMessageId;
 
-const group = (name: string): CopyTakeoversGroup => ({ id: name, name: id(`${name}.name`) });
+const group = (name: string): TCopyTakeoversGroup => ({ id: name, name: id(`${name}.name`) });
 
-const takeover = (name: string, groupId: string, withBenefits = false): CopyTakeoversTakeover => ({
+const takeover = (name: string, groupId: string, withBenefits = false): TCopyTakeoversTakeover => ({
   group: groupId,
   title: id(`${name}.title`),
   description: id(`${name}.description`),

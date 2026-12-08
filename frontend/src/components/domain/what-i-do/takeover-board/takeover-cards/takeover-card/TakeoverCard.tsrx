@@ -5,7 +5,7 @@ import { TakeoverCardBody } from "./takeover-card-body";
 import { POINTER_TYPES, TAKEOVER_CARD_TONES } from "./config";
 import { useCardState } from "./hooks/use-card-state";
 import styles from "./styles.module.css";
-import type { TakeoverCardProps } from "./types";
+import type { TTakeoverCardProps } from "./types";
 import { clickPointerType } from "./utils";
 
 /**
@@ -24,7 +24,7 @@ export function TakeoverCard({
   title,
   description,
   benefits,
-}: TakeoverCardProps) @{
+}: TTakeoverCardProps) @{
   const intl = useIntl();
   const {
     cardIsOpen,

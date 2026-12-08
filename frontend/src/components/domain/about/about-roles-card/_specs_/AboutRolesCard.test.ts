@@ -2,9 +2,9 @@ import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { AboutRolesCard } from "../AboutRolesCard.tsrx";
-import type { AboutRolesCardProps } from "../types";
+import type { TAboutRolesCardProps } from "../types";
 
-const props: AboutRolesCardProps = {
+const props: TAboutRolesCardProps = {
   heading: "about.heading.roles",
   technologiesLabel: "about.roles.technologiesLabel",
   roleLine: "about.role.line",

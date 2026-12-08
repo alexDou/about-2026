@@ -3,7 +3,7 @@ import { ARC_SIDES, ARC_TEXT_SEPARATOR } from "../config";
 import { arcPath, starPath } from "../utils";
 import { BadgeFrame } from "../../../../ui/badge-frame";
 import styles from "./styles.module.css";
-import type { RemoteWorkBadgeProps } from "./types";
+import type { TRemoteWorkBadgeProps } from "./types";
 
 const ZIGZAG = starPath(60, 60, 58, 54, 40);
 // The text band runs from radius 28 to 51: the top arc stands on its inner side, the bottom arc
@@ -12,7 +12,7 @@ const TOP_ARC = arcPath(60, 60, 35, ARC_SIDES.top);
 const BOTTOM_ARC = arcPath(60, 60, 45, ARC_SIDES.bottom);
 
 /** A zig-zag blue seal: the text before the slash on the top arc, the rest on the bottom arc. */
-export function RemoteWorkBadge({ text, title }: RemoteWorkBadgeProps) @{
+export function RemoteWorkBadge({ text, title }: TRemoteWorkBadgeProps) @{
   const id = useSvgId();
   const topId = `${id}-top`;
   const bottomId = `${id}-bottom`;

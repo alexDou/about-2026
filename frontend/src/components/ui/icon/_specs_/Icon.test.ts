@@ -2,9 +2,9 @@ import { render, screen } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { Icon } from "../Icon.tsrx";
 import { ICON_SIZES, ICON_TONES } from "../config";
-import type { IconProps } from "../types";
+import type { TIconProps } from "../types";
 
-const renderIcon = (props: Partial<IconProps> = {}) =>
+const renderIcon = (props: Partial<TIconProps> = {}) =>
   render(Icon, { props: { media: "plane.svg", ...props } });
 
 const drawing = (container: HTMLElement) => container.querySelector("svg") as SVGElement;

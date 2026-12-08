@@ -3,13 +3,13 @@ import { useIntl } from "@/hooks/use-intl";
 import pinIcon from "./media/pin.svg";
 import unpinIcon from "./media/unpin.svg";
 import styles from "./styles.module.css";
-import type { PinButtonProps } from "./types";
+import type { TPinButtonProps } from "./types";
 
 /**
  * The button in a card back's top-right corner: the pin holds the card with its back up, and once
  * held it is the unpin (a crossed-out pin) that lets it go. A touch screen shows only the unpin.
  */
-export function PinButton({ held, onClick, onKeyDown, buttonRef }: PinButtonProps) @{
+export function PinButton({ held, onClick, onKeyDown, buttonRef }: TPinButtonProps) @{
   const intl = useIntl();
 
   <button

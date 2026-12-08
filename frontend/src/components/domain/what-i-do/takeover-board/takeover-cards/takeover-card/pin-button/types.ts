@@ -1,4 +1,4 @@
-export type PinButtonProps = {
+export type TPinButtonProps = {
   /** Whether the card is held: the button is then the unpin. */
   held: boolean;
   /** Called by a click: it holds the card, or lets it go. */

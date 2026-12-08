@@ -1,2 +1,2 @@
 export { RemoteWorkBadge } from "./RemoteWorkBadge.tsrx";
-export type { RemoteWorkBadgeProps } from "./types";
+export type { TRemoteWorkBadgeProps } from "./types";

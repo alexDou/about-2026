@@ -1,2 +1,2 @@
 export { ContactForm } from "./ContactForm.tsrx";
-export type { ContactFormContent, ContactFormProps } from "./types";
+export type { TContactFormContent, TContactFormProps } from "./types";

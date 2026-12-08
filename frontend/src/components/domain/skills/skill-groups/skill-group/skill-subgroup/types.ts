@@ -1,16 +1,16 @@
-import type { MessageId } from "@/i18n";
-import type { OverviewHeading } from "@/components/domain/skills/overviews";
-import type { SkillEntrySkill } from "@/components/domain/skills/skill-entry";
+import type { TMessageId } from "@/i18n";
+import type { TOverviewHeading } from "@/components/domain/skills/overviews";
+import type { TSkillEntrySkill } from "@/components/domain/skills/skill-entry";
 
 /** A Skill subgroup as the block shows it. */
-export type SkillSubgroupData = {
+export type TSkillSubgroupData = {
   id: string;
-  name: MessageId;
-  skills: readonly SkillEntrySkill[];
+  name: TMessageId;
+  skills: readonly TSkillEntrySkill[];
 };
 
-export type SkillSubgroupProps = {
-  subgroup: SkillSubgroupData;
+export type TSkillSubgroupProps = {
+  subgroup: TSkillSubgroupData;
   /** The headings of the group the subgroup belongs to. */
-  headings: readonly OverviewHeading[];
+  headings: readonly TOverviewHeading[];
 };

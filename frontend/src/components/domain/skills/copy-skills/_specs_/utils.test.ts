@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
-import type { MessageId } from "../../../../../i18n";
+import type { TMessageId } from "../../../../../i18n";
 import { buildSkillsText } from "../utils";
-import type { SkillsTextFormat } from "../types";
-import type { SkillGroupData } from "../../skill-groups";
+import type { TSkillsTextFormat } from "../types";
+import type { TSkillGroupData } from "../../skill-groups";
 
 // Message ids stand in for their texts, so the tests do not depend on the wording.
-const format: SkillsTextFormat = {
+const format: TSkillsTextFormat = {
   message: (id) => `<${id}>`,
   date: ({ year, month }) => (month === undefined ? `${year}` : `${year}-${month}`),
   certified: "Certified",
 };
 
-const id = (name: string) => name as MessageId;
+const id = (name: string) => name as TMessageId;
 
-type TestSkill = SkillGroupData["skills"][number];
-type TestCertificate = TestSkill["certificates"][number];
+type TTestSkill = TSkillGroupData["skills"][number];
+type TTestCertificate = TTestSkill["certificates"][number];
 
-const skill = (name: string, certificates: readonly TestCertificate[] = []): TestSkill => ({
+const skill = (name: string, certificates: readonly TTestCertificate[] = []): TTestSkill => ({
   id: name,
   name: id(`${name}.name`),
   overview: id(`${name}.overview`),
@@ -25,8 +25,8 @@ const skill = (name: string, certificates: readonly TestCertificate[] = []): Tes
 
 const certificate = (
   name: string,
-  extras: Partial<Pick<TestCertificate, "date" | "ranking" | "verifyUrl">> = {},
-): TestCertificate => ({
+  extras: Partial<Pick<TTestCertificate, "date" | "ranking" | "verifyUrl">> = {},
+): TTestCertificate => ({
   id: name,
   title: id(`${name}.title`),
   issuer: id(`${name}.issuer`),
@@ -37,9 +37,9 @@ const certificate = (
 
 const group = (
   name: string,
-  skills: SkillGroupData["skills"] = [],
-  subgroups: SkillGroupData["subgroups"] = [],
-): SkillGroupData => ({ id: name, name: id(`${name}.name`), skills, subgroups });
+  skills: TSkillGroupData["skills"] = [],
+  subgroups: TSkillGroupData["subgroups"] = [],
+): TSkillGroupData => ({ id: name, name: id(`${name}.name`), skills, subgroups });
 
 describe("buildSkillsText", () => {
   it("is empty without groups", () => {

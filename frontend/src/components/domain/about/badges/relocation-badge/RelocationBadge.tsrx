@@ -1,9 +1,9 @@
 import { BadgeFrame } from "../../../../ui/badge-frame";
 import styles from "./styles.module.css";
-import type { RelocationBadgeProps } from "./types";
+import type { TRelocationBadgeProps } from "./types";
 
 /** A blue shopping cart on two wheels, the text on its basket. */
-export function RelocationBadge({ text, title }: RelocationBadgeProps) @{
+export function RelocationBadge({ text, title }: TRelocationBadgeProps) @{
   <BadgeFrame text={text} title={title}>
     <path
       class={styles["relocation-badge__basket"]}

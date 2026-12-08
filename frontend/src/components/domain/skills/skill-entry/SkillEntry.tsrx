@@ -3,7 +3,7 @@ import { useIntl } from "../../../../hooks/use-intl";
 import { CertificateView } from "./certificate-view";
 import { overviews$, skillOpen, toggleSkill } from "../overviews";
 import styles from "./styles.module.css";
-import type { SkillEntryProps } from "./types";
+import type { TSkillEntryProps } from "./types";
 
 /**
  * One Skill: its filled arrow, its name and its overview. The arrow is the only toggle; the name
@@ -11,7 +11,7 @@ import type { SkillEntryProps } from "./types";
  * labelled by its issuer when the Skill has two. A closed overview stays in the page, out of sight
  * and out of reach (`inert`), so the open and close can be a CSS transition.
  */
-export function SkillEntry({ skill, headings }: SkillEntryProps) @{
+export function SkillEntry({ skill, headings }: TSkillEntryProps) @{
   const intl = useIntl();
   const open = skillOpen(overviews$.get(), skill.id);
   const name = intl.formatMessage({ id: skill.name });

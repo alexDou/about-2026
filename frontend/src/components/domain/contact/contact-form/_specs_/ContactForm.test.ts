@@ -2,11 +2,11 @@ import { act, fireEvent, render, screen, waitFor } from "@octanejs/testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { CONTACT_OUTCOME, fetchHealth, submitContact } from "../../../../../services/api";
-import type { ContactFieldError, ContactOutcome } from "../../../../../services/api";
+import type { TContactFieldError, TContactOutcome } from "../../../../../services/api";
 import { resetHealth } from "../../../api-status";
 import { ContactForm } from "../ContactForm.tsrx";
 import { loadHumanCheckWidget } from "../hooks/use-human-check-widget/load";
-import type { ContactFormProps } from "../types";
+import type { TContactFormProps } from "../types";
 import { resetFakeAltchaWidget, SOLVED_PAYLOAD, solving } from "./fake-altcha-widget";
 
 vi.mock("../../../../../services/api", async (importOriginal) => ({
@@ -21,7 +21,7 @@ const loadWidgetMock = vi.mocked(loadHumanCheckWidget);
 const submitContactMock = vi.mocked(submitContact);
 const fetchHealthMock = vi.mocked(fetchHealth);
 
-const content: ContactFormProps["content"] = {
+const content: TContactFormProps["content"] = {
   fields: {
     name: { label: "contact.form.name.label", requiredError: "contact.form.name.error" },
     company: { label: "contact.form.company.label", requiredError: "contact.form.company.error" },
@@ -40,9 +40,9 @@ const content: ContactFormProps["content"] = {
   thanks: "contact.form.thanks",
 };
 
-const SENT: ContactOutcome = { kind: CONTACT_OUTCOME.sent };
-const FAILED: ContactOutcome = { kind: CONTACT_OUTCOME.failed };
-const refused = (...fields: ContactFieldError[]): ContactOutcome => ({
+const SENT: TContactOutcome = { kind: CONTACT_OUTCOME.sent };
+const FAILED: TContactOutcome = { kind: CONTACT_OUTCOME.failed };
+const refused = (...fields: TContactFieldError[]): TContactOutcome => ({
   kind: CONTACT_OUTCOME.invalidFields,
   fields,
 });

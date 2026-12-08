@@ -1,2 +1,2 @@
 export { AboutTopCard } from "./AboutTopCard.tsrx";
-export type { AboutTopCardMedia, AboutTopCardProps } from "./types";
+export type { TAboutTopCardMedia, TAboutTopCardProps } from "./types";

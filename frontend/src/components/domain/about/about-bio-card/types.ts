@@ -1,10 +1,10 @@
-import type { MessageId } from "../../../../i18n";
+import type { TMessageId } from "../../../../i18n";
 
-export type AboutBioCardProps = {
-  heading: MessageId;
+export type TAboutBioCardProps = {
+  heading: TMessageId;
   /** Two paragraphs: what the Owner does professionally, then the personal facts. */
   bio: {
-    professional: MessageId;
-    personal: MessageId;
+    professional: TMessageId;
+    personal: TMessageId;
   };
 };

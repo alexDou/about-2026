@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, getJson, postJson } from "../client";
-import type { ChallengeResponse } from "../types";
+import type { TChallengeResponse } from "../types";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -35,9 +35,9 @@ describe("getJson", () => {
         expiresAt: 1795179859,
       },
       signature: "c6ab2614258fd40c2b41339078d1742fc641f91c581e63f2ed2dabf2f1bf7a1e",
-    } satisfies ChallengeResponse;
+    } satisfies TChallengeResponse;
     stubFetch(Response.json(challenge));
-    await expect(getJson<ChallengeResponse>("/contact/challenge")).resolves.toEqual(challenge);
+    await expect(getJson<TChallengeResponse>("/contact/challenge")).resolves.toEqual(challenge);
   });
 });
 

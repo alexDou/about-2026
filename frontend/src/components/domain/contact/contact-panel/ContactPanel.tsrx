@@ -2,7 +2,7 @@ import { useIntl } from "../../../../hooks/use-intl";
 import { Icon } from "../../../ui/icon";
 import { PROFILE_LOOKS, SocialLinks } from "../../../ui/social-links";
 import styles from "./styles.module.css";
-import type { ContactPanelProps } from "./types";
+import type { TContactPanelProps } from "./types";
 
 /**
  * The Contact Panel's content, on the Panel's colour. The info block (where the Owner works from,
@@ -12,7 +12,7 @@ import type { ContactPanelProps } from "./types";
  * items run in one column without the rules: the remote line, the form with its button, the
  * notice, the "* required" line, the links.
  */
-export function ContactPanel({ content, media, children }: ContactPanelProps) @{
+export function ContactPanel({ content, media, children }: TContactPanelProps) @{
   const intl = useIntl();
 
   <div class={styles["contact-panel"]}>

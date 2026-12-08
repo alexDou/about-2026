@@ -1,6 +1,6 @@
-import type { SkillGroupData } from "./skill-group";
+import type { TSkillGroupData } from "./skill-group";
 
-export type SkillGroupsProps = {
+export type TSkillGroupsProps = {
   /** In the order they show. */
-  groups: readonly SkillGroupData[];
+  groups: readonly TSkillGroupData[];
 };

@@ -1,14 +1,14 @@
 /** What a click does in each position, as plain text. */
-export type WalkingToggleLabels = {
+export type TWalkingToggleLabels = {
   /** Shown while off: what turning it on does ("Expand all"). */
   off: string;
   /** Shown while on: what turning it off does ("Collapse all"). */
   on: string;
 };
 
-export type WalkingToggleProps = {
+export type TWalkingToggleProps = {
   /** Its accessible name and its hint, for the position it is in. */
-  labels: WalkingToggleLabels;
+  labels: TWalkingToggleLabels;
   /**
    * Where the page says the switch belongs, when its content has made that clear: the switch walks
    * there if it is elsewhere, and reports nothing for that move. `undefined` leaves it where it is.

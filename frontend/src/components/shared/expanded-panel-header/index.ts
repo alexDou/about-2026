@@ -1,2 +1,2 @@
 export { ExpandedPanelHeader } from "./ExpandedPanelHeader.tsrx";
-export type { ExpandedPanelHeaderProps } from "./types";
+export type { TExpandedPanelHeaderProps } from "./types";

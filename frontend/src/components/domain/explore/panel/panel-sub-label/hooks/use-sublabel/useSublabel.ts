@@ -1,16 +1,16 @@
 import { useEffect, useState } from "octane";
 import { useIntl } from "@/hooks/use-intl";
 import { PANELS } from "@/hooks/use-route";
-import type { PanelId } from "@/hooks/use-route";
-import type { MessageId } from "@/i18n";
-import type { UseSublabel } from "./types";
+import type { TPanelId } from "@/hooks/use-route";
+import type { TMessageId } from "@/i18n";
+import type { TUseSublabel } from "./types";
 
 /**
  * The text of a Panel's Sublabel: its message. What I do counts its Takeovers: that content is loaded
  * the first time it is needed, and until then the count is empty (" Takeovers"). Other messages take
  * no `count`.
  */
-export function useSublabel(panel: PanelId, id: MessageId): UseSublabel {
+export function useSublabel(panel: TPanelId, id: TMessageId): TUseSublabel {
   const intl = useIntl();
   const [subLabel, setSubLabel] = useState<string>(intl.formatMessage({ id }, { count: "" }));
 

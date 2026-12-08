@@ -1,16 +1,16 @@
 import { readFile } from "node:fs/promises";
 
-type AstElement = { type: number; value?: string };
+type TAstElement = { type: number; value?: string };
 
 /** One message file of the English locale, as FormatJS AST (ADR 0003). */
-async function messageFile(name: string): Promise<Record<string, AstElement[]>> {
+async function messageFile(name: string): Promise<Record<string, TAstElement[]>> {
   return JSON.parse(
     await readFile(new URL(`../../src/i18n/en/${name}.json`, import.meta.url), "utf8"),
   );
 }
 
 /** The text of a message that is plain text: a message with an argument or a plural is no text yet. */
-function literal(id: string, ast: AstElement[]): string {
+function literal(id: string, ast: TAstElement[]): string {
   return ast
     .map((element) => {
       if (element.type !== 0 || element.value === undefined)
@@ -27,10 +27,10 @@ async function whatIDoMessages(): Promise<Map<string, string>> {
 }
 
 /** A Takeover as the message file has it: the text of its title, description and, where there is one, Benefits. */
-export type TakeoverText = { title: string; description: string; benefits?: string };
+export type TTakeoverText = { title: string; description: string; benefits?: string };
 
 /** Every Takeover in the message file. */
-export async function takeoverTexts(): Promise<TakeoverText[]> {
+export async function takeoverTexts(): Promise<TTakeoverText[]> {
   const messages = await whatIDoMessages();
   return [...messages.keys()]
     .filter((id) => /^what-i-do\.takeover\.[^.]+\.title$/.test(id))

@@ -1,2 +1,2 @@
 export { CertificateView } from "./CertificateView.tsrx";
-export type { CertificateViewCertificate, CertificateViewProps } from "./types";
+export type { TCertificateViewCertificate, TCertificateViewProps } from "./types";

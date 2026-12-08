@@ -1,10 +1,10 @@
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 
-export type ExpandedPanelHeaderProps = {
+export type TExpandedPanelHeaderProps = {
   /** The message that is the page's heading. */
-  title: MessageId;
+  title: TMessageId;
   /** The message of the line under the heading, if the page has one. */
-  subtitle?: MessageId;
+  subtitle?: TMessageId;
   /** Hides the heading from sight; it stays the page's heading for assistive technology and focus. */
   titleHidden?: boolean;
 };

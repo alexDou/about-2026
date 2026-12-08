@@ -1,3 +1,3 @@
-export type CardHeadingProps = {
+export type TCardHeadingProps = {
   text: string;
 };

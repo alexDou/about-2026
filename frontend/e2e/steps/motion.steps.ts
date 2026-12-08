@@ -1,10 +1,10 @@
 import { Given, Then } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
 import type { Locator } from "@playwright/test";
-import type { PortfolioWorld, RecordedTransition } from "../support/world.ts";
+import type { PortfolioWorld, TRecordedTransition } from "../support/world.ts";
 
 /** The page-side log the recorder fills, one entry per View Transition, once it is ready. */
-type TransitionLog = { transitions: RecordedTransition[] };
+type TTransitionLog = { transitions: TRecordedTransition[] };
 
 /**
  * Wraps `document.startViewTransition` before the app loads, and records each transition the
@@ -13,14 +13,14 @@ type TransitionLog = { transitions: RecordedTransition[] };
  */
 Given("I record the View Transitions", async function (this: PortfolioWorld) {
   await this.page.addInitScript(() => {
-    const log: TransitionLog = { transitions: [] };
-    (window as unknown as { viewTransitions: TransitionLog }).viewTransitions = log;
+    const log: TTransitionLog = { transitions: [] };
+    (window as unknown as { viewTransitions: TTransitionLog }).viewTransitions = log;
     const start = document.startViewTransition.bind(document);
     document.startViewTransition = ((options: StartViewTransitionOptions) => {
       const transition = start(options);
       // One entry per transition, in the order they start: filled once its pseudo-elements exist,
       // or with why the browser skipped it.
-      const entry: RecordedTransition = {
+      const entry: TRecordedTransition = {
         types: [...transition.types],
         animations: [],
         oldOpacities: [],
@@ -76,21 +76,21 @@ Given("I record the View Transitions", async function (this: PortfolioWorld) {
 
 const recorded = (world: PortfolioWorld) =>
   world.page.evaluate(
-    () => (window as unknown as { viewTransitions: TransitionLog }).viewTransitions.transitions,
+    () => (window as unknown as { viewTransitions: TTransitionLog }).viewTransitions.transitions,
   );
 
 /** The View Transition the last "plays" step took: the steps after it check this one. */
-const current = (world: PortfolioWorld): RecordedTransition => {
+const current = (world: PortfolioWorld): TRecordedTransition => {
   if (!world.transition) throw new Error("No View Transition has been checked to play yet");
   return world.transition;
 };
 
-const groups = (transition: RecordedTransition) =>
+const groups = (transition: TRecordedTransition) =>
   transition.animations.filter(({ pseudo }) =>
     /^::view-transition-group\((slot|view)-/.test(pseudo),
   );
 
-const fadesIn = (transition: RecordedTransition) =>
+const fadesIn = (transition: TRecordedTransition) =>
   transition.animations.filter(({ pseudo }) => pseudo.startsWith("::view-transition-new("));
 
 /** The `view-transition-name` of the view in each slot `items` points into. */

@@ -1,8 +1,8 @@
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 
-export type TakeoverCardBodyProps = {
+export type TTakeoverCardBodyProps = {
   /** The Takeover's description. */
-  description: MessageId;
+  description: TMessageId;
   /** Under the description, where the Takeover has them. */
-  benefits?: MessageId;
+  benefits?: TMessageId;
 };

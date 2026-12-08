@@ -1,2 +1,2 @@
 export { LandingPage } from "./LandingPage.tsrx";
-export type { LandingPageProps } from "./types";
+export type { TLandingPageProps } from "./types";

@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CONTACT_OUTCOME } from "../config";
 import { submitContact } from "../contact";
-import type { ContactRequest } from "../types";
+import type { TContactRequest } from "../types";
 
 afterEach(() => vi.unstubAllGlobals());
 
-const request: ContactRequest = {
+const request: TContactRequest = {
   name: "Ada Lovelace",
   company: "Analytical Engines",
   position: "Staff engineer",

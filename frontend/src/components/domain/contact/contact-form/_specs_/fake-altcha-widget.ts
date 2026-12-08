@@ -8,9 +8,9 @@
  */
 export const SOLVED_PAYLOAD = "solved-payload";
 
-type Solving = "solves" | "fails" | "never-ends";
+type TSolving = "solves" | "fails" | "never-ends";
 
-export const solving: { next: Solving; payloads: string[] } = { next: "solves", payloads: [] };
+export const solving: { next: TSolving; payloads: string[] } = { next: "solves", payloads: [] };
 
 class FakeAltchaWidget extends HTMLElement {
   state = "unverified";

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { createIntl } from "@formatjs/intl";
 import { describe, expect, it } from "vitest";
-import { enMessages, type MessageId } from "../../../../i18n";
+import { enMessages, type TMessageId } from "../../../../i18n";
 import { ABOUT_CONTENT } from "..";
 
 const intl = createIntl({
@@ -18,7 +18,7 @@ const intl = createIntl({
 const frontendFile = (path: string) => resolve(import.meta.dirname, "../../../../..", path);
 
 /** The English text of one message; throws when it is missing or does not format. */
-const en = (id: MessageId) => intl.formatMessage({ id });
+const en = (id: TMessageId) => intl.formatMessage({ id });
 
 /** Fields that hold no message id: `kind` is a name, `url` an address. */
 const NOT_IDS = new Set(["kind", "url"]);
@@ -53,7 +53,7 @@ describe("About content", () => {
       year: "Y",
     };
     expect(
-      referenced.map((id) => intl.formatMessage({ id: id as MessageId }, values)),
+      referenced.map((id) => intl.formatMessage({ id: id as TMessageId }, values)),
     ).not.toContain("");
     expect([...new Set(referenced)].toSorted()).toEqual(ABOUT_IDS.toSorted());
   });

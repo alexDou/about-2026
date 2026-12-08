@@ -2,9 +2,9 @@ import { render, screen } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { AboutEducationCard } from "../AboutEducationCard.tsrx";
-import type { AboutEducationCardProps } from "../types";
+import type { TAboutEducationCardProps } from "../types";
 
-const props: AboutEducationCardProps = {
+const props: TAboutEducationCardProps = {
   heading: "about.heading.education",
   education: {
     degree: "about.education.degree",

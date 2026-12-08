@@ -1,2 +1,2 @@
 export { useCardState } from "./useCardState";
-export type { UseCardStateResult } from "./types";
+export type { TUseCardStateResult } from "./types";

@@ -2,9 +2,9 @@ import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { AboutTopCard } from "../AboutTopCard.tsrx";
-import type { AboutTopCardProps } from "../types";
+import type { TAboutTopCardProps } from "../types";
 
-const props: AboutTopCardProps = {
+const props: TAboutTopCardProps = {
   content: {
     name: "about.name",
     headline: "about.headline",

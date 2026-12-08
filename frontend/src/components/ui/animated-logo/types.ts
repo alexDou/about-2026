@@ -1,4 +1,4 @@
-export type RingWeave = {
+export type TRingWeave = {
   /** Waves around the O. */
   petals: number;
   /** Number of woven lines. */
@@ -13,20 +13,20 @@ export type RingWeave = {
   thickness: number;
 };
 
-export type LineWeave = Omit<RingWeave, "petals"> & {
+export type TLineWeave = Omit<TRingWeave, "petals"> & {
   /** Distance between waves along the line, in source px. */
   wavelength: number;
 };
 
-export type WeaveSettings = {
-  ring: RingWeave;
-  line: LineWeave;
+export type TWeaveSettings = {
+  ring: TRingWeave;
+  line: TLineWeave;
 };
 
-export type AnimatedLogoProps = {
+export type TAnimatedLogoProps = {
   /** Accessible name of the logo button. */
   label: string;
   onClick?: (event: MouseEvent) => void;
   /** Overrides the tuned weave settings. */
-  settings?: WeaveSettings;
+  settings?: TWeaveSettings;
 };

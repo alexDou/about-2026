@@ -1,7 +1,7 @@
 import { CloseButton } from "@/components/ui/close-button";
 import { useEscapeKey } from "@/hooks/use-escape-key";
 import styles from "./styles.module.css";
-import type { ExpandedPanelProps } from "./types";
+import type { TExpandedPanelProps } from "./types";
 
 /**
  * The one Panel opened to fill Explore: its page, a close button in the tone it is given, and
@@ -12,7 +12,7 @@ export function ExpandedPanel({
   closeTone,
   onClose,
   children,
-}: ExpandedPanelProps) @{
+}: TExpandedPanelProps) @{
   useEscapeKey(onClose);
 
   <div class={styles["expanded-panel"]}>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "octane";
 import { useSvgId } from "@/hooks/use-svg-id";
 import styles from "./styles.module.css";
-import type { WalkingToggleProps } from "./types";
+import type { TWalkingToggleProps } from "./types";
 
 /**
  * A switch whose handle gets up on two legs and walks across its track, after the "toggle switch
@@ -12,7 +12,7 @@ import type { WalkingToggleProps } from "./types";
  * right on hover or keyboard focus, in CSS alone. No switch role: an action for a name and an
  * on/off state would contradict each other ("Collapse all, on").
  */
-export function WalkingToggle({ labels, position, onChange }: WalkingToggleProps) @{
+export function WalkingToggle({ labels, position, onChange }: TWalkingToggleProps) @{
   const [on, setOn] = useState(false);
   // Whether the last move was the Visitor's click: only that is reported when the handle arrives.
   const [clicked, setClicked] = useState(false);

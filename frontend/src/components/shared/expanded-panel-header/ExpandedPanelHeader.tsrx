@@ -2,14 +2,14 @@ import { useIntl } from "@/hooks/use-intl";
 import { Heading } from "../../ui/heading";
 import { Subtitle } from "../../ui/subtitle";
 import styles from "./styles.module.css";
-import type { ExpandedPanelHeaderProps } from "./types";
+import type { TExpandedPanelHeaderProps } from "./types";
 
 /** The header of an Expanded panel's page: its heading and, if it has one, the subtitle under it. */
 export function ExpandedPanelHeader({
   title,
   subtitle,
   titleHidden = false,
-}: ExpandedPanelHeaderProps) @{
+}: TExpandedPanelHeaderProps) @{
   const intl = useIntl();
 
   <header class={styles["expanded-panel-header"]}>

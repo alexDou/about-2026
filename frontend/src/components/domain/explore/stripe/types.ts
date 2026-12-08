@@ -1,4 +1,4 @@
-export type StripeProps = {
+export type TStripeProps = {
   title: string;
   /** The Panel's URL, for the browser's own handling (new tab). */
   href: string;

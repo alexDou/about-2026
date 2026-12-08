@@ -1,7 +1,7 @@
 import { ViewTransition } from "octane";
 import { TakeoverCard } from "./takeover-card";
 import styles from "./styles.module.css";
-import type { TakeoverCardsProps } from "./types";
+import type { TTakeoverCardsProps } from "./types";
 
 /**
  * Every Takeover as a flip card, in a centred grid, in the order given. A card keeps its place in
@@ -9,7 +9,7 @@ import type { TakeoverCardsProps } from "./types";
  * was doing. Each card is one View Transition boundary named by its Takeover, so the cards
  * move to their new places when the order changes inside a transition.
  */
-export function TakeoverCards({ groups, takeovers, deal }: TakeoverCardsProps) @{
+export function TakeoverCards({ groups, takeovers, deal }: TTakeoverCardsProps) @{
   const groupNames = new Map(groups.map((group) => [group.id, group.name]));
 
   <ul class={styles["takeover-cards"]}>

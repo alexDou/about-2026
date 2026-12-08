@@ -2,7 +2,7 @@ import { Card } from "../../../ui/card";
 import { CardHeading } from "../../../ui/card-heading";
 import { useIntl } from "../../../../hooks/use-intl";
 import styles from "./styles.module.css";
-import type { AboutLanguagesHobbiesCardProps } from "./types";
+import type { TAboutLanguagesHobbiesCardProps } from "./types";
 
 /** One card, two columns: the languages as "name: level (CEFR)", and the Hobbies. */
 export function AboutLanguagesHobbiesCard({
@@ -10,7 +10,7 @@ export function AboutLanguagesHobbiesCard({
   languageLines,
   languages,
   hobbies,
-}: AboutLanguagesHobbiesCardProps) @{
+}: TAboutLanguagesHobbiesCardProps) @{
   const intl = useIntl();
 
   <Card>

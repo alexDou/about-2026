@@ -1,25 +1,25 @@
-import type { OverviewGroup, OverviewHeading, OverviewsState } from "./types";
+import type { TOverviewGroup, TOverviewHeading, TOverviewsState } from "./types";
 
 /** Every overview and every heading closed: the Skills Panel as it opens. */
-export const ALL_CLOSED: OverviewsState = { groups: {}, skills: {}, headings: {} };
+export const ALL_CLOSED: TOverviewsState = { groups: {}, skills: {}, headings: {} };
 
 /** The overview of `skill` is open. */
-export const skillOpen = (state: OverviewsState, skill: string): boolean =>
+export const skillOpen = (state: TOverviewsState, skill: string): boolean =>
   state.skills[skill] === true;
 
 /** The group `group` shows its Skills. */
-export const groupOpen = (state: OverviewsState, group: string): boolean =>
+export const groupOpen = (state: TOverviewsState, group: string): boolean =>
   state.groups[group] === true;
 
 /** The subgroup heading `heading` is in its open state. */
-export const headingOpen = (state: OverviewsState, heading: string): boolean =>
+export const headingOpen = (state: TOverviewsState, heading: string): boolean =>
   state.headings[heading] === true;
 
 /**
  * The headings of one group: one per subgroup, over that subgroup's own Skills. The group has no
  * heading in the rule: its state is whether it shows.
  */
-export function headingsOf(group: OverviewGroup): OverviewHeading[] {
+export function headingsOf(group: TOverviewGroup): TOverviewHeading[] {
   return group.subgroups.map((subgroup) => ({
     id: subgroup.id,
     skills: subgroup.skills.map((skill) => skill.id),
@@ -27,7 +27,7 @@ export function headingsOf(group: OverviewGroup): OverviewHeading[] {
 }
 
 /** Every Skill of a group: its own first, then those of each subgroup. */
-const skillsOf = (group: OverviewGroup) => [
+const skillsOf = (group: TOverviewGroup) => [
   ...group.skills,
   ...group.subgroups.flatMap((subgroup) => subgroup.skills),
 ];
@@ -37,7 +37,10 @@ const skillsOf = (group: OverviewGroup) => [
  * whose Skills are all open is open. Any mix leaves its state alone, so the next click on a
  * heading always does something visible.
  */
-function followSkills(state: OverviewsState, headings: readonly OverviewHeading[]): OverviewsState {
+function followSkills(
+  state: TOverviewsState,
+  headings: readonly TOverviewHeading[],
+): TOverviewsState {
   const next = { ...state.headings };
   for (const heading of headings) {
     if (heading.skills.length === 0) continue;
@@ -49,10 +52,10 @@ function followSkills(state: OverviewsState, headings: readonly OverviewHeading[
 
 /** A Skill's arrow was clicked: its overview flips, and the headings of its group follow the rule. */
 export function skillToggled(
-  state: OverviewsState,
-  headings: readonly OverviewHeading[],
+  state: TOverviewsState,
+  headings: readonly TOverviewHeading[],
   skill: string,
-): OverviewsState {
+): TOverviewsState {
   const flipped = { ...state, skills: { ...state.skills, [skill]: !skillOpen(state, skill) } };
   return followSkills(flipped, headings);
 }
@@ -62,10 +65,10 @@ export function skillToggled(
  * all, or close all). Returns `state` for an unknown heading.
  */
 export function headingToggled(
-  state: OverviewsState,
-  headings: readonly OverviewHeading[],
+  state: TOverviewsState,
+  headings: readonly TOverviewHeading[],
   heading: string,
-): OverviewsState {
+): TOverviewsState {
   const clicked = headings.find((candidate) => candidate.id === heading);
   if (!clicked) return state;
   const open = !headingOpen(state, heading);
@@ -82,7 +85,7 @@ export function headingToggled(
  * heading follows and opens), or closes with them. Opening and closing Skills by hand never
  * touches the group.
  */
-export function groupToggled(state: OverviewsState, group: OverviewGroup): OverviewsState {
+export function groupToggled(state: TOverviewsState, group: TOverviewGroup): TOverviewsState {
   const open = !groupOpen(state, group.id);
   const skills = { ...state.skills };
   for (const skill of skillsOf(group)) skills[skill.id] = open;
@@ -97,10 +100,10 @@ export function groupToggled(state: OverviewsState, group: OverviewGroup): Overv
  * (or closed). The subgroup headings follow by the rule, so they end open or closed with them.
  */
 export function allSet(
-  state: OverviewsState,
-  groups: readonly OverviewGroup[],
+  state: TOverviewsState,
+  groups: readonly TOverviewGroup[],
   open: boolean,
-): OverviewsState {
+): TOverviewsState {
   const opened = { ...state.groups };
   const skills = { ...state.skills };
   for (const group of groups) {
@@ -116,8 +119,8 @@ export function allSet(
  * which leaves the switch where it is.
  */
 export function expandedOf(
-  state: OverviewsState,
-  groups: readonly OverviewGroup[],
+  state: TOverviewsState,
+  groups: readonly TOverviewGroup[],
 ): boolean | undefined {
   const skills = groups.flatMap(skillsOf);
   if (

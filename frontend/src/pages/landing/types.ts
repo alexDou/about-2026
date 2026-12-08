@@ -1,1 +1,1 @@
-export type LandingPageProps = Record<string, never>;
+export type TLandingPageProps = Record<string, never>;

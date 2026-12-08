@@ -7,7 +7,7 @@ import {
 } from "@octanejs/tanstack-router";
 import type { RouterHistory } from "@octanejs/tanstack-router";
 import { EXPLORE_PATH, LANDING_PATH, PANEL_IDS, PANEL_PATHS } from "./config";
-import type { AppRouterOptions } from "./types";
+import type { TAppRouterOptions } from "./types";
 
 /**
  * Replaces a URL that ends in a slash by the one without, with no history entry. The router
@@ -30,7 +30,7 @@ export function createAppRouter({
   explore,
   pages,
   viewTransition,
-}: AppRouterOptions) {
+}: TAppRouterOptions) {
   // Every Explore state starts at the top, so the browser must not restore a scroll position on a
   // reload or Back/Forward. Set when the router is made, because an effect would come too late.
   window.history.scrollRestoration = "manual";
@@ -82,4 +82,4 @@ export function createAppRouter({
 }
 
 /** The site's router. */
-export type AppRouter = ReturnType<typeof createAppRouter>;
+export type TAppRouter = ReturnType<typeof createAppRouter>;

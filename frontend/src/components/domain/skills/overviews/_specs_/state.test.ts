@@ -11,10 +11,10 @@ import {
   skillOpen,
   skillToggled,
 } from "../state";
-import type { OverviewGroup } from "../types";
+import type { TOverviewGroup } from "../types";
 
 /** Databases-like: no Skills of its own, two subgroups. */
-const DATABASES: OverviewGroup = {
+const DATABASES: TOverviewGroup = {
   id: "databases",
   skills: [],
   subgroups: [
@@ -24,14 +24,14 @@ const DATABASES: OverviewGroup = {
 };
 
 /** Testing-like: a plain list of Skills, no subgroups. */
-const FLAT: OverviewGroup = {
+const FLAT: TOverviewGroup = {
   id: "testing",
   skills: [{ id: "jest" }, { id: "pytest" }],
   subgroups: [],
 };
 
 /** A group that mixes both, which the content does not have but the rules must still survive. */
-const MIXED: OverviewGroup = {
+const MIXED: TOverviewGroup = {
   id: "frontend",
   skills: [{ id: "react" }],
   subgroups: [{ id: "ecosystem", skills: [{ id: "css" }, { id: "seo" }] }],

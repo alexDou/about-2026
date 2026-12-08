@@ -1,22 +1,22 @@
 import { fireEvent, render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "@/i18n";
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 import { TakeoverCards } from "..";
-import type { TakeoverCardsProps } from "../types";
+import type { TTakeoverCardsProps } from "../types";
 
 const takeover = (id: string, group: "ai" | "backend") => ({
   id,
   group,
-  title: `what-i-do.takeover.${id}.title` as MessageId,
-  description: `what-i-do.takeover.${id}.description` as MessageId,
+  title: `what-i-do.takeover.${id}.title` as TMessageId,
+  description: `what-i-do.takeover.${id}.description` as TMessageId,
 });
 
-const PROPS: TakeoverCardsProps = {
+const PROPS: TTakeoverCardsProps = {
   deal: 0,
   groups: [
-    { id: "ai", name: "what-i-do.group.ai.name" as MessageId },
-    { id: "backend", name: "what-i-do.group.backend.name" as MessageId },
+    { id: "ai", name: "what-i-do.group.ai.name" as TMessageId },
+    { id: "backend", name: "what-i-do.group.backend.name" as TMessageId },
   ],
   takeovers: [
     takeover("aiFeatures", "ai"),

@@ -1,5 +1,5 @@
 import type { OctaneNode } from "octane";
 
-export type CardProps = {
+export type TCardProps = {
   children?: OctaneNode;
 };

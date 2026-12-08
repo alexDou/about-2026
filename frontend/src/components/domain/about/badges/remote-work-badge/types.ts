@@ -1,3 +1,3 @@
-import type { BadgeProps } from "../types";
+import type { TBadgeProps } from "../types";
 
-export type RemoteWorkBadgeProps = BadgeProps;
+export type TRemoteWorkBadgeProps = TBadgeProps;

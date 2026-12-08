@@ -6,14 +6,14 @@ import { takeoverTexts } from "../support/messages.ts";
 import type { PortfolioWorld } from "../support/world.ts";
 
 const ORDINALS = { first: 0, second: 1 } as const;
-type Ordinal = keyof typeof ORDINALS;
+type TOrdinal = keyof typeof ORDINALS;
 
 /** A phone-sized screen with a finger: `(hover: none)` holds, so the cards show "See details". */
 const TOUCH_SCREEN = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
 /** Every card: a list item with the Takeover's title in its front. */
 const cards = (world: PortfolioWorld): Locator => world.page.locator("li:has(> div > h2)");
-const card = (world: PortfolioWorld, ordinal: Ordinal): Locator =>
+const card = (world: PortfolioWorld, ordinal: TOrdinal): Locator =>
   cards(world).nth(ORDINALS[ordinal]);
 const front = (of: Locator): Locator => of.locator(":scope > div").first();
 const back = (of: Locator): Locator => of.locator(":scope > div").nth(1);
@@ -52,7 +52,7 @@ async function useSafari(world: PortfolioWorld, options: BrowserContextOptions) 
  */
 When(
   "a {word} presses the {word} card's front and the click has no pointer type",
-  async function (this: PortfolioWorld, pointerType: string, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, pointerType: string, ordinal: TOrdinal) {
     await front(card(this, ordinal)).evaluate((el, type) => {
       el.dispatchEvent(new PointerEvent("pointerdown", { pointerType: type, bubbles: true }));
       el.dispatchEvent(new MouseEvent("click", { detail: 1, bubbles: true }));
@@ -68,7 +68,7 @@ Given("the visitor uses Safari on a touch screen", async function (this: Portfol
   return useSafari(this, TOUCH_SCREEN);
 });
 
-When("I hover the {word} card", async function (this: PortfolioWorld, ordinal: Ordinal) {
+When("I hover the {word} card", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await card(this, ordinal).hover();
 });
 
@@ -78,31 +78,31 @@ When("I move the mouse away", async function (this: PortfolioWorld) {
 
 When(
   "I click {string} on the {word} card",
-  async function (this: PortfolioWorld, name: string, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, name: string, ordinal: TOrdinal) {
     await button(card(this, ordinal), name).click();
   },
 );
 
 When(
   "I tap {string} on the {word} card",
-  async function (this: PortfolioWorld, name: string, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, name: string, ordinal: TOrdinal) {
     await button(card(this, ordinal), name).tap();
   },
 );
 
-When("I tap the {word} card", async function (this: PortfolioWorld, ordinal: Ordinal) {
+When("I tap the {word} card", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await front(card(this, ordinal)).tap();
 });
 
 // Forced: a mouse over the card turns it, and the click is the Visitor's, wherever it lands.
 When(
   "I click the {word} card with the mouse",
-  async function (this: PortfolioWorld, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, ordinal: TOrdinal) {
     await front(card(this, ordinal)).click({ force: true });
   },
 );
 
-When("I tab to the {word} card", async function (this: PortfolioWorld, ordinal: Ordinal) {
+When("I tab to the {word} card", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   const target = front(card(this, ordinal));
   // Shuffle and Copy takeovers come first in the tab order.
   for (let presses = 0; presses < 6; presses += 1) {
@@ -137,52 +137,52 @@ Then("the cards belong to these groups:", async function (this: PortfolioWorld, 
   expect([...names].sort()).toEqual(table.raw().flat().sort());
 });
 
-Then("the {word} card shows its back", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card shows its back", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await expect(back(card(this, ordinal))).not.toHaveAttribute("inert");
 });
 
-Then("the {word} card shows its front", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card shows its front", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await expect(back(card(this, ordinal))).toHaveAttribute("inert");
 });
 
 /** A held card's front is no button: the card is not to be turned by the front any more. */
-Then("the {word} card is held", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card is held", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await expect(front(card(this, ordinal))).not.toHaveAttribute("role");
   await expect(button(card(this, ordinal), "Unpin")).toBeVisible();
 });
 
-Then("the {word} card is not held", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card is not held", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await expect(front(card(this, ordinal))).toHaveAttribute("role", "button");
 });
 
 Then(
   "the {string} button of the {word} card has focus",
-  async function (this: PortfolioWorld, name: string, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, name: string, ordinal: TOrdinal) {
     await expect(button(card(this, ordinal), name)).toBeFocused();
   },
 );
 
 Then(
   "the {string} button of the {word} card is shown",
-  async function (this: PortfolioWorld, name: string, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, name: string, ordinal: TOrdinal) {
     await expect(button(card(this, ordinal), name)).toBeVisible();
   },
 );
 
-Then("the {word} card's front has focus", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card's front has focus", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   await expect(front(card(this, ordinal))).toBeFocused();
 });
 
 Then(
   "the {word} card shows {string}",
-  async function (this: PortfolioWorld, ordinal: Ordinal, text: string) {
+  async function (this: PortfolioWorld, ordinal: TOrdinal, text: string) {
     await expect(front(card(this, ordinal)).getByText(text, { exact: true })).toBeVisible();
   },
 );
 
 Then(
   "the {word} card does not show {string}",
-  async function (this: PortfolioWorld, ordinal: Ordinal, text: string) {
+  async function (this: PortfolioWorld, ordinal: TOrdinal, text: string) {
     await expect(front(card(this, ordinal)).getByText(text, { exact: true })).toBeHidden();
   },
 );
@@ -206,14 +206,14 @@ Then("the cards are in another order", async function (this: PortfolioWorld) {
 
 Then(
   "no face of the {word} card is turned",
-  async function (this: PortfolioWorld, ordinal: Ordinal) {
+  async function (this: PortfolioWorld, ordinal: TOrdinal) {
     await expect(front(card(this, ordinal))).toHaveCSS("transform", "none");
     await expect(back(card(this, ordinal))).toHaveCSS("transform", "none");
   },
 );
 
 // A half turn about the vertical axis: its matrix starts with -1.
-Then("the {word} card's front is turned", async function (this: PortfolioWorld, ordinal: Ordinal) {
+Then("the {word} card's front is turned", async function (this: PortfolioWorld, ordinal: TOrdinal) {
   const target = front(card(this, ordinal));
   await expect
     .poll(() => target.evaluate((el) => getComputedStyle(el).transform))

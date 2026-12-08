@@ -12,12 +12,12 @@ export { submitContact } from "./contact";
 export { contactRequestSchema } from "./contact-schema";
 export { fetchHealth } from "./health";
 export type {
-  ChallengeParameters,
-  ChallengeResponse,
-  ContactFieldError,
-  ContactOutcome,
-  ContactRequest,
-  ContactStatus,
-  ErrorResponse,
-  HealthResponse,
+  TChallengeParameters,
+  TChallengeResponse,
+  TContactFieldError,
+  TContactOutcome,
+  TContactRequest,
+  TContactStatus,
+  TErrorResponse,
+  THealthResponse,
 } from "./types";

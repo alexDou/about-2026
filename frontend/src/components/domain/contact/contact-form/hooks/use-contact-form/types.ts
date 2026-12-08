@@ -1,20 +1,20 @@
 import type {
-  ContactFieldErrors,
-  ContactFieldName,
-  ContactFormValues,
-  FormNotice,
-  FormStatus,
-  HumanCheckChange,
+  TContactFieldErrors,
+  TContactFieldName,
+  TContactFormValues,
+  TFormNotice,
+  TFormStatus,
+  THumanCheckChange,
 } from "../../types";
 
 /** The field to focus after the backend refused a field. A new object each time. */
-export type FocusRequest = { field: ContactFieldName };
+export type TFocusRequest = { field: TContactFieldName };
 
-export type ContactFormState = {
-  values: ContactFormValues;
-  status: FormStatus;
-  errors: ContactFieldErrors;
-  notice: FormNotice | undefined;
+export type TContactFormState = {
+  values: TContactFormValues;
+  status: TFormStatus;
+  errors: TContactFieldErrors;
+  notice: TFormNotice | undefined;
   /** A request may go out: the form is being edited, not locked after a failure, every field passes
    * its rules, the backend has no complaint left and the ALTCHA widget has loaded. */
   canSend: boolean;
@@ -24,18 +24,18 @@ export type ContactFormState = {
   retryLocked: boolean;
   /** The countdown ended. */
   endRetryLock: () => void;
-  focusRequest: FocusRequest | undefined;
+  focusRequest: TFocusRequest | undefined;
   /** The name the Visitor gave, once the request is sent. */
   sentName: string;
   /** What a bot put in the hidden honeypot field; a Visitor never reaches it. */
   website: string;
   /** Changes with each new human check: a widget that has been used is replaced, not reused. */
   humanCheckRound: number;
-  setValue: (field: ContactFieldName, value: string) => void;
+  setValue: (field: TContactFieldName, value: string) => void;
   setWebsite: (value: string) => void;
   /** The widget's state changed. */
-  changeHumanCheck: (event: HumanCheckChange) => void;
+  changeHumanCheck: (event: THumanCheckChange) => void;
   /** A field lost focus: from now on it shows what is wrong with it. */
-  leaveField: (field: ContactFieldName) => void;
+  leaveField: (field: TContactFieldName) => void;
   submit: (event: Event) => Promise<void>;
 };

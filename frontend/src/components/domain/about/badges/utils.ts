@@ -1,5 +1,5 @@
 import { ARC_SIDES } from "./config";
-import type { ArcSide } from "./types";
+import type { TArcSide } from "./types";
 
 /** Coordinates without float noise: two decimals, trailing zeros dropped. */
 const round = (value: number) => Number(value.toFixed(2));
@@ -59,7 +59,7 @@ export function scallopPath(
  * A half circle for text to run along, always left to right: over the top clockwise, under the
  * bottom counter-clockwise.
  */
-export function arcPath(cx: number, cy: number, radius: number, side: ArcSide): string {
+export function arcPath(cx: number, cy: number, radius: number, side: TArcSide): string {
   const sweep = side === ARC_SIDES.top ? 1 : 0;
   return `M ${round(cx - radius)} ${cy} A ${radius} ${radius} 0 0 ${sweep} ${round(cx + radius)} ${cy}`;
 }

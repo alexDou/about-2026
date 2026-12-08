@@ -2,10 +2,10 @@ import { render, screen, within } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { STATUS_BADGE_KINDS } from "../config";
-import type { AboutStatusBadge } from "../types";
+import type { TAboutStatusBadge } from "../types";
 import { AboutStatusBadges } from "../AboutStatusBadges.tsrx";
 
-const badge = (kind: keyof typeof STATUS_BADGE_KINDS): AboutStatusBadge => ({
+const badge = (kind: keyof typeof STATUS_BADGE_KINDS): TAboutStatusBadge => ({
   kind,
   text: `about.badge.${kind}.text`,
   title: `about.badge.${kind}.title`,

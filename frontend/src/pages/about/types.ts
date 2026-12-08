@@ -1,1 +1,1 @@
-export type AboutPageProps = Record<string, never>;
+export type TAboutPageProps = Record<string, never>;

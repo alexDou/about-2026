@@ -1,1 +1,1 @@
-export type OfflineNoteProps = Record<string, never>;
+export type TOfflineNoteProps = Record<string, never>;

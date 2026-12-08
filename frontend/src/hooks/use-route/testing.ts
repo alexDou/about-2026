@@ -3,15 +3,15 @@ import { createElement } from "octane";
 import type { OctaneNode } from "octane";
 import { PANEL_IDS } from "./config";
 import { createAppRouter } from "./router";
-import type { AppRouter } from "./router";
-import type { AppRouterOptions, PanelId, RouteComponent } from "./types";
+import type { TAppRouter } from "./router";
+import type { TAppRouterOptions, TPanelId, TRouteComponent } from "./types";
 
-type Wrapper = (props: { children?: OctaneNode }) => OctaneNode;
+type TWrapper = (props: { children?: OctaneNode }) => OctaneNode;
 
-const nothing: RouteComponent = () => null;
+const nothing: TRouteComponent = () => null;
 
 /** The routers `testRouter` made, until `destroyTestRouters`. */
-const made = new Set<AppRouter>();
+const made = new Set<TAppRouter>();
 
 /**
  * Ends the history of every router `testRouter` made: a browser history patches `pushState`, and
@@ -29,12 +29,12 @@ export function destroyTestRouters(): void {
 export function testRouter({
   pages,
   ...components
-}: Partial<Omit<AppRouterOptions, "pages">> & {
-  pages?: Partial<Record<PanelId, RouteComponent>>;
-} = {}): AppRouter {
+}: Partial<Omit<TAppRouterOptions, "pages">> & {
+  pages?: Partial<Record<TPanelId, TRouteComponent>>;
+} = {}): TAppRouter {
   const none = Object.fromEntries(PANEL_IDS.map((panel) => [panel, nothing])) as Record<
-    PanelId,
-    RouteComponent
+    TPanelId,
+    TRouteComponent
   >;
   const router = createAppRouter({
     shell: Outlet,
@@ -52,7 +52,7 @@ export function testRouter({
  * not render the route tree. Pass a `router` that has loaded (`await router.load()`) for tests that
  * read the route; `inner` is another wrapper to nest inside (`intlWrapper()`).
  */
-export function routerWrapper(inner?: Wrapper, router: AppRouter = testRouter()): Wrapper {
+export function routerWrapper(inner?: TWrapper, router: TAppRouter = testRouter()): TWrapper {
   return ({ children }) =>
     createElement(
       RouterContextProvider,

@@ -1,1 +1,1 @@
-export type WhatIDoPageProps = Record<string, never>;
+export type TWhatIDoPageProps = Record<string, never>;

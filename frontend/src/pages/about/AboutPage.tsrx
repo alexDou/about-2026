@@ -4,7 +4,10 @@ import { AboutBioCard } from "../../components/domain/about/about-bio-card";
 import { AboutEducationCard } from "../../components/domain/about/about-education-card";
 import { AboutLanguagesHobbiesCard } from "../../components/domain/about/about-languages-hobbies-card";
 import { AboutRolesCard } from "../../components/domain/about/about-roles-card";
-import { AboutTopCard, type AboutTopCardMedia } from "../../components/domain/about/about-top-card";
+import {
+  AboutTopCard,
+  type TAboutTopCardMedia,
+} from "../../components/domain/about/about-top-card";
 import { ABOUT_CONTENT } from "./content";
 import brush from "./media/brush.svg";
 import photo400Avif from "./media/me-400.avif";
@@ -14,7 +17,7 @@ import photo800Webp from "./media/me-800.webp";
 import styles from "./styles.module.css";
 
 /** The top card's media: the photo is 400 and 800 px wide, 1079:1457 like its source. */
-const TOP_CARD_MEDIA: AboutTopCardMedia = {
+const TOP_CARD_MEDIA: TAboutTopCardMedia = {
   photo: {
     avif: [
       { url: photo400Avif, width: 400 },

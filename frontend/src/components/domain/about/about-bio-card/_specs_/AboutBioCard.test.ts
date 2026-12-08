@@ -2,9 +2,9 @@ import { render, screen } from "@octanejs/testing-library";
 import { describe, expect, it } from "vitest";
 import { intlWrapper } from "../../../../../i18n";
 import { AboutBioCard } from "../AboutBioCard.tsrx";
-import type { AboutBioCardProps } from "../types";
+import type { TAboutBioCardProps } from "../types";
 
-const props: AboutBioCardProps = {
+const props: TAboutBioCardProps = {
   heading: "about.heading.bio",
   bio: { professional: "about.bio.professional", personal: "about.bio.personal" },
 };

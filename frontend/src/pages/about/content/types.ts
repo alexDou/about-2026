@@ -1,13 +1,13 @@
-import type { MessageId } from "../../../i18n";
+import type { TMessageId } from "../../../i18n";
 import type { ABOUT_BADGE_KINDS, ABOUT_PROFILE_URLS } from "./config";
 
-export type AboutBadgeKind = (typeof ABOUT_BADGE_KINDS)[number];
+export type TAboutBadgeKind = (typeof ABOUT_BADGE_KINDS)[number];
 
 /** An availability badge: what its face says and the `title` that explains it. */
-export type AboutBadge = {
-  kind: AboutBadgeKind;
-  text: MessageId;
-  title: MessageId;
+export type TAboutBadge = {
+  kind: TAboutBadgeKind;
+  text: TMessageId;
+  title: TMessageId;
 };
 
 /**
@@ -15,94 +15,94 @@ export type AboutBadge = {
  * "what was done, my role"; their number is whatever the message file holds. `technologies` is one
  * message: a comma-separated list.
  */
-export type AboutRole = {
-  title: MessageId;
-  company: MessageId;
-  period: MessageId;
-  place: MessageId;
-  intro?: MessageId;
-  highlights: readonly MessageId[];
-  technologies: MessageId;
+export type TAboutRole = {
+  title: TMessageId;
+  company: TMessageId;
+  period: TMessageId;
+  place: TMessageId;
+  intro?: TMessageId;
+  highlights: readonly TMessageId[];
+  technologies: TMessageId;
 };
 
-export type AboutProfileKind = keyof typeof ABOUT_PROFILE_URLS;
+export type TAboutProfileKind = keyof typeof ABOUT_PROFILE_URLS;
 
 /** A profile elsewhere (LinkedIn, GitHub): the name its link is read by, and its address. */
-export type AboutProfile = {
-  kind: AboutProfileKind;
-  label: MessageId;
+export type TAboutProfile = {
+  kind: TAboutProfileKind;
+  label: TMessageId;
   url: string;
 };
 
 /** The Bio, two paragraphs: what the Owner does professionally, then the personal facts. */
-export type AboutBio = {
-  professional: MessageId;
-  personal: MessageId;
+export type TAboutBio = {
+  professional: TMessageId;
+  personal: TMessageId;
 };
 
-export type AboutEducation = {
-  degree: MessageId;
-  school: MessageId;
-  place: MessageId;
-  year: MessageId;
+export type TAboutEducation = {
+  degree: TMessageId;
+  school: TMessageId;
+  place: TMessageId;
+  year: TMessageId;
   /** One sentence on the product and business thinking the degree built. */
-  business: MessageId;
+  business: TMessageId;
   /** The "{school} · {place} · {year}" line. */
-  line: MessageId;
+  line: TMessageId;
 };
 
 /** A spoken language: its name, the level in words and the CEFR level (none for a native one). */
-export type AboutLanguage = {
-  name: MessageId;
-  level: MessageId;
-  cefr?: MessageId;
+export type TAboutLanguage = {
+  name: TMessageId;
+  level: TMessageId;
+  cefr?: TMessageId;
 };
 
-export type AboutHobby = {
-  name: MessageId;
+export type TAboutHobby = {
+  name: TMessageId;
   /** A few words of the Owner's own. */
-  text: MessageId;
+  text: TMessageId;
 };
 
 /** The heading of each lower card (the Languages and Hobbies card has one per column). */
-export type AboutHeadings = {
-  bio: MessageId;
-  roles: MessageId;
-  education: MessageId;
-  languages: MessageId;
-  hobbies: MessageId;
+export type TAboutHeadings = {
+  bio: TMessageId;
+  roles: TMessageId;
+  education: TMessageId;
+  languages: TMessageId;
+  hobbies: TMessageId;
 };
 
 /** How a language reads: "{name}: {level}", and with its "({cefr})" for a non-native one. */
-export type AboutLanguageLines = {
-  plain: MessageId;
-  withCefr: MessageId;
+export type TAboutLanguageLines = {
+  plain: TMessageId;
+  withCefr: TMessageId;
 };
 
 /**
  * Everything the About Panel shows, as message ids: the text is in `i18n/en/about.json`
  * and read through `useIntl()`.
  */
-export type AboutContent = {
-  name: MessageId;
-  headline: MessageId;
+export type TAboutContent = {
+  name: TMessageId;
+  headline: TMessageId;
   /** The top card's greeting, "Hello, I'm {name}."; the Headline follows it. */
-  greeting: MessageId;
-  credo: MessageId;
-  profiles: readonly AboutProfile[];
-  bio: AboutBio;
-  badges: readonly AboutBadge[];
+  greeting: TMessageId;
+  credo: TMessageId;
+  profiles: readonly TAboutProfile[];
+  bio: TAboutBio;
+  badges: readonly TAboutBadge[];
   /** Newest first. */
-  roles: readonly AboutRole[];
-  education: AboutEducation;
-  languages: readonly AboutLanguage[];
-  languageLines: AboutLanguageLines;
-  hobbies: readonly AboutHobby[];
-  headings: AboutHeadings;
+  roles: readonly TAboutRole[];
+  education: TAboutEducation;
+  languages: readonly TAboutLanguage[];
+  languageLines: TAboutLanguageLines;
+  hobbies: readonly TAboutHobby[];
+  headings: TAboutHeadings;
   /** The label before a Role's technologies line, colon included. */
-  technologiesLabel: MessageId;
+  technologiesLabel: TMessageId;
   /** A Role's "{company} · {period} · {place}" line. */
-  roleLine: MessageId;
+  roleLine: TMessageId;
   /** The CV download: its button label and the file, served from the site root. */
-  cv: { label: MessageId; url: string };
+  cv: { label: TMessageId; url: string };
 };

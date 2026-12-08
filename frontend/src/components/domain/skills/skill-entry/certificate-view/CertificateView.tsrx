@@ -1,7 +1,7 @@
 import { useIntl } from "../../../../../hooks/use-intl";
 import { formatCertificateDate } from "../../format-certificate-date";
 import styles from "./styles.module.css";
-import type { CertificateViewProps } from "./types";
+import type { TCertificateViewProps } from "./types";
 
 /**
  * A Certificate's link and the dialog it opens: the image, title, issuer, month and year, the
@@ -9,7 +9,7 @@ import type { CertificateViewProps } from "./types";
  * dialog by Invoker Commands (`commandfor` + `command`), so no script and no ref are involved.
  * Escape closes the dialog, and the key stops here: the Expanded panel behind it never hears it.
  */
-export function CertificateView({ certificate, label }: CertificateViewProps) @{
+export function CertificateView({ certificate, label }: TCertificateViewProps) @{
   const intl = useIntl();
   const dialogId = `certificate-${certificate.id}`;
   const titleId = `${dialogId}-title`;

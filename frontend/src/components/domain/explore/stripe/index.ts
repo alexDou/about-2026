@@ -1,2 +1,2 @@
 export { Stripe } from "./Stripe.tsrx";
-export type { StripeProps } from "./types";
+export type { TStripeProps } from "./types";

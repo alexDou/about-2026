@@ -1,10 +1,10 @@
-import type { CopyTakeoversGroup, CopyTakeoversTakeover, TakeoversTextFormat } from "./types";
+import type { TCopyTakeoversGroup, TCopyTakeoversTakeover, TTakeoversTextFormat } from "./types";
 
 const INDENT = "  ";
 
 const indented = (level: number, text: string) => `${INDENT.repeat(level)}${text}`;
 
-function takeoverLines(takeover: CopyTakeoversTakeover, format: TakeoversTextFormat): string[] {
+function takeoverLines(takeover: TCopyTakeoversTakeover, format: TTakeoversTextFormat): string[] {
   return [
     indented(1, format.message(takeover.title)),
     indented(2, format.message(takeover.description)),
@@ -21,9 +21,9 @@ function takeoverLines(takeover: CopyTakeoversTakeover, format: TakeoversTextFor
  * as a whole is in.
  */
 export function buildTakeoversText(
-  groups: readonly CopyTakeoversGroup[],
-  takeovers: readonly CopyTakeoversTakeover[],
-  format: TakeoversTextFormat,
+  groups: readonly TCopyTakeoversGroup[],
+  takeovers: readonly TCopyTakeoversTakeover[],
+  format: TTakeoversTextFormat,
 ): string {
   return groups
     .flatMap((group) => [

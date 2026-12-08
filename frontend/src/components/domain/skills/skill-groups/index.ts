@@ -1,3 +1,3 @@
 export { SkillGroups } from "./SkillGroups.tsrx";
-export type { SkillGroupData } from "./skill-group";
-export type { SkillGroupsProps } from "./types";
+export type { TSkillGroupData } from "./skill-group";
+export type { TSkillGroupsProps } from "./types";

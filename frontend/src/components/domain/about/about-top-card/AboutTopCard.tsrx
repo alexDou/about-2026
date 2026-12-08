@@ -2,13 +2,13 @@ import { useIntl } from "../../../../hooks/use-intl";
 import { Portrait } from "./portrait";
 import { SocialLinks } from "../../../ui/social-links";
 import styles from "./styles.module.css";
-import type { AboutTopCardProps } from "./types";
+import type { TAboutTopCardProps } from "./types";
 
 /**
  * The first card on About: the greeting and the credo on the left, the photo beside them; under
  * them the profile links and the CV button.
  */
-export function AboutTopCard({ content, media }: AboutTopCardProps) @{
+export function AboutTopCard({ content, media }: TAboutTopCardProps) @{
   const intl = useIntl();
   const name = intl.formatMessage({ id: content.name });
 

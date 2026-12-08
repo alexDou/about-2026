@@ -1,9 +1,9 @@
 import { ACTION_BUTTON_PANELS } from "./config";
 import styles from "./styles.module.css";
-import type { ActionButtonPanel, ActionButtonProps } from "./types";
+import type { TActionButtonPanel, TActionButtonProps } from "./types";
 
 /** The class that gives the button each page's own colour. */
-const PANEL_CLASSES: Record<ActionButtonPanel, string> = {
+const PANEL_CLASSES: Record<TActionButtonPanel, string> = {
   [ACTION_BUTTON_PANELS.skills]: "action-button--skills",
   [ACTION_BUTTON_PANELS.whatIDo]: "action-button--what-i-do",
 };
@@ -12,7 +12,7 @@ const PANEL_CLASSES: Record<ActionButtonPanel, string> = {
  * A button for a page's controls (Shuffle, Copy skills): as tall as the row's other controls,
  * rounded, in the colour of the page it sits on.
  */
-export function ActionButton({ label, panel, onClick }: ActionButtonProps) @{
+export function ActionButton({ label, panel, onClick }: TActionButtonProps) @{
   <button
     type="button"
     class={[styles["action-button"], styles[PANEL_CLASSES[panel]]]}

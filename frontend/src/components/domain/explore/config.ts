@@ -1,5 +1,5 @@
-import type { PanelId } from "../../../hooks/use-route";
-import type { MessageId } from "../../../i18n";
+import type { TPanelId } from "../../../hooks/use-route";
+import type { TMessageId } from "../../../i18n";
 
 /** The Panels' colour schemes, each named after its background in the palette. */
 export const PANEL_TONES = ["ink", "mist", "teal", "blue", "green"] as const;
@@ -14,7 +14,7 @@ export const TONE_BY_PANEL = {
   skills: "teal",
   chatWithMe: "blue",
   contact: "green",
-} as const satisfies Record<PanelId, (typeof PANEL_TONES)[number]>;
+} as const satisfies Record<TPanelId, (typeof PANEL_TONES)[number]>;
 
 /**
  * The tone each Expanded panel's close button is drawn in: the next Panel's, in Explore order.
@@ -28,7 +28,7 @@ export const CLOSE_TONE_BY_PANEL = {
   skills: "blue",
   chatWithMe: "green",
   contact: "green",
-} as const satisfies Record<PanelId, (typeof PANEL_TONES)[number]>;
+} as const satisfies Record<TPanelId, (typeof PANEL_TONES)[number]>;
 
 /** The message that titles each Expanded panel's close button. */
 export const CLOSE_BY_PANEL = {
@@ -37,7 +37,7 @@ export const CLOSE_BY_PANEL = {
   skills: "explore.panel.skills.close",
   chatWithMe: "explore.panel.chatWithMe.close",
   contact: "explore.panel.contact.close",
-} as const satisfies Record<PanelId, MessageId>;
+} as const satisfies Record<TPanelId, TMessageId>;
 
 /** The palette token (tokens.css) that colours each Panel: the browser's `theme-color` follows it. */
 export const COLOR_TOKEN_BY_PANEL = {
@@ -46,4 +46,4 @@ export const COLOR_TOKEN_BY_PANEL = {
   skills: "--panel-skills",
   chatWithMe: "--panel-chat",
   contact: "--panel-contact",
-} as const satisfies Record<PanelId, `--${string}`>;
+} as const satisfies Record<TPanelId, `--${string}`>;

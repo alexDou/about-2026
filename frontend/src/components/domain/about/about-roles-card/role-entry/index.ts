@@ -1,2 +1,2 @@
 export { RoleEntry } from "./RoleEntry.tsrx";
-export type { RoleEntryProps, RoleEntryRole } from "./types";
+export type { TRoleEntryProps, TRoleEntryRole } from "./types";

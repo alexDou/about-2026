@@ -2,9 +2,9 @@ import { fireEvent, render, screen, within } from "@octanejs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { intlWrapper } from "../../../../../../i18n";
 import { CertificateView } from "../CertificateView.tsrx";
-import type { CertificateViewCertificate } from "../types";
+import type { TCertificateViewCertificate } from "../types";
 
-const TESTDOME: CertificateViewCertificate = {
+const TESTDOME: TCertificateViewCertificate = {
   id: "testdomePython",
   title: "skills.certificate.testdomePython.title",
   issuer: "skills.issuer.testdome",
@@ -16,7 +16,7 @@ const TESTDOME: CertificateViewCertificate = {
   },
 };
 
-const EDUCATIVE: CertificateViewCertificate = {
+const EDUCATIVE: TCertificateViewCertificate = {
   id: "educativeKotlin",
   title: "skills.certificate.educativeKotlin.title",
   issuer: "skills.issuer.educative",
@@ -28,7 +28,7 @@ const EDUCATIVE: CertificateViewCertificate = {
   },
 };
 
-const setup = (certificate: CertificateViewCertificate, label = "Certificate") =>
+const setup = (certificate: TCertificateViewCertificate, label = "Certificate") =>
   render(CertificateView, { props: { certificate, label }, wrapper: intlWrapper() });
 
 /** The dialog is closed in the tests (no browser to open it), so it is out of the accessibility tree. */

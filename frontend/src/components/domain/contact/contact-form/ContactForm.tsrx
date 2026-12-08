@@ -14,7 +14,7 @@ import {
 } from "./config";
 import { useContactForm } from "./hooks/use-contact-form";
 import styles from "./styles.module.css";
-import type { ContactFieldName, ContactFormProps } from "./types";
+import type { TContactFieldName, TContactFormProps } from "./types";
 import { characterCount, showsCounter } from "./utils";
 
 /**
@@ -25,7 +25,7 @@ import { characterCount, showsCounter } from "./utils";
  * submit, solves its proof of work invisibly and submits again with the payload, and a hidden
  * honeypot field that only a bot fills.
  */
-export function ContactForm({ content }: ContactFormProps) @{
+export function ContactForm({ content }: TContactFormProps) @{
   const intl = useIntl();
   const {
     values,
@@ -50,7 +50,7 @@ export function ContactForm({ content }: ContactFormProps) @{
   // With the backend down nothing can be sent: the form waits, keeping what was typed.
   const offline = useApiHealth() === API_HEALTH.down;
   // When the backend refuses a field, the first one it names takes the focus.
-  const inputs = useRef<Partial<Record<ContactFieldName, HTMLInputElement | null>>>({});
+  const inputs = useRef<Partial<Record<TContactFieldName, HTMLInputElement | null>>>({});
   useEffect(() => {
     if (focusRequest) inputs.current[focusRequest.field]?.focus();
   }, [focusRequest]);
@@ -61,7 +61,7 @@ export function ContactForm({ content }: ContactFormProps) @{
     if (status === FORM_STATUS.sent) thanks.current?.focus();
   }, [status]);
 
-  const errorText = (field: ContactFieldName) => {
+  const errorText = (field: TContactFieldName) => {
     const error = errors[field];
     if (error === FIELD_ERROR.tooLong) {
       return intl.formatMessage({ id: content.tooLong }, { max: CONTACT_LIMITS[field] });

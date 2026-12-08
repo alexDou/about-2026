@@ -1,2 +1,2 @@
 export { AboutBioCard } from "./AboutBioCard.tsrx";
-export type { AboutBioCardProps } from "./types";
+export type { TAboutBioCardProps } from "./types";

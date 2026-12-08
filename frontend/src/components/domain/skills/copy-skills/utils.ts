@@ -1,13 +1,13 @@
-import type { SkillGroupData } from "../skill-groups";
-import type { SkillsTextFormat } from "./types";
+import type { TSkillGroupData } from "../skill-groups";
+import type { TSkillsTextFormat } from "./types";
 
 const INDENT = "  ";
 
-type TextSkill = SkillGroupData["skills"][number];
+type TTextSkill = TSkillGroupData["skills"][number];
 
 const indented = (level: number, text: string) => `${INDENT.repeat(level)}${text}`;
 
-function skillLines(skill: TextSkill, level: number, format: SkillsTextFormat): string[] {
+function skillLines(skill: TTextSkill, level: number, format: TSkillsTextFormat): string[] {
   const certificates = skill.certificates.map((certificate) => {
     const parts = [
       format.message(certificate.title),
@@ -31,8 +31,8 @@ function skillLines(skill: TextSkill, level: number, format: SkillsTextFormat): 
  * group lists its own Skills before its subgroups, as the page does.
  */
 export function buildSkillsText(
-  groups: readonly SkillGroupData[],
-  format: SkillsTextFormat,
+  groups: readonly TSkillGroupData[],
+  format: TSkillsTextFormat,
 ): string {
   return groups
     .flatMap((group) => [

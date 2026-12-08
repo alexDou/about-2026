@@ -3,7 +3,7 @@ import { ARC_SIDES } from "../config";
 import { arcPath, scallopPath, starPath } from "../utils";
 import { BadgeFrame } from "../../../../ui/badge-frame";
 import styles from "./styles.module.css";
-import type { ContractBadgeProps } from "./types";
+import type { TContractBadgeProps } from "./types";
 
 const SEAL = scallopPath(60, 60, 54, 3, 12);
 const STAR = starPath(60, 61, 21, 8.5, 5);
@@ -13,7 +13,7 @@ const TOP_ARC = arcPath(60, 60, 32, ARC_SIDES.top);
 const BOTTOM_ARC = arcPath(60, 60, 41, ARC_SIDES.bottom);
 
 /** A scalloped gold seal: a dark ring with the text on it twice, a star in the middle. */
-export function ContractBadge({ text, title }: ContractBadgeProps) @{
+export function ContractBadge({ text, title }: TContractBadgeProps) @{
   const id = useSvgId();
   const topId = `${id}-top`;
   const bottomId = `${id}-bottom`;

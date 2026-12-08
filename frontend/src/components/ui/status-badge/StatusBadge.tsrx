@@ -1,8 +1,8 @@
 import { STATUS_TONES } from "./config";
 import styles from "./styles.module.css";
-import type { StatusBadgeProps } from "./types";
+import type { TStatusBadgeProps } from "./types";
 
-export function StatusBadge({ label, tone }: StatusBadgeProps) @{
+export function StatusBadge({ label, tone }: TStatusBadgeProps) @{
   <span
     class={[
       styles["status-badge"],

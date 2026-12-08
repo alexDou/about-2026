@@ -1,2 +1,2 @@
 export { AiReadyBadge } from "./AiReadyBadge.tsrx";
-export type { AiReadyBadgeProps } from "./types";
+export type { TAiReadyBadgeProps } from "./types";

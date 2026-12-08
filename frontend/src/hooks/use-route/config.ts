@@ -1,4 +1,4 @@
-import type { MessageId } from "@/i18n";
+import type { TMessageId } from "@/i18n";
 
 /** The Landing's URL. */
 export const LANDING_PATH = "/";
@@ -21,7 +21,7 @@ export const PANEL_IDS = Object.values(PANELS);
 /**
  * The message that titles each Panel: on Explore, and in the document's title. It sits here, with
  * the Panels, because the shared `DocumentTitle` may not import from Explore's domain. The key type
- * spells out `PanelId`, which `types.ts` derives from this module.
+ * spells out `TPanelId`, which `types.ts` derives from this module.
  */
 export const TITLE_BY_PANEL = {
   about: "explore.panel.about.title",
@@ -29,7 +29,7 @@ export const TITLE_BY_PANEL = {
   skills: "explore.panel.skills.title",
   chatWithMe: "explore.panel.chatWithMe.title",
   contact: "explore.panel.contact.title",
-} as const satisfies Record<(typeof PANELS)[keyof typeof PANELS], MessageId>;
+} as const satisfies Record<(typeof PANELS)[keyof typeof PANELS], TMessageId>;
 
 /** The URL of each Panel when it is the Expanded panel. */
 export const PANEL_PATHS = {

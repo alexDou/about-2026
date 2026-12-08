@@ -1,16 +1,16 @@
 import type { ICON_SIZES, ICON_TONES } from "./config";
 
-export type IconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
+export type TIconSize = (typeof ICON_SIZES)[keyof typeof ICON_SIZES];
 
-export type IconTone = (typeof ICON_TONES)[keyof typeof ICON_TONES];
+export type TIconTone = (typeof ICON_TONES)[keyof typeof ICON_TONES];
 
-export type IconProps = {
+export type TIconProps = {
   /** The icon file's URL: an SVG on a 24×24 grid with `id="icon"` on its root. */
   media: string;
   /** Defaults to medium. */
-  size?: IconSize;
+  size?: TIconSize;
   /** Defaults to the colour of the surrounding text. */
-  tone?: IconTone;
+  tone?: TIconTone;
   /** What the icon says, when it says something no text beside it does. Otherwise it is hidden. */
   label?: string;
 };

@@ -4,14 +4,14 @@ import { groupOpen, headingsOf, overviews$, toggleGroup } from "../../overviews"
 import { SkillEntry } from "../../skill-entry";
 import { SkillSubgroup } from "./skill-subgroup";
 import styles from "./styles.module.css";
-import type { SkillGroupProps } from "./types";
+import type { TSkillGroupProps } from "./types";
 
 /**
  * A Skill group: a band of the accordion. Closed, it shows its name and a "+"; a click opens it
  * with every overview in it, and the next click closes it. Its subgroups, or its plain list of
  * Skills, sit in a panel that opens and closes in CSS and stays out of reach while closed.
  */
-export function SkillGroup({ group }: SkillGroupProps) @{
+export function SkillGroup({ group }: TSkillGroupProps) @{
   const intl = useIntl();
   const open = groupOpen(overviews$.get(), group.id);
   const headings = headingsOf(group);

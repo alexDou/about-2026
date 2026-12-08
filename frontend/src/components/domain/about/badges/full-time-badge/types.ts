@@ -1,3 +1,3 @@
-import type { BadgeProps } from "../types";
+import type { TBadgeProps } from "../types";
 
-export type FullTimeBadgeProps = BadgeProps;
+export type TFullTimeBadgeProps = TBadgeProps;

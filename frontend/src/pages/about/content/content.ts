@@ -1,4 +1,4 @@
-import { enMessages, type MessageId } from "../../../i18n";
+import { enMessages, type TMessageId } from "../../../i18n";
 import {
   ABOUT_BADGE_KINDS,
   ABOUT_HOBBY_NUMBERS,
@@ -7,16 +7,16 @@ import {
   ABOUT_ROLE_NUMBERS,
 } from "./config";
 import type {
-  AboutBadge,
-  AboutContent,
-  AboutHobby,
-  AboutLanguage,
-  AboutProfile,
-  AboutProfileKind,
-  AboutRole,
+  TAboutBadge,
+  TAboutContent,
+  TAboutHobby,
+  TAboutLanguage,
+  TAboutProfile,
+  TAboutProfileKind,
+  TAboutRole,
 } from "./types";
 
-const badge = (kind: (typeof ABOUT_BADGE_KINDS)[number]): AboutBadge => ({
+const badge = (kind: (typeof ABOUT_BADGE_KINDS)[number]): TAboutBadge => ({
   kind,
   text: `about.badge.${kind}.text`,
   title: `about.badge.${kind}.title`,
@@ -24,12 +24,12 @@ const badge = (kind: (typeof ABOUT_BADGE_KINDS)[number]): AboutBadge => ({
 
 const MESSAGE_IDS = Object.keys(enMessages).filter(isMessageId);
 
-function isMessageId(id: string): id is MessageId {
+function isMessageId(id: string): id is TMessageId {
   return id in enMessages;
 }
 
 /** The Role's highlights: every `about.role.<n>.highlight.<position>` message, in position order. */
-const highlightsOf = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): MessageId[] => {
+const highlightsOf = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): TMessageId[] => {
   const prefix = `about.role.${n}.highlight.`;
   const position = (id: string) => Number(id.slice(prefix.length));
   return MESSAGE_IDS.filter((id) => id.startsWith(prefix)).toSorted(
@@ -38,10 +38,10 @@ const highlightsOf = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): MessageId[] => {
 };
 
 /** The intro is optional: a Role has one when the message file has `about.role.<n>.intro`. */
-const introOf = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): MessageId | undefined =>
+const introOf = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): TMessageId | undefined =>
   MESSAGE_IDS.find((id) => id === `about.role.${n}.intro`);
 
-const role = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): AboutRole => ({
+const role = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): TAboutRole => ({
   title: `about.role.${n}.title`,
   company: `about.role.${n}.company`,
   period: `about.role.${n}.period`,
@@ -51,7 +51,7 @@ const role = (n: (typeof ABOUT_ROLE_NUMBERS)[number]): AboutRole => ({
   technologies: `about.role.${n}.technologies`,
 });
 
-const language = (kind: (typeof ABOUT_LANGUAGE_KINDS)[number]): AboutLanguage => ({
+const language = (kind: (typeof ABOUT_LANGUAGE_KINDS)[number]): TAboutLanguage => ({
   name: `about.language.${kind}.name`,
   level: `about.language.${kind}.level`,
 });
@@ -62,19 +62,19 @@ const cefrLanguage = (kind: Exclude<(typeof ABOUT_LANGUAGE_KINDS)[number], "russ
   cefr: `about.language.${kind}.cefr` as const,
 });
 
-const profile = (kind: AboutProfileKind): AboutProfile => ({
+const profile = (kind: TAboutProfileKind): TAboutProfile => ({
   kind,
   label: `about.profile.${kind}.label`,
   url: ABOUT_PROFILE_URLS[kind],
 });
 
-const hobby = (n: (typeof ABOUT_HOBBY_NUMBERS)[number]): AboutHobby => ({
+const hobby = (n: (typeof ABOUT_HOBBY_NUMBERS)[number]): TAboutHobby => ({
   name: `about.hobby.${n}.name`,
   text: `about.hobby.${n}.text`,
 });
 
 /** The About Panel's content: which message each piece of it reads. */
-export const ABOUT_CONTENT: AboutContent = {
+export const ABOUT_CONTENT: TAboutContent = {
   name: "about.name",
   headline: "about.headline",
   greeting: "about.greeting.hello",

@@ -1,2 +1,2 @@
 export { ContactPanel } from "./ContactPanel.tsrx";
-export type { ContactPanelContent, ContactPanelProps } from "./types";
+export type { TContactPanelContent, TContactPanelProps } from "./types";
