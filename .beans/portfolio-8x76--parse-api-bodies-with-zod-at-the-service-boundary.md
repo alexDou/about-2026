@@ -1,10 +1,11 @@
 ---
 # portfolio-8x76
-title: 'Type API error bodies by their contract, no hand-written type guards'
+title: Type API error bodies by their contract, no hand-written type guards
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-08T12:56:12Z
-updated_at: 2026-12-08T12:56:12Z
+updated_at: 2026-12-08T14:00:40Z
 parent: portfolio-vqi0
 ---
 
@@ -15,7 +16,7 @@ Today `services/api/client.ts` keeps the parsed error body as `unknown` (`ApiErr
 ## Checklist
 
 - [ ] Failing tests first: the Contact service returns the `422` body's fields as the contract types them; an error with no JSON body gives no detail and no fields
-- [ ] The error body is typed by the contract where the status says what it is: one cast to the contract type (`ErrorResponse`, the `422` body type), no guards
+- [ ] The error body is typed by the contract where the status says what it is: one cast to the contract type (`TErrorResponse`, the `422` body type), no guards
 - [ ] `isErrorResponse`, `isFieldError`, `fieldErrors` and the known-codes filter removed
 - [ ] Contract tests on both sides still green
 - [ ] `scripts/verify.sh` GREEN
