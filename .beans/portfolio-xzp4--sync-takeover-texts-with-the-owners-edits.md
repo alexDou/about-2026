@@ -1,11 +1,11 @@
 ---
 # portfolio-xzp4
 title: Sync Takeover texts with the Owner's edits
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-09T11:25:44Z
-updated_at: 2026-12-09T11:27:07Z
+updated_at: 2026-12-09T11:29:38Z
 parent: portfolio-vqi0
 ---
 
