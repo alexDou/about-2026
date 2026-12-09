@@ -74,7 +74,7 @@
   "what-i-do.takeover.accessibleResponsiveUis.description": [
     {
       "type": 0,
-      "value": "I turn designs, such as Figma files, into pixel-perfect, mobile-first UIs that work across browsers and follow the W3C and WCAG standards."
+      "value": "I turn graphic designs, such as Figma or plain PNG/JPEG files, into pixel-perfect, mobile-friendly, responsive interfaces that work across browsers and follow the W3C and WCAG standards."
     }
   ],
   "what-i-do.takeover.accessibleResponsiveUis.title": [
@@ -128,7 +128,7 @@
   "what-i-do.takeover.aiFeatures.description": [
     {
       "type": 0,
-      "value": "I build AI-powered features into products wherever AI adds real value. For each business case I pick the agentic workflow that fits it and design the scenario in detail: a single agent that categorises an input when a form is submitted, or a team of agents built on a widely adopted pattern. The features list includes: bulk data analysis, document processing, image recognition, voice generation & recognition."
+      "value": "I build AI-powered features into products wherever AI adds real value: data analysis and processing at scale; user support agents; document processing (PDF, DOCX); image recognition; voice generation and recognition; evaluation, synthesising, categorisation, etc."
     }
   ],
   "what-i-do.takeover.aiFeatures.title": [
@@ -137,10 +137,16 @@
       "value": "AI features in your product"
     }
   ],
+  "what-i-do.takeover.applicationModernisation.benefits": [
+    {
+      "type": 0,
+      "value": "No risks; a system stays current, secure and supported; lower maintenance costs, easier hiring; new features for end users to play with."
+    }
+  ],
   "what-i-do.takeover.applicationModernisation.description": [
     {
       "type": 0,
-      "value": "While technologies and development practices keep changing, I maintain software systems by upgrading them granularly: one module, service or dependency at a time, without interruption of user-facing functionality."
+      "value": "Technologies and development practices keep changing, and I take responsibility for granular system upgrades to keep a system up to date. Sequentially and accurately, one chunk (domain, module or service) at a time, while the rest of the system keeps running."
     }
   ],
   "what-i-do.takeover.applicationModernisation.title": [
@@ -152,13 +158,13 @@
   "what-i-do.takeover.businessRequirements.description": [
     {
       "type": 0,
-      "value": "Having a degree in business management and financial analysis gives me the ability to read project requirements from a stakeholders' perspective. I carefully evaluate each chunk of a system in separation and integration to find the system design that fits best in terms of efficiency, cost and return."
+      "value": "I turn business requirements and opportunities into software products: I find what the business actually needs, shape it into a system design that fits, and weigh each choice against its cost and return. My education in business and finance lets me read requirements the way the business reads them."
     }
   ],
   "what-i-do.takeover.businessRequirements.title": [
     {
       "type": 0,
-      "value": "From business requirements to a digital product"
+      "value": "From business requirements to software"
     }
   ],
   "what-i-do.takeover.codeReview.description": [
@@ -209,16 +215,10 @@
       "value": "Component libraries"
     }
   ],
-  "what-i-do.takeover.databaseOptimisation.benefits": [
-    {
-      "type": 0,
-      "value": "Faster responses, data consistency, scalability and lower infrastructure costs."
-    }
-  ],
   "what-i-do.takeover.databaseOptimisation.description": [
     {
       "type": 0,
-      "value": "I design relational table schemas to a proper normal form, targeting 4NF. I tune performance by reacting to monitoring reports, giving special treatment to spikes and alerts. I analyse and optimise queries, and I define endpoints in a way that spares resources. I choose between a relational and a NoSQL database, whichever appears to be more efficient."
+      "value": "I design relational schemas to a suitable normal form, being aware of the specifics of each stage from 1NF to 4NF. I receive performance tuning alerts from monitoring tools. I analyse problem queries and decide how they can be optimised. I choose between a relational and a NoSQL database based on the application's purpose, taken together with the presumed data shape and flow, having in mind infrastructure costs, data consistency, scalability matters and performance issues."
     }
   ],
   "what-i-do.takeover.databaseOptimisation.title": [
@@ -236,7 +236,7 @@
   "what-i-do.takeover.emergingTechnologies.description": [
     {
       "type": 0,
-      "value": "I keep experimenting with emerging technologies and judge each one by its maturity, degree of community support, developers' activity and real gains before I decide to bring it into a product."
+      "value": "I keep experimenting with emerging technologies and judge each one by its maturity, support and real gains before it reaches production."
     }
   ],
   "what-i-do.takeover.emergingTechnologies.title": [
@@ -248,7 +248,7 @@
   "what-i-do.takeover.experienceExchange.description": [
     {
       "type": 0,
-      "value": "I exchange development practices with other engineers on social media and in direct contacts. I get ideas from tech conferences and workshops, bringing them back to my team for further evaluation."
+      "value": "I trade know-how with other engineers, on social media, in direct contacts and at conferences, and bring it back to the team to mix with other members' discoveries."
     }
   ],
   "what-i-do.takeover.experienceExchange.title": [
@@ -290,7 +290,7 @@
   "what-i-do.takeover.graphqlApis.description": [
     {
       "type": 0,
-      "value": "I build GraphQL APIs end to end: I design the schema around what clients need, implement the server, and build the client that uses it. Behind the schema I connect whatever holds the data, from one or several databases to REST APIs and other services, with a caching layer where it pays off."
+      "value": "I design GraphQL schemas and build both the server and the client. On the server, I connect the schema to its data sources, be it databases of different types, REST APIs or internal microservices. On the client, I try to keep queries granular and shallow to avoid N+1 and other common GQL downsides."
     }
   ],
   "what-i-do.takeover.graphqlApis.title": [
@@ -302,7 +302,7 @@
   "what-i-do.takeover.ideaToMvp.description": [
     {
       "type": 0,
-      "value": "I turn raw business requirements and sheer ideas into a minimum viable product: shaped together with you, built, deployed and ready for its first users. My experience working with startups taught me to find the smallest version that proves an idea and to put it in front of real users fast."
+      "value": "I turn raw business requirements as well as ideas of commercial opportunities into a minimum viable product. Shaped together with business owners, built, deployed and ready for its first users."
     }
   ],
   "what-i-do.takeover.ideaToMvp.title": [
@@ -326,7 +326,7 @@
   "what-i-do.takeover.internationalisation.description": [
     {
       "type": 0,
-      "value": "I remove the language barrier between your product and its end users. Making language change seamless, with no loss of UX or functionality, takes a dedicated i18n service on the backend, a thoroughly thought-through data layer on the frontend, or both, depending on the product."
+      "value": "I remove the language barrier between your product and its users. Switching language is seamless, with no harm to UX or functionality. Depending on the product, that takes a dedicated i18n service on the backend, a thoroughly thought-through data layer on the frontend, or both."
     }
   ],
   "what-i-do.takeover.internationalisation.title": [
@@ -368,7 +368,7 @@
   "what-i-do.takeover.microFrontends.description": [
     {
       "type": 0,
-      "value": "I break frontend monoliths into lighter chunks that can be developed independently while still fully serving UI objectives. I define clear boundaries between chunks and contracts they share, so users still get one seamless application."
+      "value": "I split a large frontend into relatively independent parts that separate teams build, test and deploy. I do it with the help of either module federation or a monorepo, personally preferring module federation."
     }
   ],
   "what-i-do.takeover.microFrontends.title": [
@@ -392,7 +392,7 @@
   "what-i-do.takeover.p2pAndRealTime.description": [
     {
       "type": 0,
-      "value": "I build peer-to-peer applications where computers connect to each other without an intermediate server. Possible applications: direct encrypted conversations, including file sharing and video calls; networking and distributed storage. I build applications on very low-latency data access, so updates reach users almost instantaneously."
+      "value": "I build peer-to-peer and real-time applications. It could be a chat, a file sharing service, video conferencing or live streaming. P2P connections make it possible to achieve better communication security and to distribute resources across a network of directly connected machines."
     }
   ],
   "what-i-do.takeover.p2pAndRealTime.title": [
@@ -410,7 +410,7 @@
   "what-i-do.takeover.performanceAndSeo.description": [
     {
       "type": 0,
-      "value": "I start with accurate measurements, which help me to set a reasonable performance threshold. Then, I deal with what slows the application down, making sure that functionality and UX are not deteriorated. While better performance alone acts positively on a site's ranking, I also drive search engine content optimisation and make sure the resource has good visibility in social media. Then, I measure again, comparing results."
+      "value": "I start with accurate measurements, made in the lab with the help of AI and based on feedback collected from real users. Then I set a reasonable threshold, which serves as a measure of success. Next, I mitigate what slows the application down, drive internal SEO, and check for options to improve rankings and visibility in social networks. Then I perform another round of measurements. A group of specialised AI agents helps to drive these processes to a new level."
     }
   ],
   "what-i-do.takeover.performanceAndSeo.title": [
@@ -422,7 +422,7 @@
   "what-i-do.takeover.prototyping.benefits": [
     {
       "type": 0,
-      "value": "Decisions based on evidence, and no budget spent on building the wrong thing."
+      "value": "Decisions based on evidence, and no budget spent on building a wrong thing."
     }
   ],
   "what-i-do.takeover.prototyping.description": [
@@ -458,7 +458,7 @@
   "what-i-do.takeover.realTimeInterfaces.description": [
     {
       "type": 0,
-      "value": "I build UIs that turn a high-volume live data stream into a sortable, actionable view, without slowing a page down or compromising the user experience."
+      "value": "I build interfaces that turn high-volume live data streams into an interactive UI. I handle sequential UI enhancements and adaptation representing the current state of data. This includes, though is not limited to, charts, interactive tables and continuous load. Questions of performance and optimal UX get special attention here."
     }
   ],
   "what-i-do.takeover.realTimeInterfaces.title": [
@@ -470,7 +470,7 @@
   "what-i-do.takeover.refactoring.description": [
     {
       "type": 0,
-      "value": "I refactor systems toward modern requirements and principles of software development. Through monitoring, user feedback and innovation I gain an understanding of weak spots in current architecture and come up with a refactoring plan. Practical experience with such patterns as DDD, onion and clean architecture, event-driven development and CQRS helps me to achieve improvements measured by metrics, business results and end-user reviews."
+      "value": "I know the major architecture patterns (hexagonal, onion, clean, event-driven) and have learned by experience which objectives each fits best. I refactor a system toward the shape that serves it best, with the main focus on moving a monolith to microservices."
     }
   ],
   "what-i-do.takeover.refactoring.title": [
@@ -488,7 +488,7 @@
   "what-i-do.takeover.reliableSafeAffordableAi.description": [
     {
       "type": 0,
-      "value": "I keep AI features under control in production. I use strict data schemas, evaluations, monitoring, role and permission management to put agents on a short leash, guarding against prompt injection and jailbreaks, hallucinations and rogue behaviour, data leaks and token overconsumption."
+      "value": "I keep AI features under control in production. Evaluations, monitoring, role and permission management help me with that. Maintained data schemas guard results against prompt injections and jailbreaks, hallucinations, so-called rogue agents with excessive permissions, data leaks, poisoned data and token overconsumption."
     }
   ],
   "what-i-do.takeover.reliableSafeAffordableAi.title": [
@@ -500,7 +500,7 @@
   "what-i-do.takeover.restfulApis.description": [
     {
       "type": 0,
-      "value": "I design RESTful APIs from scratch. I build them, as well as maintain and extend existing ones. Resource modelling, versioning, validation, error handling and documentation are all done to industry standards, in any language and framework listed in my Skills."
+      "value": "I design and build RESTful APIs from scratch, and take over, maintain and extend existing ones: resource modelling, structuring, parametrisation, versioning and documentation. OpenAPI and Swagger provide industry-standard guidance and help with documentation plus fast testing. In agentic work, I rely on OpenAPI skills to drive the generated code to standards."
     }
   ],
   "what-i-do.takeover.restfulApis.title": [
@@ -512,7 +512,7 @@
   "what-i-do.takeover.securityByDesign.description": [
     {
       "type": 0,
-      "value": "I calculate with security from the very first line: authentication and authorisation, protection of personal data, input validation and secrets management, with the OWASP Top 10 checked before every release. Where data must stay private, I add cryptography: public-key authentication and end-to-end encryption."
+      "value": "I build security in from the very first line. Here it is not only about authentication and authorisation, but about wider system protection through data encryption, input validation, secrets management and shielding against known vectors of attack. An OWASP Top 10 check before every release, validation and verification gates on every commit. I am totally aware of how important security is in the era of AI-generated code."
     }
   ],
   "what-i-do.takeover.securityByDesign.title": [
@@ -524,7 +524,7 @@
   "what-i-do.takeover.serverSideApplications.description": [
     {
       "type": 0,
-      "value": "I build server-side applications of every kind, e.g. a Backend for Frontend, a small focused microservice, a module of a bigger system, a CMS, a data-processing layer, or a helper service."
+      "value": "I build server-side applications of every kind, e.g. a Backend for Frontend, a small focused microservice, a module of a bigger system, a Content Management System (CMS), a data-processing layer, or a helper service."
     }
   ],
   "what-i-do.takeover.serverSideApplications.title": [
@@ -548,7 +548,7 @@
   "what-i-do.takeover.technicalLeadership.description": [
     {
       "type": 0,
-      "value": "I lead a team's technical direction: application architecture and tooling, technical initiatives and the proposals behind them, coordination with stakeholders and business owners, development of specs and ADRs that drive a clear way forward for the whole team."
+      "value": "I lead a team's technical direction: application architecture and tooling, technical initiatives and the proposals behind them, coordination with stakeholders and business owners, specifications and ADRs that record each decision."
     }
   ],
   "what-i-do.takeover.technicalLeadership.title": [

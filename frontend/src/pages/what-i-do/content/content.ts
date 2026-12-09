@@ -30,7 +30,11 @@ export const WHAT_I_DO_CONTENT: TWhatIDoContent = {
   groups: TAKEOVER_GROUP_IDS.map(group),
   takeovers: [
     takeover("businessRequirements", TAKEOVER_GROUPS.systemDesign),
-    takeover("applicationModernisation", TAKEOVER_GROUPS.systemDesign),
+    takeover(
+      "applicationModernisation",
+      TAKEOVER_GROUPS.systemDesign,
+      "what-i-do.takeover.applicationModernisation.benefits",
+    ),
     takeover("refactoring", TAKEOVER_GROUPS.systemDesign),
     takeover("ideaToMvp", TAKEOVER_GROUPS.systemDesign),
     takeover("technicalLeadership", TAKEOVER_GROUPS.systemDesign),
@@ -70,11 +74,7 @@ export const WHAT_I_DO_CONTENT: TWhatIDoContent = {
     takeover("serverSideApplications", TAKEOVER_GROUPS.backend),
     takeover("restfulApis", TAKEOVER_GROUPS.backend),
     takeover("graphqlApis", TAKEOVER_GROUPS.backend),
-    takeover(
-      "databaseOptimisation",
-      TAKEOVER_GROUPS.backend,
-      "what-i-do.takeover.databaseOptimisation.benefits",
-    ),
+    takeover("databaseOptimisation", TAKEOVER_GROUPS.backend),
     takeover("p2pAndRealTime", TAKEOVER_GROUPS.backend),
     takeover("securityByDesign", TAKEOVER_GROUPS.backend),
     takeover(
