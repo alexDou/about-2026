@@ -50,7 +50,6 @@ describe("AboutPage", () => {
       "Full-Stack Web Developer",
       "Marketing Management and Financial Analysis",
       "Technologies",
-      "Science",
       "History and travel",
       "Sport",
       "Art",

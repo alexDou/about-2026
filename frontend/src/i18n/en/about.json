@@ -206,52 +206,40 @@
   "about.hobby.1.text": [
     {
       "type": 0,
-      "value": "These days mostly AI; however, I keep experimenting with fresh tools, libraries and projects, like Octane and Oxc on this very site."
+      "value": "These days mostly AI; however, I keep experimenting with fresh tools, libraries and projects, like Octane on this very site."
     }
   ],
   "about.hobby.2.name": [
     {
       "type": 0,
-      "value": "Science"
+      "value": "History and travel"
     }
   ],
   "about.hobby.2.text": [
     {
       "type": 0,
-      "value": "Physics and research on health and ecology."
+      "value": "I visit places and learn from cultural exchange. Sometimes the neighbourhood next door is as interesting as a famous place in another country."
     }
   ],
   "about.hobby.3.name": [
     {
       "type": 0,
-      "value": "History and travel"
+      "value": "Sport"
     }
   ],
   "about.hobby.3.text": [
     {
       "type": 0,
-      "value": "I like knowing how things were in the past, so I visit places and learn from cultural exchange. Sometimes the neighbourhood next door is as interesting as a famous place in another country."
+      "value": "I ran a half-marathon in 2025 and work out in the gym regularly."
     }
   ],
   "about.hobby.4.name": [
     {
       "type": 0,
-      "value": "Sport"
-    }
-  ],
-  "about.hobby.4.text": [
-    {
-      "type": 0,
-      "value": "I ran a half-marathon in 2025 and work out in the gym regularly."
-    }
-  ],
-  "about.hobby.5.name": [
-    {
-      "type": 0,
       "value": "Art"
     }
   ],
-  "about.hobby.5.text": [
+  "about.hobby.4.text": [
     {
       "type": 0,
       "value": "Inspiring work of every kind: music, painting, installations, street art, social media."

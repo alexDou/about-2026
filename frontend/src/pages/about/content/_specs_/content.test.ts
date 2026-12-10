@@ -135,14 +135,24 @@ describe("About content", () => {
     expect(freelance && en(freelance.technologies)).not.toContain("PHP 7");
   });
 
-  it("lists the five Hobbies in order", () => {
+  it("lists the four Hobbies in order", () => {
     expect(ABOUT_CONTENT.hobbies.map((hobby) => en(hobby.name))).toEqual([
       "Technologies",
-      "Science",
       "History and travel",
       "Sport",
       "Art",
     ]);
+  });
+
+  it("names Octane as the fresh tool on this site, not Oxc", () => {
+    const technologies = ABOUT_CONTENT.hobbies[0];
+    expect(technologies && en(technologies.text)).toContain("Octane");
+    expect(technologies && en(technologies.text)).not.toContain("Oxc");
+  });
+
+  it("opens History and travel with the visits", () => {
+    const history = ABOUT_CONTENT.hobbies[1];
+    expect(history && en(history.text)).toMatch(/^I visit places/);
   });
 
   it("greets with the name, then the Headline as its own sentence", () => {
