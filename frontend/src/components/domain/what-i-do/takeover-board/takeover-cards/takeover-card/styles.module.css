@@ -110,7 +110,7 @@
 .takeover-card--rnd .takeover-card__front {
   background-image:
     linear-gradient(var(--takeover-card-veil), var(--takeover-card-veil)),
-    url("./media/rnd-teamwork.png");
+    url("./media/rnd-teamwork.svg");
 }
 
 /* Closing waits for the shrink before it turns. */

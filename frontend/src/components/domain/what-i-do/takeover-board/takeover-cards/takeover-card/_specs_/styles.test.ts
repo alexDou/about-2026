@@ -170,7 +170,7 @@ describe("TakeoverCard stylesheet", () => {
       frontend: { file: "frontend.svg", strength: 0.14 },
       backend: { file: "backend.svg", strength: 0.07 },
       "cloud-devops": { file: "cloud-devops.svg", strength: 0.07 },
-      rnd: { file: "rnd-teamwork.png", strength: 0.14 },
+      rnd: { file: "rnd-teamwork.svg", strength: 0.14 },
     } as const;
 
     it("has a picture for each group", () => {
