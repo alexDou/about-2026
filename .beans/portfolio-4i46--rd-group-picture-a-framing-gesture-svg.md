@@ -1,7 +1,7 @@
 ---
 # portfolio-4i46
 title: 'R&D group picture: a framing-gesture SVG'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-10T07:42:02Z
@@ -27,3 +27,9 @@ Replace the R&D & teamwork group's picture on the Takeover card front with an SV
 - [x] units.md updated
 - [x] Owner approves the look on the running site
 - [x] scripts/verify.sh GREEN
+
+## Summary of Changes
+
+- takeover-card/media/rnd-teamwork.svg: two white L-shaped brackets outlining a rectangle, ends meeting with a small gap at the top-right and bottom-left corners, ruler ticks along the inner edges (every fifth longer), no numbers. Replaces rnd-teamwork.png.
+- styles.module.css: the rnd front uses the SVG; strength stays 0.14. styles.test.ts expects the SVG.
+- units.md (Unit 5): the R&D picture is rnd-teamwork.svg; the PNG exception is gone.
