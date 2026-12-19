@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-10T09:44:06Z
+updated_at: 2026-12-19T07:49:29Z
 parent: portfolio-4ur0
 ---
 
@@ -23,7 +23,9 @@ Open: how it runs and where answers land.
 ## Checklist
 
 - [x] Page list: which knowledge-base pages the Agent gets, approved by the Owner
-- [ ] Gap list: Takeovers, Skills, Roles, Hobbies and interests checked against the approved pages
+- [x] Gap list: Takeovers, Skills, Roles, Hobbies and interests checked against the approved pages
+- [x] Where gap answers land, decided with the Owner
+- [ ] Gaps filled: short interview on the gap list only
 - [ ] Spec `docs_src/specs/units.md#unit-6-interview` rewritten to the decisions above
 
 
@@ -36,3 +38,21 @@ Not synced:
 - `wiki/concepts/hermes-environment.md` (VPS operations, trading tools).
 - Raw sources and intake (`wiki/raw/`, `articles/`, `videos/`). Their content reaches the Agent through the distilled pages.
 - Vault meta and tooling (`VAULT.md`, `SCHEMA.md`, `wiki/SCHEMA.md`, `wiki/index.md`, `concepts/index.md`, `wiki/log.md`, `scripts/`).
+
+
+## Gap list
+
+The Agent's Knowledge has two sources: the site content (Takeovers, Skills, Roles, Bio, credo, Education, Hobbies) and the knowledge base. Both checked; the gaps fall in five areas:
+
+- (A) approach and vision across topics;
+- (B) the past work behind each Takeover;
+- (C) Roles beyond the site;
+- (D) the reasons and own projects behind the Skills;
+- (E) Hobbies and interests.
+
+The knowledge base holds no first-person content. Where one of its pages states a stance (spec-driven planning with agents, monolith-first, deterministic checks over steering), the Agent needs the Owner's own stance before using it.
+
+
+## Covers
+
+The gaps are covers: topics of the Owner's approach, each answered once by the Owner. The Agent offers a fitting cover after a brief answer (policy recorded in portfolio-h69y). The covers live in the knowledge base's `experiences/` folder, added to the synced folders.
