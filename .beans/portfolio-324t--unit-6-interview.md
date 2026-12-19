@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-19T07:49:29Z
+updated_at: 2026-12-19T11:46:01Z
 parent: portfolio-4ur0
 ---
 
@@ -56,3 +56,11 @@ The knowledge base holds no first-person content. Where one of its pages states 
 ## Covers
 
 The gaps are covers: topics of the Owner's approach, each answered once by the Owner. The Agent offers a fitting cover after a brief answer (policy recorded in portfolio-h69y). The covers live in the knowledge base's `experiences/` folder, added to the synced folders.
+
+
+## Progress
+
+- Covers 1–6 are in the knowledge base (`experiences/`), approved by the Owner: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts.
+- Covers 7–15 remain (frontend at scale, quality and safety in production, AI inside products, picking up new technologies, working in a team, from business need to product, my path, life outside work, health and nutrition).
+- Writing rule for covers: keep to the Owner's line, written as professional prose, checked with the humanizer skill. Where the Owner's practice is established best practice, the page stays short and says so.
+- The knowledge base has a `covers` domain for `experiences/` (its `VAULT.md` and linter).
