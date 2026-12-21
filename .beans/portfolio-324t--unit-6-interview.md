@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-21T12:59:43Z
+updated_at: 2026-12-21T14:00:15Z
 parent: portfolio-4ur0
 ---
 
@@ -25,7 +25,7 @@ Open: how it runs and where answers land.
 - [x] Page list: which knowledge-base pages the Agent gets, approved by the Owner
 - [x] Gap list: Takeovers, Skills, Roles, Hobbies and interests checked against the approved pages
 - [x] Where gap answers land, decided with the Owner
-- [ ] Gaps filled: short interview on the gap list only
+- [x] Gaps filled: short interview on the gap list only
 - [ ] Spec `docs_src/specs/units.md#unit-6-interview` rewritten to the decisions above
 
 
@@ -60,7 +60,7 @@ The gaps are covers: topics of the Owner's approach, each answered once by the O
 
 ## Progress
 
-- Covers 1–10 are in the knowledge base (`experiences/`), approved by the Owner: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts, frontend at scale, quality and safety in production, AI inside products, picking up new technologies.
-- Covers 11–15 remain (working in a team, from business need to product, my path, life outside work, health and nutrition).
+- All 15 covers are in the knowledge base (`experiences/`), approved by the Owner: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts, frontend at scale, quality and safety in production, AI inside products, picking up new technologies, working in a team, from business need to product, my path, life outside work, health and nutrition.
+- Enough for the beta. Places, art and music, languages and the Agent's limits on health are left out for now. MVP questions lead to the prototypes in "picking up new technologies".
 - Writing rule for covers: keep to the Owner's line, written as professional prose, checked with the humanizer skill. Sentences start from the technology or the problem; "I" only where avoiding it would cripple the phrase. Where the Owner's practice is established best practice, the page stays short and says so.
 - The knowledge base has a `covers` domain for `experiences/` (its `VAULT.md` and linter).
