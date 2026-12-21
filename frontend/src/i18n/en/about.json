@@ -432,7 +432,7 @@
   "about.role.1.technologies": [
     {
       "type": 0,
-      "value": "TypeScript, React, Next.js, Node.js, GraphQL, MySQL, Redis, Jest/RTL, Cypress, Playwright, Micro-/Hyper-frontends, Docker, CI/CD, Ant Design, Prometheus, New Relic"
+      "value": "TypeScript, React, Next.js, Node.js, GraphQL, MySQL, Redis, Jest/RTL, Cypress, Playwright, Micro-frontends, Docker, CI/CD, Ant Design, Prometheus, New Relic"
     }
   ],
   "about.role.1.title": [

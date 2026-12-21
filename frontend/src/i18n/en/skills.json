@@ -240,7 +240,7 @@
   "skills.skill.agentCreation.overview": [
     {
       "type": 0,
-      "value": "I'm building agents with them in my own projects; the CCAR-F and CCAR-P certifications are in the works."
+      "value": "I build agents with both: ADK runs the Agent on this site, and my Bedrock work isn't public. The CCAR-F and CCAR-P certifications are in the works."
     }
   ],
   "skills.skill.agile.name": [
@@ -648,7 +648,7 @@
   "skills.skill.langgraph.overview": [
     {
       "type": 0,
-      "value": "I experiment with it in my own projects."
+      "value": "I know my way around it; that knowledge is rather theoretical."
     }
   ],
   "skills.skill.linux.name": [
