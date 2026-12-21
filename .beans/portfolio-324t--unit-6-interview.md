@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-19T11:46:01Z
+updated_at: 2026-12-21T12:59:43Z
 parent: portfolio-4ur0
 ---
 
@@ -60,7 +60,7 @@ The gaps are covers: topics of the Owner's approach, each answered once by the O
 
 ## Progress
 
-- Covers 1–6 are in the knowledge base (`experiences/`), approved by the Owner: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts.
-- Covers 7–15 remain (frontend at scale, quality and safety in production, AI inside products, picking up new technologies, working in a team, from business need to product, my path, life outside work, health and nutrition).
-- Writing rule for covers: keep to the Owner's line, written as professional prose, checked with the humanizer skill. Where the Owner's practice is established best practice, the page stays short and says so.
+- Covers 1–10 are in the knowledge base (`experiences/`), approved by the Owner: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts, frontend at scale, quality and safety in production, AI inside products, picking up new technologies.
+- Covers 11–15 remain (working in a team, from business need to product, my path, life outside work, health and nutrition).
+- Writing rule for covers: keep to the Owner's line, written as professional prose, checked with the humanizer skill. Sentences start from the technology or the problem; "I" only where avoiding it would cripple the phrase. Where the Owner's practice is established best practice, the page stays short and says so.
 - The knowledge base has a `covers` domain for `experiences/` (its `VAULT.md` and linter).
