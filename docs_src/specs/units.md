@@ -342,9 +342,17 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 
 ## Unit 6: Interview
 
-**Objective**: build the Agent's Knowledge through a long, thorough, picky text Interview of the Owner, run by Claude Opus 5.5. It covers all the Takeovers, the Skills, experience, hobbies: everything (for example: what the Python GIL does, how the Node.js event loop works, which database for write-heavy loads and why, how to start a corporate-scale app from scratch, agentic development).
+**Objective**: build the Agent's Knowledge. Beside the Panel content, its source is the Vault: the Owner's Obsidian notes, a private GitHub repository the Owner keeps adding to. A short Interview covers only what the Vault leaves out.
 
-**Open**: everything about how it runs and where the answers go. Design in this unit.
+**Decided**:
+- Scope: work and personal topics (Hobbies, interests, health and nutrition), not tech only. Trading is out entirely.
+- Pages: every page in the Vault's distilled folders, `concepts/` and `wiki/{concepts,entities,recipes,comparisons,queries}/`, plus the Covers in `experiences/`. Left out: `wiki/concepts/hermes-environment.md` (VPS operations, trading tools); raw sources and intake (`wiki/raw/`, `articles/`, `videos/`), whose content reaches the Agent through the distilled pages; Vault meta and tooling (`VAULT.md`, `SCHEMA.md`, `wiki/SCHEMA.md`, `wiki/index.md`, `concepts/index.md`, `wiki/log.md`, `scripts/`).
+- Delivery: a sync step copies those pages into the Agent's own storage whenever the Vault changes. The Worker holds no credentials to the Vault. How the Agent stores and reads them is Unit 7's.
+- Gaps: only the Owner's approach, vision, past work and how they would do things. Documentation-grade and general tech knowledge (the Python GIL, the Node.js event loop) needs no Knowledge, so it is no gap.
+- Covers: the Interview's answers. A Cover is one topic of the Owner's approach, answered once by the Owner: a short first-person page in the Vault's `experiences/` (its `covers` domain), approved by the Owner. Where the Owner's practice is established best practice, the page stays short and says so. Fifteen Covers: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts, frontend at scale, quality and safety in production, AI inside products, picking up new technologies, working in a team, from business need to product, my path, life outside work, health and nutrition. Left for after the beta: places, art and music, languages, and how far the Agent goes on health.
+- How the Agent uses the Covers (a brief answer, then a fitting Cover) and what it may take from the site (facts such as education and work history, never achievements or commercial results) belong to Unit 7's answer policy (portfolio-h69y).
+
+**Open**: nothing.
 
 ## Unit 7: Chat
 

@@ -1,11 +1,11 @@
 ---
 # portfolio-324t
 title: 'Unit 6: Interview'
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-21T14:00:15Z
+updated_at: 2026-12-21T15:30:52Z
 parent: portfolio-4ur0
 ---
 
@@ -26,7 +26,7 @@ Open: how it runs and where answers land.
 - [x] Gap list: Takeovers, Skills, Roles, Hobbies and interests checked against the approved pages
 - [x] Where gap answers land, decided with the Owner
 - [x] Gaps filled: short interview on the gap list only
-- [ ] Spec `docs_src/specs/units.md#unit-6-interview` rewritten to the decisions above
+- [x] Spec `docs_src/specs/units.md#unit-6-interview` rewritten to the decisions above
 
 
 ## Page list (approved)
@@ -64,3 +64,9 @@ The gaps are covers: topics of the Owner's approach, each answered once by the O
 - Enough for the beta. Places, art and music, languages and the Agent's limits on health are left out for now. MVP questions lead to the prototypes in "picking up new technologies".
 - Writing rule for covers: keep to the Owner's line, written as professional prose, checked with the humanizer skill. Sentences start from the technology or the problem; "I" only where avoiding it would cripple the phrase. Where the Owner's practice is established best practice, the page stays short and says so.
 - The knowledge base has a `covers` domain for `experiences/` (its `VAULT.md` and linter).
+
+## Summary of Changes
+
+- The Vault replaces the long Interview as the main source of the Knowledge; a short Interview filled the gaps.
+- 15 Covers in the Vault's `experiences/`, approved by the Owner.
+- Spec `docs_src/specs/units.md#unit-6-interview` rewritten to the decisions: scope, page list, sync delivery, what counts as a gap, the Covers; answer policy left to Unit 7 (portfolio-h69y).
