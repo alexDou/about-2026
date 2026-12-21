@@ -118,7 +118,7 @@ The AI counterpart a Visitor talks to in the Chat with me Panel, answering about
 _Avoid_: bot, assistant, avatar
 
 **Knowledge**:
-Everything the Agent knows about the Owner: Panel content, Vault notes and Interview answers.
+Everything the Agent knows about the Owner: Panel content and the Vault, its Covers included.
 _Avoid_: training data, knowledge base, memory
 
 **Memory**:
@@ -126,9 +126,16 @@ What the Agent retains about a Visitor across conversations, including those con
 _Avoid_: history, context, Knowledge
 
 **Vault**:
-The Owner's Obsidian notes on technical knowledge: approaches, books, videos.
-_Avoid_: notes, wiki
+The Owner's Obsidian notes the Agent learns from: technical knowledge, approaches, books, videos,
+health and nutrition, and the Covers.
+_Avoid_: notes, wiki, knowledge base
 
 **Interview**:
-A long text Q&A in which an AI interviewer questions the Owner to build the Knowledge.
+A short text Q&A on what the Vault leaves out: the Owner's approach, vision and past work.
+Its answers are the Covers.
 _Avoid_: questionnaire, Q&A session
+
+**Cover**:
+One topic of the Owner's approach, answered once by the Owner in the first person and kept in
+the Vault. The Agent offers a fitting Cover after a brief answer.
+_Avoid_: experience, essay, FAQ

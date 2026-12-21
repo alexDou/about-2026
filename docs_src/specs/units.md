@@ -356,7 +356,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 
 ## Unit 7: Chat
 
-**Objective**: the Chat with me Panel: an Agent that answers Visitors about the Owner from its Knowledge (Panel content, Vault, Interview answers) and keeps a Memory of Visitors and their conversations. The browser talks only to the backend (`/api/chat`, the Worker of ADR 0006); the Worker talks to the Agent, built with Google ADK and run on Cloud Run's free tier (ADK for the experience of it, plus its guardrails, governance and token management). The Worker → Cloud Run lock is designed here.
+**Objective**: the Chat with me Panel: an Agent that answers Visitors about the Owner from its Knowledge (Panel content and the Vault, its Covers included) and keeps a Memory of Visitors and their conversations. The browser talks only to the backend (`/api/chat`, the Worker of ADR 0006); the Worker talks to the Agent, built with Google ADK and run on Cloud Run's free tier (ADK for the experience of it, plus its guardrails, governance and token management). The Worker → Cloud Run lock is designed here.
 
 **Design**: the chat sits on a `#d1dcd9` surface, because palette text reaches only about 3:1 on the Panel's `#4c839f` (Unit 1). While the backend is down, Unit 1's offline note takes the chat's place.
 
