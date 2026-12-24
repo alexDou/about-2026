@@ -28,3 +28,40 @@ export const CONTACT_OUTCOME = {
   invalidFields: "invalidFields",
   failed: "failed",
 } as const;
+
+// Values of the Chat contract, mirrored by `backend/src/app/chat/models.py`.
+
+/** The most characters a Visitor's message may hold, in code points. */
+export const CHAT_MESSAGE_MAX_LENGTH = 1000;
+
+/** The most messages a Visitor can send in one Conversation. */
+export const CONVERSATION_MAX_MESSAGES = 20;
+
+/** The most characters a signed state may hold. */
+export const CHAT_STATE_MAX_LENGTH = 400_000;
+
+/** Where Chat's human check fetches its challenge: `GET`, answered with a `TChallengeResponse`. */
+export const CHAT_CHALLENGE_URL = "/api/chat/challenge";
+
+/** What `POST /api/chat` answers. `refused`: a failed human check, or a changed or expired state. */
+export const CHAT_STATUS = {
+  stream: 200,
+  refused: 400,
+  invalidMessage: 422,
+  limitReached: 429,
+  unavailable: 503,
+} as const;
+
+/** The events of an answer's stream. */
+export const CHAT_EVENT = {
+  delta: "delta",
+  withdrawn: "withdrawn",
+  done: "done",
+  error: "error",
+} as const;
+
+/** How the Conversation stands after an answer. */
+export const CONVERSATION_STATUS = { open: "open", closed: "closed", full: "full" } as const;
+
+/** Whose limit a `429` reports. */
+export const CHAT_LIMIT = { visitor: "visitor", site: "site" } as const;

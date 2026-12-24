@@ -18,12 +18,14 @@ In development the Worker reads its secrets from `backend/.env` (git-ignored); d
 | `MAIL_FROM` | Sender address of Contact request emails, on the Owner's domain | The Owner's domain on Cloudflare (Unit 8) |
 | `MAIL_TO` | The Owner's mailbox, verified as an Email Routing destination | The Owner |
 | `ALTCHA_HMAC_KEY` | Secret that signs and checks the human-check challenges | Generate it yourself: `openssl rand -hex 32` |
+| `CHAT_STATE_HMAC_KEY` | Secret that checks the signed state of a Conversation; the same value in `agent/.env` | Generate it yourself: `openssl rand -hex 32` |
 
 ```sh
 # backend/.env
 MAIL_FROM=...
 MAIL_TO=...
 ALTCHA_HMAC_KEY=...
+CHAT_STATE_HMAC_KEY=...
 ```
 
 Email goes out through the Worker's `send_email` binding, which needs no password. The Gmail SMTP settings (`GOOGLE_APP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`) are retired.

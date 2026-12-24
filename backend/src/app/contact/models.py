@@ -16,9 +16,10 @@ from typing import Annotated, Final, Literal, NamedTuple
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
 from pydantic.alias_generators import to_camel
-from pydantic_core import ErrorDetails, PydanticCustomError
+from pydantic_core import ErrorDetails
 
 from app.http import ErrorResponse
+from app.text import refuse_null, trim
 
 
 class ContactStatus(IntEnum):
@@ -43,13 +44,6 @@ WEBSITE_MAX_LENGTH: Final = CONTACT_LIMITS["contact"]
 # rest of Unicode category Cc goes (`\p{Cc}` in the browser).
 _LINE_BREAKS = re.compile(r"\r\n|[\t\n\x0b\x0c\r\x85\u2028\u2029]")
 _CONTROL_CHARACTERS = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-_TRIMMED = "".join(
-    map(
-        chr,
-        [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0xA0, 0x1680, *range(0x2000, 0x200B)]
-        + [0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF],
-    )
-)
 
 
 def _clean(value: object) -> object:
@@ -57,15 +51,13 @@ def _clean(value: object) -> object:
     the type check."""
     if not isinstance(value, str):
         return value
-    return _CONTROL_CHARACTERS.sub("", _LINE_BREAKS.sub(" ", value)).strip(_TRIMMED)
+    return trim(_CONTROL_CHARACTERS.sub("", _LINE_BREAKS.sub(" ", value)))
 
 
 def _clean_optional(value: object) -> object:
     """As `_clean`, and an empty result counts as not given. An explicit null is refused, as zod's
     `.optional()` refuses it: an optional field is left out, never sent as null."""
-    if value is None:
-        raise PydanticCustomError("string_type", "Input should be a valid string")
-    cleaned = _clean(value)
+    cleaned = _clean(refuse_null(value))
     return None if cleaned == "" else cleaned
 
 

@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { chatEventSchema, chatLimitResponseSchema, chatRequestSchema } from "./chat-schema";
 import type { CONTACT_FIELD_ERROR, CONTACT_OUTCOME, CONTACT_STATUS } from "./config";
 import type { contactRequestSchema } from "./contact-schema";
 
@@ -41,8 +42,17 @@ export type TChallengeParameters = {
   keySignature?: string;
 };
 
-/** `GET /api/contact/challenge`: an ALTCHA v2 challenge signed with the backend's key. */
+/** `GET /api/contact/challenge` and `GET /api/chat/challenge`: an ALTCHA v2 challenge signed with the backend's key. */
 export type TChallengeResponse = {
   parameters: TChallengeParameters;
   signature: string;
 };
+
+/** A cleaned `POST /api/chat`: `altcha` with a Conversation's first message, then `state`. */
+export type TChatRequest = z.output<typeof chatRequestSchema>;
+
+/** One event of an answer's stream. */
+export type TChatEvent = z.output<typeof chatEventSchema>;
+
+/** A `429` of `POST /api/chat`. */
+export type TChatLimitResponse = z.output<typeof chatLimitResponseSchema>;

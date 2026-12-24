@@ -1,7 +1,7 @@
 ---
-paths: ["backend/src/**/*.py", "frontend/src/services/**/*.ts"]
+paths: ["backend/src/**/*.py", "frontend/src/services/**/*.ts", "agent/src/app/chat/**/*.py"]
 ---
-# API Contract: frontend ↔ backend
+# API Contract: frontend ↔ backend ↔ agent
 
 There is no codegen. Each side owns its own types, and they must match exactly. The contract is the source of truth (Stage 0 of every unit).
 
@@ -9,6 +9,7 @@ There is no codegen. Each side owns its own types, and they must match exactly. 
 
 - Backend: Pydantic models next to the handler that serves them (`backend/src/app/...`).
 - Frontend: the matching `type` in the service chunk that calls the endpoint (`frontend/src/services/<area>/types.ts`).
+- Agent: `agent/src/app/chat/models.py` and `state.py` mirror the Worker's `backend/src/app/chat/`. The signed state is checked on both sides against one test vector made with `openssl`; never regenerate it with our own code.
 
 ## Invariants
 

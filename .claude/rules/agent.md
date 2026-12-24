@@ -16,6 +16,8 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 - `src/app/agent.py`: `create_agent(model)`, the model's name and the instruction.
 - ADK's own server (`adk api_server`, `get_fast_api_app`) is not used: it exposes sessions and the development UI.
 - No FastAPI in our code, as in `backend/`. It is installed only because `google-adk` requires it. Pydantic checks the request body.
+- `src/app/chat/`: the contract with the Worker (`models.py`) and the signed state (`state.py`).
+- `src/app/knowledge/`: the Knowledge file. `schema.py` holds its tables and versions, `validator.py` the check that the sync and the Agent both run. Raise `FORMAT_VERSION` with every change to the tables.
 
 ## Behaviour
 
@@ -24,4 +26,4 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 
 ## Tests
 
-- They go through HTTP (`TestClient(create_app(model))`) with a `BaseLlm` subclass in place of Gemini. No test needs a key, calls Google or spends credit.
+- The Agent is tested through HTTP (`TestClient(create_app(model))`) with a `BaseLlm` subclass in place of Gemini; contracts are tested on their own functions. No test needs a key, calls Google or spends credit.

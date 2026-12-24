@@ -18,7 +18,7 @@ The API is a Python Worker (Pyodide) with no web framework (ADR 0006). FastAPI, 
 ## Layout
 
 - `src/entry.py`: the Worker's entry and the **only** module that imports the Workers runtime (`workers`, `js`). It turns the runtime request into an `ApiRequest`, calls `dispatch()` and turns the `ApiResponse` back. Keep it thin; it is not unit-tested.
-- `src/app/`: plain Python. `http.py` (the `ApiRequest` / `ApiResponse` values, `json_response`, `error_response`), `routes.py` (the route table), one module or package per feature area (`health.py`, `contact/`).
+- `src/app/`: plain Python. `http.py` (the `ApiRequest` / `ApiResponse` values, `json_response`, `error_response`), `text.py` (text rules every request field shares), `routes.py` (the route table), one module or package per feature area (`health.py`, `contact/`).
 - Tests in `backend/tests/` mirror `src/app/` (`app/routes.py` → `tests/test_routes.py`).
 
 ## API shape

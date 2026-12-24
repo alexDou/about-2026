@@ -11,16 +11,15 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from app.agent import MODEL, create_agent
+from app.chat.models import AgentRequest
 
 # ADK files every session under a user; the Agent knows no Visitor's identity.
 USER_ID = "visitor"
 
 
-class ChatRequest(BaseModel):
-    message: str
-
-
 class ChatResponse(BaseModel):
+    """Until Unit 7.4 answers with the contract's events and reads the state."""
+
     text: str
 
 
@@ -52,7 +51,7 @@ def create_app(model: str | BaseLlm = MODEL) -> Starlette:
 
     async def chat(request: Request) -> JSONResponse:
         try:
-            body = ChatRequest.model_validate_json(await request.body())
+            body = AgentRequest.model_validate_json(await request.body())
         except ValidationError:
             return error_response(422, "Invalid request")
         text = await answer(runner, body.message)
