@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-14T11:26:48Z
-updated_at: 2026-11-14T11:30:58Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 ## What to build

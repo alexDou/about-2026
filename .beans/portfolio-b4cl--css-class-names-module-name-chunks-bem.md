@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-11T05:35:52Z
-updated_at: 2026-11-11T10:55:47Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 Owner's rule for CSS class names, added to the frontend rules and applied to every CSS Module in the app.

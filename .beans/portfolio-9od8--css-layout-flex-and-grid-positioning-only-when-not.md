@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-11T06:21:05Z
-updated_at: 2026-11-11T10:55:47Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 Owner's layout rule, added to the frontend rules and applied to every stylesheet in the app.

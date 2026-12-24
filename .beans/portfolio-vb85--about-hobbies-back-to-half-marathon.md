@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-21T14:21:54Z
-updated_at: 2026-12-21T14:21:54Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 The Owner keeps "half-marathon" on the site after all (reverts portfolio-mpmk).

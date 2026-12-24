@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-06T20:26:07Z
-updated_at: 2026-11-06T20:27:36Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-4ur0
 ---
 
 Persist the objectives, interaction design, domain vocabulary and unit roadmap settled in the grill-with-docs session of 2026-11-06, so every later unit starts from them. Docs and tracker only, no code.

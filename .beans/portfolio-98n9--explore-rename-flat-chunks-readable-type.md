@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-15T08:36:55Z
-updated_at: 2026-11-15T10:43:20Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 Follow-up to the Owner's About and font edits (2026-11-15): review fixes, the Board renamed to Explore everywhere, a flatter chunk layout, and readable type on phones.

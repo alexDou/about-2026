@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-24T13:31:25Z
-updated_at: 2026-11-24T13:47:21Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-fg5a
 ---
 
 Conversations with the Owner (questionnaires, grilling rounds, answers, quoted words) stay local. The repo and GitHub carry results only. Remove the conversations from the current tree and from the whole git history on GitHub, keep them reachable locally, and stop them from being pushed again.

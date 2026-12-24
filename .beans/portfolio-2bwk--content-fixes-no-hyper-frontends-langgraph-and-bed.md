@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-21T12:29:43Z
-updated_at: 2026-12-21T12:57:32Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 Bring site text in line with what the Owner can show.

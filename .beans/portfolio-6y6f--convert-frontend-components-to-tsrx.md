@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-06T16:00:36Z
-updated_at: 2026-11-06T16:00:36Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 Move Octane components from .tsx to .tsrx to get @if/@for/@switch blocks and Strong mode, keeping tsrs and Oxc tools.

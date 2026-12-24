@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-21T13:59:17Z
-updated_at: 2026-12-21T13:59:17Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-vqi0
 ---
 
 The Owner ran 20 km, not a half-marathon (21.1 km).

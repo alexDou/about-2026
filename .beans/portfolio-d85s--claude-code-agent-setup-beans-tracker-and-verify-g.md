@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-06T16:00:36Z
-updated_at: 2026-11-06T16:00:36Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-fg5a
 ---
 
 Port the agent workflow (rules, skills, subagent, hooks, end-of-task gate) into this project as a Claude-only setup, adapted to Octane/FastAPI, with beans as the single source of tasks.

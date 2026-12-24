@@ -5,7 +5,8 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-21T15:35:27Z
-updated_at: 2026-12-21T15:35:39Z
+updated_at: 2026-12-24T12:37:00Z
+parent: portfolio-324t
 ---
 
 CONTEXT.md still describes the old Unit 6 plan: the Vault as technical notes only, the Interview as a long AI-run Q&A, no Cover.
