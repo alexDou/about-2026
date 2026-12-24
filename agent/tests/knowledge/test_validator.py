@@ -10,52 +10,12 @@ import sqlite_vec
 
 from app.knowledge.schema import create_knowledge, open_knowledge, page_hash
 from app.knowledge.validator import KnowledgeError, validate_knowledge
-
-VECTOR = sqlite_vec.serialize_float32([1.0] + [0.0] * 767)
-
-
-def fill(db: sqlite3.Connection) -> None:
-    """Two pages, the first in two chunks."""
-    db.execute(
-        "INSERT INTO metadata (format_version, vault_commit, embedding_model, "
-        "embedding_dimensions, chunking_version, built_at) "
-        "VALUES (1, '4f66999', 'gemini-embedding-2', 768, 1, '2026-12-24T12:00:00+00:00')"
-    )
-    pages = [
-        ("covers/kafka", "Kafka", "First part. Second part.", "https://kafka.apache.org"),
-        ("site/about", "About", "Alex speaks German.", None),
-    ]
-    for page_id, title, text, source in pages:
-        db.execute(
-            "INSERT INTO pages (id, title, text, source, updated, language, content_hash) "
-            "VALUES (?, ?, ?, ?, '2026-12-01', 'en', ?)",
-            (page_id, title, text, source, page_hash(title, text)),
-        )
-    db.execute("INSERT INTO page_tags (page_id, tag) VALUES ('covers/kafka', 'messaging')")
-    db.execute("INSERT INTO related_pages VALUES ('covers/kafka', 'site/about')")
-    chunks = [
-        (1, "covers/kafka", 0, "Kafka", "First part."),
-        (2, "covers/kafka", 1, "Kafka", "Second part."),
-        (3, "site/about", 0, "About", "Alex speaks German."),
-    ]
-    for chunk_id, page_id, position, title, text in chunks:
-        db.execute(
-            "INSERT INTO chunks (id, page_id, position, text) VALUES (?, ?, ?, ?)",
-            (chunk_id, page_id, position, text),
-        )
-        db.execute(
-            "INSERT INTO chunks_fts (rowid, title, text) VALUES (?, ?, ?)", (chunk_id, title, text)
-        )
-        db.execute("INSERT INTO chunk_vectors VALUES (?, ?)", (chunk_id, VECTOR))
-    db.execute("INSERT INTO core (position, title, text) VALUES (0, 'Languages', 'German.')")
+from tests.knowledge.knowledge_file import VECTOR, fill, write_knowledge
 
 
 @pytest.fixture
 def path(tmp_path: Path) -> Path:
-    path = tmp_path / "know ledge#1.sqlite"
-    with closing(create_knowledge(path)) as db, db:
-        fill(db)
-    return path
+    return write_knowledge(tmp_path / "know ledge#1.sqlite")
 
 
 def change(path: Path, *statements: str) -> None:

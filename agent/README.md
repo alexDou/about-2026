@@ -16,6 +16,16 @@ curl localhost:8788/chat -H 'content-type: application/json' -d '{"message": "He
 
 The Agent starts without a key, but answering needs one, and every answer costs credit.
 
+## Knowledge sync
+
+Builds the Knowledge file from a checkout of the Vault and the frontend's message files, validates it and publishes it to `agent/.knowledge/` (git-ignored; the bucket in Unit 8).
+
+```sh
+uv run --env-file .env python src/sync_knowledge.py --vault <path to the Vault>
+```
+
+It needs `GEMINI_API_KEY`, `MODEL_ARMOR_PROMPT_TEMPLATE` and a Google sign-in for Model Armor (`gcloud auth application-default login`). New and changed pages are sent to Model Armor and Gemini, which costs a little credit; unchanged ones are not. The Vault's pages must be committed. A run that changes nothing publishes nothing. A failed run names the page or the problem and leaves the live file as it was.
+
 ## Environment
 
 In development the secrets and names are in `agent/.env` (git-ignored). Never commit values.

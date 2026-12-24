@@ -370,7 +370,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - *No evidence* (a question about Alex that nothing covers): the Agent says it doesn't know and points to Contact. It never makes up a fact about Alex.
   - A fitting Cover is worked into the answer in varied words, with a quoted line where it helps. There is no button and no fixed phrase.
   - Questions that need a project's context to judge ("React or Svelte?") get no verdict: the Agent suggests exploring it together with Alex and points to Contact.
-  - Facts from the site (education, work history) may be used; achievements and commercial results are never quoted.
+  - Facts from the site (education, work history) may be used; achievements and commercial results are never quoted, so the sync leaves them out of the whole Knowledge file: the highlights of the Roles labelled as results, outcomes or achievements (one with a money amount, a percentage or millions but no label stops the sync), and the rankings of the Certificates.
 - **Off-limits topics**:
   - Pointed to Contact: salary and rates, reasons for leaving a Role.
   - Declined briefly: trading, opinions on former employers or colleagues, family and relationships, age and birth date, exact address, politics, religion, medical advice.
@@ -384,7 +384,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - Tools: `search_knowledge(query)` merges both rankings with Reciprocal Rank Fusion, removes duplicates and is deterministic; `read_page(id)` returns a page. The Agent decides what to search and may search again.
   - The merged ranking always has a first result, so it can't show that evidence is missing. Each result therefore carries its vector distance and whether keywords matched; when both are weak, the tool says that nothing relevant was found. The evaluation sets the cut-off.
   - No reranker for now. It is added only if the evaluation shows a need.
-- **Sync**: runs on every push to the Vault, and when Panel content changes, so the Panels and the Agent cannot drift apart (ADR 0001). It takes the pages listed in Unit 6, builds a new file, validates it and only then publishes it. Unchanged pages keep their vectors by content hash. All synced pages are publishable: a Visitor may get the Agent to repeat them.
+- **Sync**: runs on every push to the Vault, and when Panel content changes, so the Panels and the Agent cannot drift apart (ADR 0001). It takes the pages listed in Unit 6, builds a new file, validates it and only then publishes it. Unchanged pages keep their vectors by content hash. The Panel content becomes one page per Role, Skill and Takeover, and one each for the profile (the main site facts of the core), credo, Hobbies, Certificates and contact. All synced pages are publishable: a Visitor may get the Agent to repeat them.
 - **Model** (ADR 0008): `gemini-3.5-flash-lite`, unless it fails the answer evaluation; then `gemini-3.8-flash`. Paid from $5 of prepaid credit without auto-reload. A message costs roughly $0.01 on Flash-Lite and $0.03 to $0.04 on Flash (an estimate, measured in 7.9).
 - **Model Armor**, in the Agent, without Agent Gateway:
   - Checks every Visitor message before the model sees it and every answer before it is shown, with `enableMultiLanguageDetection` on, in `europe-west1`. When it can't be reached, no answer is given.

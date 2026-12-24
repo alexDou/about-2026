@@ -7,7 +7,11 @@ requires-python = ">=3.14"
 dependencies = [
     # Pinned: ADK changes its interfaces between minor versions. ModelArmorPlugin needs 2.8.0 or later.
     "google-adk==2.17.1",
+    "google-cloud-modelarmor==0.7.5",
+    "google-genai>=3.12.0",
+    "httpx>=0.29.0",
     "pydantic>=2.12",
+    "ruamel-yaml>=0.19.1",
     "sqlite-vec==0.1.9",
     "starlette>=1.3.1",
     "uvicorn>=0.58.0",
@@ -15,7 +19,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
 ]

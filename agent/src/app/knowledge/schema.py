@@ -1,7 +1,8 @@
 """The Knowledge file (Unit 7.0, ADR 0007): one SQLite file the sync writes and the Agent reads.
 
 Raise `FORMAT_VERSION` with every change to the tables, and `CHUNKING_VERSION` when pages are cut
-into chunks differently: either one rebuilds the whole file.
+into chunks differently or sent to the embedding model in another form: either one rebuilds the
+whole file.
 """
 
 import hashlib

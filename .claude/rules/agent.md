@@ -17,7 +17,9 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 - ADK's own server (`adk api_server`, `get_fast_api_app`) is not used: it exposes sessions and the development UI.
 - No FastAPI in our code, as in `backend/`. It is installed only because `google-adk` requires it. Pydantic checks the request body.
 - `src/app/chat/`: the contract with the Worker (`models.py`) and the signed state (`state.py`).
-- `src/app/knowledge/`: the Knowledge file. `schema.py` holds its tables and versions, `validator.py` the check that the sync and the Agent both run. Raise `FORMAT_VERSION` with every change to the tables.
+- `src/app/knowledge/`: the Knowledge file. `schema.py` holds its tables and versions, `validator.py` the check that the sync and the Agent both run. Raise `FORMAT_VERSION` with every change to the tables. `store.py` holds the published files, `embeddings.py` the vectors.
+- `src/app/knowledge/sync/`: the command that builds and publishes the file (`src/sync_knowledge.py` starts it). Raise `CHUNKING_VERSION` when a page is cut differently or its text goes to the embedding model in another form: otherwise unchanged pages keep their old vectors.
+- Front matter is read as YAML 1.2 (`ruamel.yaml`): PyYAML refuses addresses the Vault uses.
 
 ## Behaviour
 
