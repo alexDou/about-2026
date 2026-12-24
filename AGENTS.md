@@ -2,10 +2,11 @@
 
 ## System Architecture
 
-Decoupled frontend/backend architecture following Clean Architecture & Ousterhout Deep Modules:
+Decoupled frontend/backend/agent architecture following Clean Architecture & Ousterhout Deep Modules:
 
 - **Frontend (`frontend/`)**: Octane SPA (React-style, compiled) · components in TSRX (`.tsrx`) · TypeScript 7 type-checked by tsrs · Rspack bundler · Oxc for TS stripping, minify, lint (`oxlint`) and format (`oxfmt`), both served by `@tsrx/oxc` · CSS Modules · Vitest · Cucumber + Playwright. Package manager: pnpm only.
 - **Backend (`backend/`)**: a Python Worker on Cloudflare (Python 3.14 on Pyodide, ADR 0006) · no web framework, a plain route table · Pydantic · uv + `pywrangler` · pytest · ruff. All routes under `/api`; the frontend dev server proxies `/api` to `:8787` (`uv run pywrangler dev`).
+- **Agent (`agent/`)**: the AI Agent behind Chat (Python 3.14, Google ADK, Starlette), for Cloud Run · uv · pytest · ruff. Only the Worker calls it (`:8788` in development).
 - **Contract**: JSON over HTTP. No codegen: each side owns its types and they match field for field (`.claude/rules/api-contract.md`).
 
 ## Development Methodology
@@ -19,8 +20,9 @@ Decoupled frontend/backend architecture following Clean Architecture & Ousterhou
   3. **Stage Final: Connect Everything Together (`Unit X.N`)**: Cucumber + Playwright E2E against the real frontend build, plus the running backend for units that use it. Validates the full user flow and the response-time budget (<50ms per local API round trip).
 - **Test-Driven Development (TDD)**: Every task begins with a failing test (red → green → refactor).
   - Backend: `uv run --directory backend pytest`, `uv run --directory backend ruff check .`
+  - Agent: `uv run --directory agent pytest`, `uv run --directory agent ruff check .`
   - Frontend: `pnpm --dir frontend test`, `pnpm --dir frontend lint`, `pnpm --dir frontend typecheck`
-- **End-of-Task Gate (mandatory)**: Every task that changes files ends with `scripts/verify.sh` (frontend, backend and Opengrep lanes in parallel: tests + linters + formatters + typecheck + import cycles + the project's security rules in `.opengrep/rules/`). A task is not done, and must not be committed, until it prints `verify: GREEN`. Pre-existing failures outside your diff are reported by name, never hidden or silenced.
+- **End-of-Task Gate (mandatory)**: Every task that changes files ends with `scripts/verify.sh` (frontend, backend, agent and Opengrep lanes in parallel: tests + linters + formatters + typecheck + import cycles + the project's security rules in `.opengrep/rules/`). A task is not done, and must not be committed, until it prints `verify: GREEN`. Pre-existing failures outside your diff are reported by name, never hidden or silenced.
 
 ## Code Organization & Directory Invariants
 
@@ -33,7 +35,7 @@ Full rule: `.claude/rules/structure.md`.
 - **Public interface**: import a chunk only through its `index.ts`, never its internal files.
 - **Frontend layout** (`frontend/src/`): `app/`, `pages/<page>/` (the page only), `components/ui/<name>/` (presentational, a component library: no data fetching, no i18n), `components/shared/<name>/` (app-wide, may use hooks and i18n), `components/domain/<area>/` (feature parts), `hooks/<use-x>/`, `services/<area>/`, `utils/`, `i18n/` (FormatJS setup and messages), `styles/`.
 - **Component folder**: `<Name>.tsrx`, `index.ts`, `types.ts`, plus `styles.module.css` when it styles anything of its own, `_specs_/<Name>.test.ts` and, when it has media files, `media/`. Props types never inline; components never share a stylesheet.
-- **Tests**: unit tests in the chunk's `_specs_/` folder. Frontend E2E in `frontend/e2e/`. Backend tests in `backend/tests/`.
+- **Tests**: unit tests in the chunk's `_specs_/` folder. Frontend E2E in `frontend/e2e/`. Backend tests in `backend/tests/`, Agent tests in `agent/tests/`.
 - **Styling**: CSS Modules only. No Tailwind, no CSS-in-JS, no `style` props (oxlint enforces it).
 
 ## Tracking & Docs

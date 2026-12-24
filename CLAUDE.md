@@ -18,23 +18,23 @@
 ## End-of-task gate
 
 - Finish every file-changing task with `/verify` (runs `scripts/verify.sh`). Don't say "done", complete a bean or commit until it prints `verify: GREEN`. A Stop hook blocks ending a turn while the working tree differs from the last green run.
-- Edited files are auto-formatted by a PostToolUse hook: oxfmt under `frontend/` (incl. `.tsrx`), `ruff format` under `backend/`.
+- Edited files are auto-formatted by a PostToolUse hook: oxfmt under `frontend/` (incl. `.tsrx`), `ruff format` under `backend/` and `agent/`.
 
 ## Commands that aren't obvious
 
-- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm dlx`, `pnpm view`. Backend via `uv run --directory backend ...`.
+- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm dlx`, `pnpm view`. Backend via `uv run --directory backend ...`, Agent via `uv run --directory agent ...`.
 - Frontend E2E is Cucumber + Playwright, not the Playwright runner: `pnpm --dir frontend e2e` (builds first). It is not part of `scripts/verify.sh`; run it for UI-visible changes.
 - Type checking is tsrs with mandatory `--runExternalCode` (`pnpm --dir frontend typecheck`): `.tsrx` files reach it through `@tsrx/content-mapper` (tsconfig `contentMappers`). There is no `tsc` in this project.
 
 ## Rules (`.claude/rules/`)
 
 - `structure.md` is always loaded: where files go, the colocation rule.
-- `frontend/` (`conventions.md`, plus `octane.md`, `tsrx.md`, `oxc.md`, `formatjs-intl.md`, `app.md`), `backend.md`, `api-contract.md` and `opengrep.md` load automatically when you read or edit a file under their `paths`.
+- `frontend/` (`conventions.md`, plus `octane.md`, `tsrx.md`, `oxc.md`, `formatjs-intl.md`, `app.md`), `backend.md`, `agent.md`, `api-contract.md` and `opengrep.md` load automatically when you read or edit a file under their `paths`.
 - `testing.md` loads for test files: check presence, composition, palette, layout mode and functionality, never the exact value of a padding, margin or gap.
 
 ## Workflow
 
-- Commits: `type(scope): summary (portfolio-xxxx)`, using the bean ID. Scopes: frontend, backend, logo, docs, agents. Tracker-only commits use `chore(tracker): <id> completed`.
+- Commits: `type(scope): summary (portfolio-xxxx)`, using the bean ID. Scopes: frontend, backend, agent, logo, docs, agents. Tracker-only commits use `chore(tracker): <id> completed`.
 - Branches: `type/slug` off `main`, e.g. `feat/projects-section`.
 - Features: the `feature-dev` skill turns a bean into a design plus staged child beans. Review with the `code-reviewer` subagent; PRs with the `pr-toolkit` skill.
 - Project skills live in `.claude/skills/`. Add new ones there.

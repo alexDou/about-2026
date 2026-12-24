@@ -3,10 +3,11 @@
 title: 'Unit 7.0: Chat contracts'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-24T12:40:54Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-e3ts
@@ -32,3 +33,8 @@ The three contracts of the unit, locked by tests before any feature: browser and
 ## Blocked by
 
 - portfolio-e3ts Unit 7.0b: The `agent/` project
+
+## Decisions
+
+- **Worker to Agent request**: `{ message, state? }`. The Worker handles ALTCHA itself and never sends `altcha` or the IP address on. The Agent streams the same four events the browser gets (`delta`, `withdrawn`, `done`, `error`), so the Worker can pass them through.
+- **Signed state**: a format version, the random Conversation id, the expiry, the message count, the Unrelated prompt count and the earlier turns. The Agent signs a new state after each answer. The Worker checks signature and expiry before it calls the Agent, and the Agent checks them again; both hold the same HMAC secret. The Visitor can read the state but not change it.

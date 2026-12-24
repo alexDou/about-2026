@@ -66,8 +66,12 @@ components/domain/project-card/
 
 - Unit tests sit in the chunk's `_specs_/` folder: `_specs_/<Name>.test.ts` or `_specs_/<file>.test.ts` (`.test.tsx` only when the test itself needs JSX). The same holds in `frontend/tools/`.
 - Frontend E2E (Cucumber + Playwright) lives in `frontend/e2e/{features,steps,support}/`.
-- Backend tests live in `backend/tests/`, mirroring `backend/src/app/` (`app/routes.py` → `tests/test_routes.py`, `app/contact/mailer.py` → `tests/contact/test_mailer.py`).
+- Backend tests live in `backend/tests/`, mirroring `backend/src/app/` (`app/routes.py` → `tests/test_routes.py`, `app/contact/mailer.py` → `tests/contact/test_mailer.py`). Agent tests live in `agent/tests/`, mirroring `agent/src/app/` the same way.
 
 ## Backend layout (`backend/src/app/`)
 
 Same colocation rule, Python-style: one module or package per feature area. A helper used by one handler's area lives in that area's package. `backend/src/entry.py` is the Worker's entry, outside `app/`. Shared code moves up to a shared module only when a second area needs it.
+
+## Agent layout (`agent/src/app/`)
+
+A Python project of its own, next to `backend/`, with the same colocation rule. It shares no code with `backend/`: the two run on different platforms and meet only over HTTP. `main.py` is the HTTP interface, `agent.py` the Agent.

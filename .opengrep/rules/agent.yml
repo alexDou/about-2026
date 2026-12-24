@@ -1,0 +1,30 @@
+# Agent trust boundary: what the Agent answers reaches a Visitor through the Worker. Generic Python
+# security checks are ruff's `S` rules; these cover the Agent's HTTP interface
+# (.claude/rules/agent.md).
+rules:
+  - id: agent-exception-text-in-response
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Exception text sent to the client. It leaks internals (paths, queries, provider errors).
+      Send a static message and log the exception server-side.
+    metadata:
+      category: security
+      cwe: "CWE-209: Information Exposure Through an Error Message"
+    patterns:
+      - pattern-inside: |
+          try:
+              ...
+          except $TYPE as $ERR:
+              ...
+      - pattern-either:
+          - pattern: error_response(..., <... $ERR ...>, ...)
+          - pattern: error_response(..., detail=<... $ERR ...>, ...)
+          - pattern: HTTPException(..., <... $ERR ...>, ...)
+          - pattern: HTTPException(..., detail=<... $ERR ...>, ...)
+          - pattern: JSONResponse(<... $ERR ...>, ...)
+          - pattern: JSONResponse(..., content=<... $ERR ...>, ...)
+          - pattern: ChatResponse(..., text=<... $ERR ...>, ...)
+    paths:
+      include:
+        - /agent/src/

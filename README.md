@@ -6,11 +6,13 @@ Portfolio site representing my abilities.
 |-------------|-------|
 | `frontend/` | **Octane** SPA (React-style, compiled) · **TSRX** components (`.tsrx`) · TypeScript 7 checked by **tsrs** · **Rspack** bundler · Oxc for TS stripping + minify · CSS Modules · Vitest · Oxlint + Oxfmt via `@tsrx/oxc` · Playwright + Cucumber-js |
 | `backend/`  | Python Worker on Cloudflare (Python 3.14, no framework) · Pydantic · uv + pywrangler · pytest · ruff |
+| `agent/`    | The AI Agent behind Chat, for Cloud Run (Python 3.14) · Google ADK · Starlette · uv · pytest · ruff |
 
 ## Run
 
 ```sh
 cd backend  && uv sync && uv run pywrangler dev   # :8787
+cd agent    && uv sync && uv run uvicorn --app-dir src --factory app.main:create_app --port 8788   # :8788, answers need a key: agent/README.md
 cd frontend && pnpm install && pnpm dev          # Rspack dev server :5173, proxies /api -> :8787
 ```
 
@@ -19,6 +21,7 @@ cd frontend && pnpm install && pnpm dev          # Rspack dev server :5173, prox
 ```sh
 cd frontend && pnpm check && pnpm e2e   # typecheck, lint, fmt, unit, cucumber
 cd backend  && uv run ruff check . && uv run pytest
+cd agent    && uv run ruff check . && uv run pytest
 ```
 
 Styling rules: CSS Modules only (`*.module.css`). No Tailwind, no CSS-in-JS, no `style` props (Oxlint enforces the last one).

@@ -1,5 +1,5 @@
 ---
-paths: ["frontend/e2e/**", "frontend/**/_specs_/**", "frontend/**/*.test.{ts,tsx}", "backend/tests/**"]
+paths: ["frontend/e2e/**", "frontend/**/_specs_/**", "frontend/**/*.test.{ts,tsx}", "backend/tests/**", "agent/tests/**"]
 ---
 # Tests: check structure, not pixel values
 

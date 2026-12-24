@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-of-task quality gate: {frontend, backend, opengrep} lanes in parallel.
+# End-of-task quality gate: {frontend, backend, agent, opengrep} lanes in parallel.
 #
 #   scripts/verify.sh                 run the full gate (logs in .verify/)
 #   scripts/verify.sh --fingerprint   print the working-tree fingerprint (used by the Claude Stop hook)
@@ -59,6 +59,14 @@ lane_backend() {
   [[ ${#FAILS[@]} -eq 0 ]] || { echo "backend failed: ${FAILS[*]}"; return 1; }
 }
 
+lane_agent() {
+  FAILS=()
+  step "ruff format" uv run --directory agent ruff format --check .
+  step "ruff check" uv run --directory agent ruff check .
+  step "pytest" uv run --directory agent pytest -q -p no:cacheprovider
+  [[ ${#FAILS[@]} -eq 0 ]] || { echo "agent failed: ${FAILS[*]}"; return 1; }
+}
+
 # Static security scan with the project rules in .opengrep/rules/ (Opengrep, free, LGPL-2.1).
 # Opengrep cannot parse .tsrx, so `scan:tsrx` scans their compiled TSX and reports .tsrx lines.
 OPENGREP_VERSION="2.0.0"
@@ -87,7 +95,7 @@ declare -A STATUS
 report() {
   local failed=0
   echo "── verify summary ──"
-  for name in frontend backend opengrep; do
+  for name in frontend backend agent opengrep; do
     [[ -z "${STATUS[$name]:-}" ]] && continue
     if [[ "${STATUS[$name]}" == 0 ]]; then
       echo "  PASS  $name"
@@ -101,11 +109,11 @@ report() {
 }
 
 declare -A PIDS
-for name in frontend backend opengrep; do
+for name in frontend backend agent opengrep; do
   run "$name" &
   PIDS[$name]=$!
 done
-for name in frontend backend opengrep; do
+for name in frontend backend agent opengrep; do
   wait "${PIDS[$name]}"
   STATUS[$name]=$?
 done
