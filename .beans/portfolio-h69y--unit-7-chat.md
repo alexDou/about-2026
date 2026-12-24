@@ -1,26 +1,22 @@
 ---
 # portfolio-h69y
 title: 'Unit 7: Chat'
-status: draft
+status: todo
 type: epic
 priority: normal
 created_at: 2026-11-06T20:27:21Z
-updated_at: 2026-12-21T13:50:32Z
+updated_at: 2026-12-24T12:30:03Z
 parent: portfolio-4ur0
 blocked_by:
     - portfolio-324t
 ---
 
-Chat with me Panel: Agent with Knowledge (Panel content, Vault, Interview) and Memory (Visitors + conversations), via backend /api/chat to Google's agent platform. Spec: docs_src/specs/units.md#unit-7-chat.
+The Chat with me Panel: an Agent (Google ADK on Cloud Run) that answers Visitors about the Owner from its Knowledge, through `/api/chat` in the Worker. Design: the Unit 7 section of `docs_src/specs/units.md`. Vocabulary: `CONTEXT.md`. Decisions: ADR 0007 (Knowledge in a read-only SQLite file) and ADR 0008 (paid Gemini with prepaid credit). The answer policy drafted here during Unit 6 is replaced by the spec's "Answers".
 
-Open (all deferred): Agent voice and extrapolation, deflection, Visitor identity + consent, retention, Owner review of questions, hand-off to Contact, off-limits topics, Knowledge storage.
+## Checklist
 
+- [x] Design settled with the Owner; spec, ADRs, glossary and stage beans written
+- [ ] Every stage bean completed (7.0a to 7.N, the children of this epic)
+- [ ] The spec's Definition of Done holds
 
-## Decided during Unit 6 (answer policy)
-
-- Voice: the Agent talks about the matter, not about the Owner; where a reference is unavoidable it speaks as "I".
-- A topic in the knowledge base, or one the portfolio names but the base does not cover: a brief answer (from the base, else from the model's training), a note that the exact implementation depends on the project, and an offer of one of the Owner's covers, picked by the Agent as fitting.
-- Documentation-grade knowledge no cover touches: a brief answer and a note that documentation and the community cover the topic well.
-- Questions that need a project's context to judge (e.g. "React or Svelte?"): no generated answer or approach; the Agent offers to explore it together and points to the Contact page.
-- Site content: the Agent may use factual history from the site (education, work history) but never quotes achievements or commercial results.
-- Prompts unrelated to the portfolio: the Owner leans towards blocking the chat. Settle here.
+Unit 8 takes over the chat's rate limit (portfolio-xti9) and the Agent's deploy (portfolio-vu20).

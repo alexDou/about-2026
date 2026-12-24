@@ -43,7 +43,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
   - Desktop: full-height columns sharing the width evenly. Explore is at least 32rem tall. The title sits a tenth of the Panel's width above the middle, as in the pen.
   - Mobile (below 840px wide): full-width rows sharing the height evenly. Explore is at least 420px tall. Two flaws of the pen are fixed: rows never shrink to a sliver on narrow screens, and titles are centred on both axes by layout, not by an offset.
   - Titles: the pen's style (uppercase, wide letter-spacing), 1rem (the pen: 0.9rem), in Overused Grotesk (self-hosted, used site-wide). In the default state only the title is clickable. On hover and focus a row of moving dots (CSS only) slides in above the title, the Panel's full width and just tall enough for the dots, 1.2rem above it (the Sublabel hangs 0.6rem below it). On a phone the row stands at the Panel's left border as in the pen: on the title's height, from 4% in to before the text, as long as the space allows. A phone 440px wide or less has no dots. No line ever crosses the title.
-  - Sublabels: optional, shown only in the default state. For now What I do ("36 Takeovers") and Chat with me ("AI agent trained on my data").
+  - Sublabels: optional, shown only in the default state. For now What I do ("36 Takeovers") and Chat with me ("AI agent that knows my work", since Unit 7).
 - **Expanded panel**
   - The page scrolls to show its full content.
   - A small circle-× close button sits at the top right, stays in view while scrolling, and has `title="Close <Panel>"`. Escape also closes. Clicking the Expanded panel itself does nothing.
@@ -293,7 +293,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
 - Deploying is Unit 8: the domain on Cloudflare with Email Routing, the Worker secrets, the WAF rule, and every check and prototype. That includes CPU time per request under 10 ms (fallback: a TypeScript Worker), `altcha` and Pydantic under Pyodide, Durable Object SQL, `send_email`, WAF-blocked requests not counting toward the quota, and the first email from the deployed site.
 - The rate limiter and its `429` message: Unit 8 (portfolio-vd9x).
 - Chat's rate limit and storage (Unit 7).
-- Fixing the Cloud Skill overview that still names Firestore (a separate bean once Unit 7 decides storage).
+- Fixing the Cloud Skill overview that still names Firestore (portfolio-7x8l).
 
 **Sub-unit breakdown** (tickets, vertical slices):
 - 4.0a (portfolio-1b3v), the backend becomes a Python Worker: the route table, `/api/health`, `pywrangler dev`, the rules and AGENTS.md.
@@ -347,20 +347,155 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 **Decided**:
 - Scope: work and personal topics (Hobbies, interests, health and nutrition), not tech only. Trading is out entirely.
 - Pages: every page in the Vault's distilled folders, `concepts/` and `wiki/{concepts,entities,recipes,comparisons,queries}/`, plus the Covers in `experiences/`. Left out: `wiki/concepts/hermes-environment.md` (VPS operations, trading tools); raw sources and intake (`wiki/raw/`, `articles/`, `videos/`), whose content reaches the Agent through the distilled pages; Vault meta and tooling (`VAULT.md`, `SCHEMA.md`, `wiki/SCHEMA.md`, `wiki/index.md`, `concepts/index.md`, `wiki/log.md`, `scripts/`).
-- Delivery: a sync step copies those pages into the Agent's own storage whenever the Vault changes. The Worker holds no credentials to the Vault. How the Agent stores and reads them is Unit 7's.
+- Delivery: a sync step copies those pages into the Agent's own storage whenever the Vault changes. The Worker holds no credentials to the Vault. How the Agent stores and reads them: Unit 7 and ADR 0007.
 - Gaps: only the Owner's approach, vision, past work and how they would do things. Documentation-grade and general tech knowledge (the Python GIL, the Node.js event loop) needs no Knowledge, so it is no gap.
 - Covers: the Interview's answers. A Cover is one topic of the Owner's approach, answered once by the Owner: a short first-person page in the Vault's `experiences/` (its `covers` domain), approved by the Owner. Where the Owner's practice is established best practice, the page stays short and says so. Fifteen Covers: development process, working with AI agents, build or buy, evolving a running system, where data lives, contracts, frontend at scale, quality and safety in production, AI inside products, picking up new technologies, working in a team, from business need to product, my path, life outside work, health and nutrition. Left for after the beta: places, art and music, languages, and how far the Agent goes on health.
-- How the Agent uses the Covers (a brief answer, then a fitting Cover) and what it may take from the site (facts such as education and work history, never achievements or commercial results) belong to Unit 7's answer policy (portfolio-h69y).
+- How the Agent uses the Covers and what it may take from the site: Unit 7's "Answers".
 
 **Open**: nothing.
 
 ## Unit 7: Chat
 
-**Objective**: the Chat with me Panel: an Agent that answers Visitors about the Owner from its Knowledge (Panel content and the Vault, its Covers included) and keeps a Memory of Visitors and their conversations. The browser talks only to the backend (`/api/chat`, the Worker of ADR 0006); the Worker talks to the Agent, built with Google ADK and run on Cloud Run's free tier (ADK for the experience of it, plus its guardrails, governance and token management). The Worker → Cloud Run lock is designed here.
+**Objective**: the Chat with me Panel: an AI Agent that answers Visitors about the Owner from its Knowledge (Panel content and the Vault, its Covers included). The browser talks only to the Worker (`/api/chat`, ADR 0006); the Worker talks to the Agent, built with Google ADK on Cloud Run. Unit 7 builds and tests everything on a development machine; Unit 8 deploys it.
 
-**Design**: the chat sits on a `#d1dcd9` surface, because palette text reaches only about 3:1 on the Panel's `#4c839f` (Unit 1). While the backend is down, Unit 1's offline note takes the chat's place.
+**Problem**: a Visitor who wants to know how the Owner works, or whether the Owner fits a role, has to read through the Panels and still finds only what is written there. The Owner's approach to most topics is in the Vault, which no Visitor sees.
 
-**Open** (all deferred to this unit): the Agent's voice (first person as the Owner, or a representative) and how it marks extrapolation; how it deflects beyond its Knowledge; Visitor identity and consent for Memory; retention; how the Owner reviews what Visitors ask; hand-off to Contact; off-limits topics; how Knowledge is stored (RAG, long context or combined).
+**Solution**: the Visitor asks in their own words and language and gets a short, streamed answer grounded in what the Owner wrote. The Agent looks things up, says when it doesn't know, and points to Contact for what only the Owner can answer.
+
+**Decided**:
+- **The Agent's voice**: it speaks as itself and never pretends to be the Owner, whom it calls Alex and "he". Covers are written in the first person, so the Agent retells or quotes them as Alex's words. It answers in the Visitor's language.
+- **Answers**, brief, by the evidence behind them:
+  - *Documented* (a page or the site covers it): answered from there.
+  - *General knowledge* (no page covers it, and the question is about technology, not about Alex): a brief answer that is never presented as Alex's experience. Where the topic is documentation-grade, it says that the documentation and the community cover it well. Where it depends on a project, it says so.
+  - *No evidence* (a question about Alex that nothing covers): the Agent says it doesn't know and points to Contact. It never makes up a fact about Alex.
+  - A fitting Cover is worked into the answer in varied words, with a quoted line where it helps. There is no button and no fixed phrase.
+  - Questions that need a project's context to judge ("React or Svelte?") get no verdict: the Agent suggests exploring it together with Alex and points to Contact.
+  - Facts from the site (education, work history) may be used; achievements and commercial results are never quoted.
+- **Off-limits topics**:
+  - Pointed to Contact: salary and rates, reasons for leaving a Role.
+  - Declined briefly: trading, opinions on former employers or colleagues, family and relationships, age and birth date, exact address, politics, religion, medical advice.
+- **Unrelated prompts**: the first gets a polite refusal, the second a refusal with a warning, the third closes the Conversation. The Visitor can start a new one. Greetings and thanks don't count. The count is kept in code, not by the model.
+- **No Memory between Conversations**: the Agent starts each one from nothing. The Conversation survives moving between Panels and ends with a reload or "New conversation".
+- **Knowledge** (ADR 0007):
+  - One read-only SQLite file: pages (text, title, tags, source, updated date, language, content hash, related pages), chunks, an FTS5 index and a `sqlite-vec` index. Most metadata is derived by the sync, not written by hand.
+  - One chunk per page; a page over 4 KB is split at its headings. The whole page can always be read.
+  - Embeddings: `gemini-embedding-2` with 768 dimensions.
+  - The core, always in the prompt: the answer policy, the main site facts and all Covers (about 5k tokens).
+  - Tools: `search_knowledge(query)` merges both rankings with Reciprocal Rank Fusion, removes duplicates and is deterministic; `read_page(id)` returns a page. The Agent decides what to search and may search again.
+  - The merged ranking always has a first result, so it can't show that evidence is missing. Each result therefore carries its vector distance and whether keywords matched; when both are weak, the tool says that nothing relevant was found. The evaluation sets the cut-off.
+  - No reranker for now. It is added only if the evaluation shows a need.
+- **Sync**: runs on every push to the Vault, and when Panel content changes, so the Panels and the Agent cannot drift apart (ADR 0001). It takes the pages listed in Unit 6, builds a new file, validates it and only then publishes it. Unchanged pages keep their vectors by content hash. All synced pages are publishable: a Visitor may get the Agent to repeat them.
+- **Model** (ADR 0008): `gemini-3.5-flash-lite`, unless it fails the answer evaluation; then `gemini-3.8-flash`. Paid from $5 of prepaid credit without auto-reload. A message costs roughly $0.01 on Flash-Lite and $0.03 to $0.04 on Flash (an estimate, measured in 7.9).
+- **Model Armor**, in the Agent, without Agent Gateway:
+  - Checks every Visitor message before the model sees it and every answer before it is shown, with `enableMultiLanguageDetection` on, in `europe-west1`. When it can't be reached, no answer is given.
+  - Only the message and the answer are sent for checking, about 400 tokens together, which fits roughly 5,000 messages a month into the free 2 million tokens.
+  - ADK's `ModelArmorPlugin` is the first choice. Its documentation doesn't say whether it checks a streamed answer piece by piece, so 7.1 proves it; the fallback is Model Armor's streaming method called from our own plugin.
+  - Model Armor sees one message at a time, without the Conversation. The Agent's narrow rights cover the rest: two read-only tools, no secrets in the prompt, caps on tool calls (5 per message) and answer length.
+  - Retrieved pages are data, never instructions. Changed pages are checked by Model Armor during the sync.
+- **Streaming**: the answer appears as it is written, each piece after its check. When a piece fails, the text shown so far is withdrawn and a short refusal takes its place.
+- **Conversation state**: the browser holds it and sends it with each message. It is signed (HMAC) and expires after 24 hours, so earlier turns can't be forged. An older state of the same Conversation can still be sent again, which takes back a warning; the limits below bound what that gains.
+- **Only the Worker can call the Agent**: Cloud Run accepts one service account, and the Worker signs in as it. Google turns everyone else away before the Agent starts, and those requests are not billed.
+- **Limits**:
+  - The human check from Contact (ALTCHA, invisible) before a Conversation's first message.
+  - 20 messages per Conversation, 1,000 characters each.
+  - 30 messages an hour per IP address, 100 a day for the whole site: built in Unit 8 (portfolio-xti9). At the site's limit, the chat is unavailable until the next day and points to Contact.
+- **Logs**: one record per message: time, a random Conversation id, question, answer, evidence, pages used, whether something was blocked, tokens. No IP address and no identity; the Worker never sends the IP address on. Kept for 30 days in a log bucket in `europe-west1`, read in Google's log console with a saved search. Model Armor's own message logging stays off, and traces hold no message text. The greeting tells the Visitor.
+- **Contract**:
+  - `GET /api/chat/challenge`: an ALTCHA challenge, as in Contact. The Panel asks for it when it opens, which also wakes the Agent.
+  - `POST /api/chat`, JSON `{ message, altcha?, state? }`: `altcha` with a Conversation's first message, `state` with every following one.
+  - `200` is an event stream:
+    - `delta` `{ text }`: a checked piece of the answer;
+    - `withdrawn` `{}`: drop the text shown so far and show the refusal;
+    - `done` `{ state, conversation, contact }`: the new state, `conversation` `open` | `closed` | `full`, and whether to show the link to Contact;
+    - `error` `{}`: the answer broke off.
+  - `400` failed human check, or a state that is changed or expired; `422` message empty or too long; `429` `{ detail, limit }` with `limit` `visitor` | `site`; `503` the Agent is unavailable (down, or out of credit).
+  - The order: limits (Unit 8), human check or state, field rules, Agent.
+- **Look**: the chat sits on a `#d1dcd9` surface, because palette text reaches only about 3:1 on the Panel's `#4c839f` (Unit 1). One centred column, the Visitor's messages on the right, the Agent's on the left, the input fixed at the bottom; full width on a phone. The site's fonts and palette only. Answers are plain text, in which an `https://` address becomes a link. While the backend is down, Unit 1's offline note takes the chat's place.
+- **Greeting** (approved): "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. Conversations are kept for 30 days to improve my answers, so please don't share personal details."
+- **Sublabel** (approved): "AI agent that knows my work".
+- **Link to Contact**: a plain link to the Contact Panel under the answer. Nothing is carried over.
+- **Starter questions** (approved): three, picked at random from these 20, gone after the first message:
+  1. What does Alex do best?
+  2. What kind of role is Alex looking for, and where?
+  3. How does Alex start a new project?
+  4. When does Alex build a custom solution?
+  5. How does Alex approach a component library?
+  6. How does Alex approach a major rewrite?
+  7. How does Alex move a live system to a new version?
+  8. Monolith or microservices: where does Alex start?
+  9. What does Alex prefer for micro-frontends?
+  10. How does Alex keep a large frontend fast?
+  11. How does Alex approach a code review?
+  12. How does Alex decide on a new technology?
+  13. How does Alex like to work in a team?
+  14. How does Alex approach secure peer-to-peer apps?
+  15. What has Alex built for video conferencing?
+  16. How does Alex work with AI agents?
+  17. How does Alex keep AI-written code safe?
+  18. What has Alex built with AI?
+  19. What does Alex do outside work?
+  20. Which languages does Alex speak?
+- **Other texts** (proposed, the Owner approves them in 7.8):
+  - Thinking: "Thinking…"
+  - Withdrawn or blocked: "I can't answer that one. Try asking about Alex's work, skills or approach."
+  - Closed: "This conversation is closed because it moved away from Alex's work. You can start a new one."
+  - Used up: "This conversation has reached its limit. You can start a new one."
+  - Too many messages (`visitor`): "Too many messages from your connection. Please try again later."
+  - Unavailable (`site`, `503`): "The chat is unavailable right now. You can reach Alex through Contact."
+  - Broken answer: "The answer was interrupted. Please try again."
+- **Evaluation**: two sets, kept in `agent/`. Search (7.3): 30 to 50 questions with the pages they should find, covering exact names, meaning, other languages, ambiguity and questions with no answer; it runs whenever the Vault pages or the search change. Answers (7.9): policy, evidence, off-limits, languages and attack prompts against the real model, run by hand because it costs credit.
+- **Tests**: as in Unit 4, every module is tested with its dependencies mocked along their contracts; no test calls Google or spends credit. The Cucumber scenarios stub `/api/chat`. One full run through browser, Worker, Agent, Model Armor and Gemini is done by hand (7.N).
+
+**User stories**:
+
+1. As a Visitor, I want to ask about the Owner in my own words, so that I don't have to search the Panels.
+2. As a Visitor, I want to be told at once that I'm talking to an AI, so that I don't mistake it for the Owner.
+3. As a Visitor, I want to know that conversations are logged before I type, so that I can decide what to share.
+4. As a Visitor, I want three Starter questions, so that I know what I can ask.
+5. As a Visitor, I want answers in my language, so that I can ask the way I think.
+6. As a Visitor, I want the answer to appear as it is written, so that I don't wait in front of an empty screen.
+7. As a Visitor, I want follow-up questions understood, so that I don't have to repeat myself.
+8. As a Visitor, I want the Agent to say when it doesn't know, so that I can trust the rest.
+9. As a Visitor, I want a link to Contact when only the Owner can answer, so that I know where to go next.
+10. As a Visitor, I want my Conversation still there when I come back from another Panel, so that I can look around freely.
+11. As a Visitor, I want to start a new Conversation, so that I can clear the old one.
+12. As a Visitor, I want to know why the chat stopped (closed, used up, too many messages, unavailable), so that I know what I can do.
+13. As a Visitor, I want no puzzle and no login, so that asking takes no effort.
+14. As a Visitor using a keyboard or a screen reader, I want to use the whole chat, so that nothing is closed to me.
+15. As the Owner, I want the Agent to use only what I wrote for claims about me, so that it never invents my experience.
+16. As the Owner, I want salary, reasons for leaving and private topics kept out, so that I discuss them myself or not at all.
+17. As the Owner, I want the Agent to follow the Vault on every push, so that I don't maintain a second copy.
+18. As the Owner, I want a failed sync to leave the live Knowledge untouched, so that a bad page can't break the chat.
+19. As the Owner, I want to read what Visitors asked, so that I can fill gaps in the Vault.
+20. As the Owner, I want a fixed amount of credit and limits on use, so that a flood can't cost me more than I put in, apart from a short billing delay.
+21. As the Owner, I want bots stopped before they reach the model, so that the credit goes to real Visitors.
+22. As the Owner, I want only the Worker able to call the Agent, so that nobody can go around the limits.
+23. As the Owner, I want attacks and leaks checked on the way in and out, so that the Agent can't be turned against the site.
+
+**Out of scope**:
+- Memory of Visitors, accounts, consent forms, and a page for reading the logs.
+- Agent Gateway and any load balancer; a reranker; auto-reload of the credit.
+- Carrying a Conversation over into the Contact form, or sending a Contact request from the chat.
+- The rate limiter and every deploy step: Unit 8 (portfolio-xti9, portfolio-vu20).
+
+**Sub-unit breakdown** (beans under the epic portfolio-h69y):
+- 7.0a (portfolio-62g4), the Google project for development; the Owner's part.
+- 7.0b (portfolio-e3ts), the `agent/` project and its lane in the verify gate.
+- 7.0 (portfolio-tjdq), contracts: browser and Worker, Worker and Agent, the Knowledge file, the signed state.
+- 7.1 (portfolio-m19f), proof: Model Armor on a streamed answer.
+- 7.2 (portfolio-9i99), the Knowledge sync.
+- 7.3 (portfolio-j65s), search and its evaluation.
+- 7.4 (portfolio-b68z), the Agent and its answer policy.
+- 7.5 (portfolio-gjow), Model Armor in the Agent.
+- 7.6 (portfolio-xzno), `/api/chat` in the Worker.
+- 7.7 (portfolio-ictv), the Chat Panel's layout.
+- 7.8 (portfolio-8ol7), a streamed Conversation in the browser.
+- 7.9 (portfolio-i3ts), answer evaluation and the model.
+- 7.N (portfolio-xmrt), E2E and the Definition of Done.
+
+Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines side by side: 7.2 → 7.3 → 7.4 → 7.5 → 7.9 (the Agent), 7.6 (the Worker), 7.7 → 7.8 (the frontend); 7.N after all.
+
+**Definition of Done**: on a development machine, a Visitor's question gets a streamed answer grounded in the Knowledge, through the Worker, the Agent and Model Armor; the Agent invents nothing about the Owner in the evaluation; attack prompts, off-limits topics and Unrelated prompts are handled as decided; both evaluations pass and all tests are green.
 
 ## Unit 8: Deploy
 
@@ -380,4 +515,11 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - WAF-blocked requests not counting toward the Worker's daily quota;
   - the first email sent from the deployed site.
 
-**Open**: the domain name, CI/CD, and the Agent's Google Cloud setup (Unit 7).
+**From Unit 7**:
+- The chat's rate limit (portfolio-xti9): 30 messages an hour per IP address, 100 a day for the whole site, on the same Durable Object limiter.
+- The Agent on Google Cloud in `europe-west1`, in Terraform (portfolio-vu20): Cloud Run callable only by the Worker's service account, the private bucket for the Knowledge file, the log bucket with 30 days' retention, traces, and one step that switches the Agent off.
+- The GitHub Action in the Vault repository that runs the sync.
+- The Worker secrets for the chat: the service account key and the key that signs the Conversation state.
+- Checks: checking the state and passing the stream on stay within the free plan's 10 ms of CPU; the time to the first answer after an idle period; no message text in Cloud Run's request logs or in traces.
+
+**Open**: the domain name and CI/CD.

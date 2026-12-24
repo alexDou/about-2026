@@ -114,16 +114,27 @@ _Avoid_: privacy policy, consent, disclaimer
 ### Chat
 
 **Agent**:
-The AI counterpart a Visitor talks to in the Chat with me Panel, answering about the Owner.
+The AI counterpart a Visitor talks to in the Chat with me Panel. It speaks as itself and about the
+Owner by name, never as the Owner.
 _Avoid_: bot, assistant, avatar
 
 **Knowledge**:
 Everything the Agent knows about the Owner: Panel content and the Vault, its Covers included.
 _Avoid_: training data, knowledge base, memory
 
-**Memory**:
-What the Agent retains about a Visitor across conversations, including those conversations.
-_Avoid_: history, context, Knowledge
+**Conversation**:
+What one Visitor and the Agent say to each other, from the greeting until the Visitor reloads,
+starts a new one, or the Agent closes it. The Agent remembers nothing from earlier Conversations.
+_Avoid_: session, thread, history, memory
+
+**Starter question**:
+A ready-made question shown under the Agent's greeting that a Visitor can send with one click.
+_Avoid_: suggestion, default prompt, example
+
+**Unrelated prompt**:
+A Visitor's message that has nothing to do with the Owner or the Owner's fields of work.
+Greetings and thanks are not unrelated.
+_Avoid_: off-topic, spam
 
 **Vault**:
 The Owner's Obsidian notes the Agent learns from: technical knowledge, approaches, books, videos,
@@ -137,5 +148,5 @@ _Avoid_: questionnaire, Q&A session
 
 **Cover**:
 One topic of the Owner's approach, answered once by the Owner in the first person and kept in
-the Vault. The Agent offers a fitting Cover after a brief answer.
+the Vault. The Agent works a fitting Cover into its answer.
 _Avoid_: experience, essay, FAQ

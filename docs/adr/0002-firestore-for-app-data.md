@@ -1,5 +1,5 @@
 ---
-status: superseded by ADR-0005 (Contact requests are not stored) and ADR-0006 (the API runs on Cloudflare Workers); Agent storage is decided in Unit 7
+status: superseded by ADR-0005 (Contact requests are not stored) and ADR-0006 (the API runs on Cloudflare Workers) and ADR-0007 (the Agent reads its Knowledge from a SQLite file)
 ---
 
 # Firestore for app data

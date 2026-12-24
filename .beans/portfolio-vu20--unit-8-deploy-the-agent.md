@@ -1,0 +1,35 @@
+---
+# portfolio-vu20
+title: 'Unit 8: Deploy the Agent'
+status: draft
+type: task
+created_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-24T12:29:09Z
+parent: portfolio-a028
+blocked_by:
+    - portfolio-xmrt
+---
+
+## Parent
+
+portfolio-a028 Unit 8: Deploy. Design: the Unit 7 section of `docs_src/specs/units.md`. Vocabulary: `CONTEXT.md`. ADRs 0006, 0007 and 0008.
+
+## What to build
+
+The Agent on Google Cloud in `europe-west1`, all of it in Terraform. To be refined when Unit 8 is designed.
+
+## Acceptance criteria
+
+- [ ] Cloud Run service, reachable only by the Worker's service account; no minimum instances, a low maximum
+- [ ] The Agent's own service account: read the bucket, call Model Armor, write logs, nothing else
+- [ ] Private bucket for the Knowledge files; the store of Unit 7.2 writes to it
+- [ ] GitHub Action in the Vault repository: runs the sync on every push, signs in to Google without a stored key; also run when Panel content changes on `main`
+- [ ] Log bucket in `europe-west1` with 30 days' retention; the Conversation records go there and not to the default bucket; a saved search for reading them
+- [ ] Confirm that neither Cloud Run's request logs nor ADK's traces hold message text
+- [ ] OpenTelemetry traces to Cloud Trace
+- [ ] A tested way to switch the Agent off in one step
+- [ ] Time to the first answer after an idle period measured
+
+## Blocked by
+
+- portfolio-xmrt Unit 7.N: Chat E2E and Definition of Done
