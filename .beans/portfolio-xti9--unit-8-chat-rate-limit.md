@@ -20,11 +20,11 @@ portfolio-a028 Unit 8: Deploy. Design: the Unit 7 section of `docs_src/specs/uni
 
 ## What to build
 
-Floods of `/api/chat` are refused with the Durable Object limiter of portfolio-vd9x: 30 messages an hour per IP address and 100 a day for the whole site. Both answer `429` and say which limit was hit.
+Floods of `/api/chat` are refused with the Durable Object limiter of portfolio-vd9x: 30 messages an hour per IP address and, for the whole site, 100 a day and 1,500 a calendar month. All answer `429` and say which limit was hit. The monthly limit keeps Model Armor inside its free 2 million tokens; check the number against the token use measured in Unit 7.5.
 
 ## Acceptance criteria
 
-- [ ] The 31st message within an hour from one IP address gets `429` with `limit: "visitor"`; the 101st of a day gets `429` with `limit: "site"`
+- [ ] The 31st message within an hour from one IP address gets `429` with `limit: "visitor"`; the 101st of a day and the 1,501st of a calendar month get `429` with `limit: "site"`
 - [ ] A refused message never reaches the Agent; the limit is checked before the human check
 - [ ] The IP address is hashed as in portfolio-vd9x and only timestamps are kept
 - [ ] The chat shows the text for each limit

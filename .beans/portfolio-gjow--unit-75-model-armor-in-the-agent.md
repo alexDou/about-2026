@@ -3,10 +3,11 @@
 title: 'Unit 7.5: Model Armor in the Agent'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-24T15:01:30Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-m19f
@@ -28,6 +29,7 @@ Every Visitor message and every answer goes through Model Armor, built the way U
 - [ ] When Model Armor cannot be reached, no answer is given
 - [ ] `enableMultiLanguageDetection` is on
 - [ ] Only the message and the answer are sent for checking, not the prompt or the retrieved pages, to stay inside the free monthly allowance
+- [ ] The tokens Model Armor uses per message measured, long answers and Russian included, and noted in portfolio-xti9 for its monthly limit
 - [ ] Tests with Model Armor mocked: pass, block, block halfway, unreachable
 - [ ] scripts/verify.sh GREEN
 
@@ -35,3 +37,9 @@ Every Visitor message and every answer goes through Model Armor, built the way U
 
 - portfolio-m19f Unit 7.1: Proof: Model Armor on a streamed answer
 - portfolio-b68z Unit 7.4: The Agent and its answer policy
+
+## Settled in Unit 7.1
+
+A check beside the model stream, in our own code around the ADK run, not `ModelArmorPlugin` and not `StreamSanitizeModelResponse`. The rules are under "Choice" in portfolio-m19f, the numbers under "Results". It needs `google-cloud-modelarmor` as a new dependency of `agent/`.
+
+When Model Armor fails after part of the answer was shown, the stream sends `error`: the shown text passed its check.

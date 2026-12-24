@@ -8,7 +8,7 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 ## Tooling
 
 - **uv** only, from `agent/` or with `uv run --directory agent ...`. The run command and the secret names are in `agent/README.md`; values live in git-ignored `agent/.env`.
-- `google-adk` is pinned to an exact version. Before you use an ADK interface, read the installed source: it changes between minor versions. Its `ModelArmorPlugin` also needs the `google-cloud-modelarmor` package.
+- `google-adk` is pinned to an exact version. Before you use an ADK interface, read the installed source: it changes between minor versions. Its `ModelArmorPlugin` is not used (portfolio-m19f).
 
 ## Layout
 

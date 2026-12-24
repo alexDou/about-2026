@@ -388,8 +388,8 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 - **Model** (ADR 0008): `gemini-3.5-flash-lite`, unless it fails the answer evaluation; then `gemini-3.8-flash`. Paid from $5 of prepaid credit without auto-reload. A message costs roughly $0.01 on Flash-Lite and $0.03 to $0.04 on Flash (an estimate, measured in 7.9).
 - **Model Armor**, in the Agent, without Agent Gateway:
   - Checks every Visitor message before the model sees it and every answer before it is shown, with `enableMultiLanguageDetection` on, in `europe-west1`. When it can't be reached, no answer is given.
-  - Only the message and the answer are sent for checking, about 400 tokens together, which fits roughly 5,000 messages a month into the free 2 million tokens.
-  - ADK's `ModelArmorPlugin` is the first choice. Its documentation doesn't say whether it checks a streamed answer piece by piece, so 7.1 proves it; the fallback is Model Armor's streaming method called from our own plugin.
+  - Only the message and the answer are sent for checking, about 400 tokens for a short question and an answer of 950 characters, its repeated checks included. That fits roughly 5,000 such messages a month into the free 2 million tokens. An answer of 2,000 characters takes an estimated 1,200 tokens, which fits about 1,600.
+  - Our own check beside the model's stream, not ADK's `ModelArmorPlugin` (it hides the answer until it is complete) and not Model Armor's streaming method (it gives no verdict before about 1,500 characters). Text is held until a sentence ends, then everything written so far is checked in one ordinary call and the new sentences are released. One check runs at a time; what the model writes meanwhile goes into the next one, and the last check covers the whole answer. Measured in 7.1 on a development machine, without tools or Knowledge: first text after about 1.8 s, against 2.4 s with the plugin and 0.7 s with no check.
   - Model Armor sees one message at a time, without the Conversation. The Agent's narrow rights cover the rest: two read-only tools, no secrets in the prompt, caps on tool calls (5 per message) and answer length.
   - Retrieved pages are data, never instructions. Changed pages are checked by Model Armor during the sync.
 - **Streaming**: the answer appears as it is written, each piece after its check. When a piece fails, the text shown so far is withdrawn and a short refusal takes its place.
@@ -398,7 +398,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 - **Limits**:
   - The human check from Contact (ALTCHA, invisible) before a Conversation's first message.
   - 20 messages per Conversation, 1,000 characters each.
-  - 30 messages an hour per IP address, 100 a day for the whole site: built in Unit 8 (portfolio-xti9). At the site's limit, the chat is unavailable until the next day and points to Contact.
+  - 30 messages an hour per IP address, 100 a day and 1,500 a calendar month for the whole site: built in Unit 8 (portfolio-xti9). At a site limit, the chat is unavailable until the next day or month and points to Contact. The monthly limit keeps Model Armor inside its free allowance.
 - **Logs**: one record per message: time, a random Conversation id, question, answer, evidence, pages used, whether something was blocked, tokens. No IP address and no identity; the Worker never sends the IP address on. Kept for 30 days in a log bucket in `europe-west1`, read in Google's log console with a saved search. Model Armor's own message logging stays off, and traces hold no message text. The greeting tells the Visitor.
 - **Contract**:
   - `GET /api/chat/challenge`: an ALTCHA challenge, as in Contact. The Panel asks for it when it opens, which also wakes the Agent.
@@ -519,7 +519,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
   - the first email sent from the deployed site.
 
 **From Unit 7**:
-- The chat's rate limit (portfolio-xti9): 30 messages an hour per IP address, 100 a day for the whole site, on the same Durable Object limiter.
+- The chat's rate limit (portfolio-xti9): 30 messages an hour per IP address, 100 a day and 1,500 a calendar month for the whole site, on the same Durable Object limiter.
 - The Agent on Google Cloud in `europe-west1`, in Terraform (portfolio-vu20): Cloud Run callable only by the Worker's service account, the private bucket for the Knowledge file, the log bucket with 30 days' retention, traces, and one step that switches the Agent off.
 - The GitHub Action in the Vault repository that runs the sync.
 - The Worker secrets for the chat: the service account key and the key that signs the Conversation state.
