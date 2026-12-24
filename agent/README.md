@@ -18,15 +18,21 @@ The Agent starts without a key, but answering needs one, and every answer costs 
 
 ## Environment
 
-In development the secrets are in `agent/.env` (git-ignored). Never commit values.
+In development the secrets and names are in `agent/.env` (git-ignored). Never commit values.
 
-| Secret | What it is | Where it comes from |
+| Variable | What it is | Where it comes from |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Key for the Gemini API, on the paid tier with prepaid credit (ADR 0008) | The Owner's Google project (portfolio-62g4) |
 | `CHAT_STATE_HMAC_KEY` | Secret that signs and checks the signed state of a Conversation; the same value in `backend/.env` | Generate it yourself: `openssl rand -hex 32` |
+| `GOOGLE_CLOUD_PROJECT` | The Google Cloud project, by id or number; not a secret | The Owner's Google project |
+| `MODEL_ARMOR_PROMPT_TEMPLATE` | Full name of the Model Armor template that checks a Visitor's message; not a secret | `projects/<project>/locations/europe-west1/templates/chat-prompt` |
+| `MODEL_ARMOR_RESPONSE_TEMPLATE` | Full name of the Model Armor template that checks an answer; not a secret | `projects/<project>/locations/europe-west1/templates/chat-response` |
 
 ```sh
 # agent/.env
 GEMINI_API_KEY=...
 CHAT_STATE_HMAC_KEY=...
+GOOGLE_CLOUD_PROJECT=...
+MODEL_ARMOR_PROMPT_TEMPLATE=...
+MODEL_ARMOR_RESPONSE_TEMPLATE=...
 ```
