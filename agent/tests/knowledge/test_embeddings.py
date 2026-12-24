@@ -40,3 +40,11 @@ def test_asks_for_one_document_vector() -> None:
 def test_a_failed_call_or_an_unusable_vector_is_an_error(status: int, body: object) -> None:
     with pytest.raises(EmbeddingError):
         client(status, body, []).embed_text("Kafka", "A log.")
+
+
+def test_a_query_is_sent_as_a_search() -> None:
+    seen: list[httpx.Request] = []
+    values = [0.5] * 768
+    answer = {"embedding": {"values": values}, "embeddings": [{"values": values}]}
+    assert client(200, answer, seen).embed_query("Does Alex know Kafka?") == values
+    assert b"task: search result | query: Does Alex know Kafka?" in seen[0].content

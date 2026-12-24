@@ -3,10 +3,11 @@
 title: 'Unit 7.4: The Agent and its answer policy'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-24T16:30:46Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-j65s
@@ -37,3 +38,10 @@ The ADK Agent with its core prompt and tools, following the spec's "Answers" dec
 ## Blocked by
 
 - portfolio-j65s Unit 7.3: Search and its evaluation
+
+## Notes from 7.3
+
+- `create_tools(knowledge, embeddings)` in `agent/src/app/knowledge/tools.py` gives the two tools; `main.py` already loads the Knowledge.
+- `search_knowledge` lets `EmbeddingError` escape when Gemini fails, so that nothing is answered without a search. The Agent has to end the message with `error`.
+- For an unknown technology or company, search returns no pages, a message and `not_in_knowledge`. The Agent then says "I don't have that information in my knowledge base." and offers nothing similar. Asked about a known and an unknown one together, it answers the first and says this about the second.
+- Two lines were needed in the trial instruction, or Kafka was sometimes denied: a page titled with a technology tells how well Alex knows it, and a Role's technologies are what he used there. The sentence above is only for when no page says anything about the question.

@@ -51,3 +51,10 @@ def write_knowledge(path: Path) -> Path:
     with closing(create_knowledge(path)) as db, db:
         fill(db)
     return path
+
+
+def write_commit(tmp_path: Path, commit: str) -> Path:
+    path = write_knowledge(tmp_path / f"{commit}.sqlite")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("UPDATE metadata SET vault_commit = ?", (commit,))
+    return path

@@ -30,6 +30,10 @@ class GeminiEmbeddings:
         """
         return self._embed(f"title: {title} | text: {text}")
 
+    def embed_query(self, query: str) -> list[float]:
+        """What to search for, in the form that matches `embed_text`. Raises `EmbeddingError`."""
+        return self._embed(f"task: search result | query: {query}")
+
     def _embed(self, content: str) -> list[float]:
         try:
             response = self._client.models.embed_content(

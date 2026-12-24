@@ -14,7 +14,7 @@ uv run ruff check . && uv run ruff format --check .
 curl localhost:8788/chat -H 'content-type: application/json' -d '{"message": "Hello"}'
 ```
 
-The Agent starts without a key, but answering needs one, and every answer costs credit.
+The Agent starts without a key, but answering needs one, and every answer costs credit. It also needs a Knowledge file: without one it starts, but answers `503` (see "Knowledge sync").
 
 ## Knowledge sync
 
@@ -25,6 +25,14 @@ uv run --env-file .env python src/sync_knowledge.py --vault <path to the Vault>
 ```
 
 It needs `GEMINI_API_KEY`, `MODEL_ARMOR_PROMPT_TEMPLATE` and a Google sign-in for Model Armor (`gcloud auth application-default login`). New and changed pages are sent to Model Armor and Gemini, which costs a little credit; unchanged ones are not. The Vault's pages must be committed. A run that changes nothing publishes nothing. A failed run names the page or the problem and leaves the live file as it was.
+
+## Search evaluation
+
+Asks the questions in `evaluation/search.json` of the live Knowledge file and compares keywords, vectors and both merged. Run it when the Vault's pages or the search change; it needs `GEMINI_API_KEY` and costs a fraction of a cent. The exit code is 1 when the bar is missed.
+
+```sh
+uv run --env-file .env python src/evaluate_search.py
+```
 
 ## Environment
 

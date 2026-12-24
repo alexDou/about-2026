@@ -16,6 +16,7 @@ from app.knowledge.validator import validate_knowledge
 
 KEPT_VERSIONS: Final = 3
 POINTER: Final = "current.json"
+LOCAL_FOLDER: Final = Path(__file__).parents[3] / ".knowledge"
 
 
 class StoreError(Exception):
@@ -56,6 +57,8 @@ class LocalStore:
             pointer = (self.folder / POINTER).read_bytes()
         except FileNotFoundError:
             return []
+        except OSError as error:
+            raise StoreError("the pointer cannot be read") from error
         try:
             return _Pointer.model_validate_json(pointer).versions
         except ValidationError as error:
@@ -66,6 +69,8 @@ class LocalStore:
             shutil.copyfile(self.folder / version.file, target)
         except FileNotFoundError as error:
             raise StoreError(f"{version.file} is missing") from error
+        except OSError as error:
+            raise StoreError(f"{version.file} cannot be read") from error
         if _file_hash(target) != version.sha256:
             target.unlink()
             raise StoreError(f"{version.file} does not have the published hash")

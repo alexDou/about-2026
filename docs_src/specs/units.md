@@ -367,7 +367,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 - **Answers**, brief, by the evidence behind them:
   - *Documented* (a page or the site covers it): answered from there.
   - *General knowledge* (no page covers it, and the question is about technology, not about Alex): a brief answer that is never presented as Alex's experience. Where the topic is documentation-grade, it says that the documentation and the community cover it well. Where it depends on a project, it says so.
-  - *No evidence* (a question about Alex that nothing covers): the Agent says it doesn't know and points to Contact. It never makes up a fact about Alex.
+  - *No evidence* (a question about Alex that nothing covers): the Agent says "I don't have that information in my knowledge base.", in the Visitor's language, and points to Contact. It never makes up a fact about Alex and never offers something similar instead: asked about Angular, it doesn't answer with Svelte.
   - A fitting Cover is worked into the answer in varied words, with a quoted line where it helps. There is no button and no fixed phrase.
   - Questions that need a project's context to judge ("React or Svelte?") get no verdict: the Agent suggests exploring it together with Alex and points to Contact.
   - Facts from the site (education, work history) may be used; achievements and commercial results are never quoted, so the sync leaves them out of the whole Knowledge file: the highlights of the Roles labelled as results, outcomes or achievements (one with a money amount, a percentage or millions but no label stops the sync), and the rankings of the Certificates.
@@ -381,8 +381,9 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - One chunk per page; a page over 4 KB is split at its headings. The whole page can always be read.
   - Embeddings: `gemini-embedding-2` with 768 dimensions.
   - The core, always in the prompt: the answer policy, the main site facts and all Covers (about 5k tokens).
-  - Tools: `search_knowledge(query)` merges both rankings with Reciprocal Rank Fusion, removes duplicates and is deterministic; `read_page(id)` returns a page. The Agent decides what to search and may search again.
+  - Tools: `search_knowledge(query, technologies_or_companies)` merges both rankings with Reciprocal Rank Fusion, removes duplicates and is deterministic; `read_page(id)` returns a page. The Agent decides what to search and may search again.
   - The merged ranking always has a first result, so it can't show that evidence is missing. Each result therefore carries its vector distance and whether keywords matched; when both are weak, the tool says that nothing relevant was found. The evaluation sets the cut-off.
+  - Distance can't tell an unknown technology from a similar known one. The Agent therefore also passes the technologies, products and companies the question names, and only pages that contain one of them count. A name that is in no page is reported back as unknown.
   - No reranker for now. It is added only if the evaluation shows a need.
 - **Sync**: runs on every push to the Vault, and when Panel content changes, so the Panels and the Agent cannot drift apart (ADR 0001). It takes the pages listed in Unit 6, builds a new file, validates it and only then publishes it. Unchanged pages keep their vectors by content hash. The Panel content becomes one page per Role, Skill and Takeover, and one each for the profile (the main site facts of the core), credo, Hobbies, Certificates and contact. All synced pages are publishable: a Visitor may get the Agent to repeat them.
 - **Model** (ADR 0008): `gemini-3.5-flash-lite`, unless it fails the answer evaluation; then `gemini-3.8-flash`. Paid from $5 of prepaid credit without auto-reload. A message costs roughly $0.01 on Flash-Lite and $0.03 to $0.04 on Flash (an estimate, measured in 7.9).

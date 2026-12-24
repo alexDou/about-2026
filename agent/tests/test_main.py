@@ -1,4 +1,5 @@
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
 import pytest
 from google.adk.models import BaseLlm, LlmRequest, LlmResponse
@@ -6,7 +7,9 @@ from google.genai import types
 from pydantic import PrivateAttr
 from starlette.testclient import TestClient
 
+from app.knowledge.store import LocalStore
 from app.main import create_app
+from tests.knowledge.knowledge_file import write_knowledge
 
 GREETING = (
     "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. "
@@ -54,8 +57,15 @@ def model() -> MockModel:
 
 
 @pytest.fixture
-def client(model: MockModel) -> TestClient:
-    return TestClient(create_app(model))
+def store(tmp_path: Path) -> LocalStore:
+    store = LocalStore(tmp_path / "store")
+    store.publish(write_knowledge(tmp_path / "new.sqlite"))
+    return store
+
+
+@pytest.fixture
+def client(model: MockModel, store: LocalStore) -> TestClient:
+    return TestClient(create_app(model, store))
 
 
 def sent_texts(request: LlmRequest) -> list[str | None]:
@@ -93,13 +103,21 @@ def test_a_malformed_body_answers_422_without_repeating_it(
 
 
 @pytest.mark.parametrize("answer", [None, ""])
-def test_no_answer_from_the_model_answers_503(answer: str | None) -> None:
-    client = TestClient(create_app(MockModel(answer=answer)))
+def test_no_answer_from_the_model_answers_503(answer: str | None, store: LocalStore) -> None:
+    client = TestClient(create_app(MockModel(answer=answer), store))
     response = client.post("/chat", json={"message": "Hello"})
     assert response.status_code == 503
     assert response.json() == {"detail": "The Agent is unavailable"}
 
 
-def test_the_app_starts_without_a_key() -> None:
-    with TestClient(create_app()) as client:
+def test_the_app_starts_without_a_key(store: LocalStore) -> None:
+    with TestClient(create_app(store=store)) as client:
         assert client.get("/nope").status_code == 404
+
+
+def test_without_knowledge_the_agent_is_unavailable(model: MockModel, tmp_path: Path) -> None:
+    client = TestClient(create_app(model, LocalStore(tmp_path / "empty")))
+    response = client.post("/chat", json={"message": "Hello"})
+    assert response.status_code == 503
+    assert response.json() == {"detail": "The Agent is unavailable"}
+    assert model.requests == []

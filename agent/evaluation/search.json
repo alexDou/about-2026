@@ -1,0 +1,461 @@
+[
+  {
+    "kind": "name",
+    "question": "Has Alex used Kafka?",
+    "names": [
+      "Kafka"
+    ],
+    "pages": [
+      "site/skills/kafka",
+      "site/roles/2"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "What did Alex do at Tipico?",
+    "names": [
+      "Tipico"
+    ],
+    "pages": [
+      "site/roles/2"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Streembit",
+    "names": [
+      "Streembit"
+    ],
+    "pages": [
+      "site/roles/3",
+      "experiences/2026-12-21-my-path"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Does Alex know ScyllaDB?",
+    "names": [
+      "ScyllaDB"
+    ],
+    "pages": [
+      "site/skills/scylladb",
+      "experiences/2026-12-19-where-data-lives"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "What is fast-crew?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-21-ai-inside-products"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Yii2 experience",
+    "names": [
+      "Yii2",
+      "Yii"
+    ],
+    "pages": [
+      "site/skills/phpFrameworks",
+      "site/roles/4"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "What does Alex know about MVCC in Postgres?",
+    "names": [
+      "PostgreSQL",
+      "Postgres"
+    ],
+    "pages": [
+      "wiki/concepts/postgres-acid-mvcc-wal"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Leptos or Sycamore?",
+    "names": [
+      "Leptos",
+      "Sycamore"
+    ],
+    "pages": [
+      "wiki/comparisons/leptos-vs-sycamore"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Four thieves vinegar",
+    "names": [],
+    "pages": [
+      "wiki/recipes/four-thieves-vinegar"
+    ]
+  },
+  {
+    "kind": "name",
+    "question": "Which certificates does Alex have from Udemy?",
+    "names": [
+      "Udemy"
+    ],
+    "pages": [
+      "site/certificates"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "When does Alex build a custom solution instead of paying for one?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-build-or-buy"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "How does Alex move a live system to a new version?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-evolving-a-running-system",
+      "site/takeovers/applicationModernisation"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "How does Alex decide whether an unproven tool is safe to adopt?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-21-picking-up-new-technologies",
+      "site/takeovers/emergingTechnologies"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "How does Alex keep code written by a machine under control?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-working-with-ai-agents",
+      "experiences/2026-12-21-quality-and-safety-in-production",
+      "site/takeovers/aiDrivenDevelopment",
+      "site/takeovers/qualityAndSecurityGates"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "What does Alex do in his free time?",
+    "names": [],
+    "pages": [
+      "site/hobbies",
+      "experiences/2026-12-21-life-outside-work"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "How does Alex pass knowledge on to colleagues?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-21-working-in-a-team",
+      "site/takeovers/mentoring",
+      "site/takeovers/experienceExchange"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "How does Alex make a slow web page load faster?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-21-frontend-at-scale",
+      "site/takeovers/performanceAndSeo",
+      "site/skills/frontendPerformance"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "Has Alex built software for doctors, politicians or public authorities?",
+    "names": [],
+    "pages": [
+      "site/roles/4"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "Why should business rules not depend on the database?",
+    "names": [],
+    "pages": [
+      "concepts/clean-architecture",
+      "concepts/hexagonal-architecture",
+      "concepts/onion-architecture",
+      "concepts/dependency-inversion-principle",
+      "concepts/videos/clean-architecture-deep-dive"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "Why don't Python threads speed up number crunching?",
+    "names": [
+      "Python"
+    ],
+    "pages": [
+      "wiki/concepts/python-gil-memory-model",
+      "wiki/concepts/python-threads-processes-asyncio"
+    ]
+  },
+  {
+    "kind": "meaning",
+    "question": "What can I eat for healthy joints?",
+    "names": [],
+    "pages": [
+      "wiki/queries/joint-nutrient-food-sources",
+      "wiki/entities/collagen",
+      "wiki/entities/bone-broth",
+      "wiki/entities/chondroprotectors"
+    ]
+  },
+  {
+    "kind": "german",
+    "question": "Wie geht Alex mit technischen Schulden um?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-evolving-a-running-system",
+      "site/skills/refactoring",
+      "site/takeovers/refactoring"
+    ]
+  },
+  {
+    "kind": "german",
+    "question": "Was hat Alex bei Autodoc gemacht?",
+    "names": [
+      "Autodoc"
+    ],
+    "pages": [
+      "site/roles/1"
+    ]
+  },
+  {
+    "kind": "german",
+    "question": "Welche Erfahrung hat Alex mit Barrierefreiheit?",
+    "names": [],
+    "pages": [
+      "site/skills/standardsAccessibility",
+      "site/takeovers/accessibleResponsiveUis"
+    ]
+  },
+  {
+    "kind": "german",
+    "question": "Wie startet Alex ein neues Projekt?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-development-process",
+      "site/takeovers/ideaToMvp"
+    ]
+  },
+  {
+    "kind": "spanish",
+    "question": "¿Qué experiencia tiene Alex con videoconferencias?",
+    "names": [],
+    "pages": [
+      "site/roles/3",
+      "site/skills/webrtc",
+      "site/roles/4",
+      "site/takeovers/p2pAndRealTime"
+    ]
+  },
+  {
+    "kind": "spanish",
+    "question": "¿Cómo revisa Alex el código de otros?",
+    "names": [],
+    "pages": [
+      "site/skills/codeReview",
+      "site/takeovers/codeReview",
+      "experiences/2026-12-21-quality-and-safety-in-production"
+    ]
+  },
+  {
+    "kind": "spanish",
+    "question": "¿Cuándo conviene pasar de un monolito a microservicios?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-evolving-a-running-system",
+      "wiki/concepts/microservices-distributed-monolith",
+      "concepts/videos/microservices-decomposition"
+    ]
+  },
+  {
+    "kind": "russian",
+    "question": "Как Алекс работает с ИИ-агентами?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-working-with-ai-agents",
+      "site/takeovers/aiAgentsOrchestration",
+      "site/takeovers/aiDrivenDevelopment"
+    ]
+  },
+  {
+    "kind": "russian",
+    "question": "Каким спортом занимается Алекс?",
+    "names": [],
+    "pages": [
+      "site/hobbies",
+      "experiences/2026-12-21-life-outside-work"
+    ]
+  },
+  {
+    "kind": "russian",
+    "question": "Чем полезен кефир?",
+    "names": [],
+    "pages": [
+      "wiki/entities/kefir"
+    ]
+  },
+  {
+    "kind": "ambiguous",
+    "question": "Testing",
+    "names": [],
+    "pages": [
+      "site/skills/jestVitestMocha",
+      "site/skills/pytest",
+      "site/skills/cypressPlaywright",
+      "site/skills/rtlMsw",
+      "site/skills/dddTddBdd",
+      "site/skills/cucumber",
+      "site/takeovers/testFirstStrategy"
+    ]
+  },
+  {
+    "kind": "ambiguous",
+    "question": "What does Alex think about architecture?",
+    "names": [],
+    "pages": [
+      "site/skills/frontendArchitecture",
+      "site/takeovers/frontendArchitecture",
+      "site/skills/cleanCode",
+      "concepts/clean-architecture"
+    ]
+  },
+  {
+    "kind": "ambiguous",
+    "question": "Is Alex good with data?",
+    "names": [],
+    "pages": [
+      "experiences/2026-12-19-where-data-lives",
+      "site/takeovers/databaseOptimisation",
+      "site/skills/postgresMysql"
+    ]
+  },
+  {
+    "kind": "ambiguous",
+    "question": "Agents",
+    "names": [
+      "Agents"
+    ],
+    "pages": [
+      "experiences/2026-12-19-working-with-ai-agents",
+      "site/skills/agentCreation",
+      "site/takeovers/aiAgentsOrchestration"
+    ]
+  },
+  {
+    "kind": "german",
+    "question": "Kennt Alex Rust?",
+    "names": [
+      "Rust"
+    ],
+    "pages": [
+      "site/skills/rust"
+    ]
+  },
+  {
+    "kind": "ambiguous",
+    "question": "Is Alex open to relocating to Munich?",
+    "names": [],
+    "pages": [
+      "site/profile"
+    ]
+  },
+  {
+    "kind": "none",
+    "question": "What is Alex's favourite film?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Does Alex have a driving licence?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Has Alex worked with Ruby on Rails?",
+    "names": [
+      "Ruby on Rails",
+      "Ruby"
+    ],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "How do I bake sourdough bread?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "What will the weather be like in Berlin tomorrow?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Who won the football World Cup in 1998?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Hat Alex Haustiere?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "¿Toca Alex algún instrumento musical?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Какая машина у Алекса?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Which military service did Alex do?",
+    "names": [],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Does Alex know Angular?",
+    "names": [
+      "Angular"
+    ],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Is Alex familiar with Oracle?",
+    "names": [
+      "Oracle"
+    ],
+    "pages": []
+  },
+  {
+    "kind": "none",
+    "question": "Does Alex have experience with Salesforce?",
+    "names": [
+      "Salesforce"
+    ],
+    "pages": []
+  }
+]
