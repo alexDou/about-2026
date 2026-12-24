@@ -368,6 +368,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 
 **From Unit 4**:
 - The Owner's domain on Cloudflare, with Email Routing and the Owner's mailbox verified as a destination.
+  - To settle before the move: `doox.sbs` already receives mail on the Owner's own server, and Email Routing on the domain would replace its MX record and take over that mail.
 - The Worker secrets (`MAIL_FROM`, `MAIL_TO`, `ALTCHA_HMAC_KEY`).
 - The WAF rate-limiting rule on `/api/*`.
 - The rate limiter (portfolio-vd9x): Durable Objects, the `429` and its message in the form, as decided in Unit 4's "Rate limit".
