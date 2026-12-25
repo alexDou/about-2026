@@ -1,0 +1,40 @@
+/*
+ * The chat's light surface: palette text is hard to read on the Panel's own blue. The Conversation
+ * takes the room there is, so the input stands at the bottom however short the Conversation.
+ */
+.chat-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  border-radius: 0.5rem;
+  background: var(--panel-what-i-do);
+  color: var(--text-on-light);
+}
+
+.chat-panel__conversation {
+  display: grid;
+  align-content: start;
+  gap: var(--element-distance-standard);
+  padding: var(--element-distance-standard);
+}
+
+/* Stays at the window's bottom while the Conversation scrolls under it. */
+.chat-panel__input {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.75rem var(--element-distance-standard);
+  border-top: 0.0625rem solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: var(--panel-what-i-do);
+}
+
+/* A phone: the surface runs from edge to edge. */
+@media (width < 35.5rem) {
+  .chat-panel,
+  .chat-panel__input {
+    border-radius: 0;
+  }
+}

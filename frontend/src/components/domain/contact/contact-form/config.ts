@@ -40,9 +40,6 @@ export const FIELD_ERROR = {
   tooLong: "tooLong",
 } as const;
 
-/** The counter shows once a field holds more than this share of its limit. */
-export const COUNTER_FROM = 0.8;
-
 /** What the form tells the Visitor about the last attempt, above the Send button. */
 export const FORM_NOTICE = {
   invalidFields: "invalidFields",

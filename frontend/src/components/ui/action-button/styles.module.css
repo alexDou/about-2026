@@ -1,6 +1,6 @@
-/* As tall as the row's other control, with rounded ends, in the page's own colour. */
+/* As tall as the row's other control, with rounded ends, in the page's button colour. */
 .action-button {
-  /* A bit darker than the page's own colour, for the hover. */
+  /* A bit darker than the button's colour, for the hover. */
   --action-button-hover: color-mix(in srgb, var(--action-button-background), black 12%);
 
   height: var(--control-height);
@@ -16,13 +16,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The page's own colour, by the Panel the button sits on. */
+/* The button's colour, by the Panel it sits on: Skills' and What I do's own. */
 .action-button--skills {
   --action-button-background: var(--panel-skills);
 }
 
 .action-button--what-i-do {
   --action-button-background: var(--panel-what-i-do);
+}
+
+/* Dark, with light text and the corners of the input beside it; lighter on hover, not darker. */
+.action-button--chat {
+  --action-button-background: var(--panel-about);
+  --action-button-hover: color-mix(in srgb, var(--action-button-background), white 15%);
+
+  border-radius: 0.25rem;
+  color: var(--panel-what-i-do);
 }
 
 .action-button:hover {

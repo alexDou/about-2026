@@ -65,10 +65,11 @@ function unformattable(messages: Record<string, unknown>): string[] {
 const en = (id: string) => format(enMessages, id);
 
 describe("English message files", () => {
-  it("include the site, the Landing, Explore, the offline note, About, Skills and What I do", () => {
+  it("include the site, the Landing, Explore, the offline note, About, Skills, Chat and What I do", () => {
     expect(EN_FILES.map((file) => file.area)).toEqual(
       expect.arrayContaining([
         "about",
+        "chat",
         "explore",
         "landing",
         "offline",
@@ -127,7 +128,7 @@ describe("English messages", () => {
       about: undefined,
       whatIDo: "3 Takeovers",
       skills: undefined,
-      chatWithMe: "AI agent trained on my data",
+      chatWithMe: "AI agent that knows my work",
       contact: undefined,
     });
   });
@@ -141,6 +142,12 @@ describe("English messages", () => {
         "landing.status.down",
       ].map(en),
     ).toEqual(["Portfolio A.Durnev", "API: checking", "API: ok", "API: down"]);
+  });
+
+  it("greet as an AI that can make mistakes and whose Conversations are kept for 30 days", () => {
+    expect(en("chat.greeting")).toBe(
+      "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. Conversations are kept for 30 days to improve my answers, so please don't share personal details.",
+    );
   });
 
   it("explain the offline note", () => {

@@ -6,11 +6,12 @@ import type { TActionButtonPanel, TActionButtonProps } from "./types";
 const PANEL_CLASSES: Record<TActionButtonPanel, string> = {
   [ACTION_BUTTON_PANELS.skills]: "action-button--skills",
   [ACTION_BUTTON_PANELS.whatIDo]: "action-button--what-i-do",
+  [ACTION_BUTTON_PANELS.chat]: "action-button--chat",
 };
 
 /**
- * A button for a page's controls (Shuffle, Copy skills): as tall as the row's other controls,
- * rounded, in the colour of the page it sits on.
+ * A button for a page's controls (Shuffle, Copy skills, Send): as tall as the row's other
+ * controls, rounded, in the button colour of the page it sits on.
  */
 export function ActionButton({ label, panel, onClick }: TActionButtonProps) @{
   <button

@@ -50,7 +50,7 @@ describe("Explore", () => {
         "About",
         `What I do${count} Takeovers`,
         "Skills",
-        "Chat with meAI agent trained on my data",
+        "Chat with meAI agent that knows my work",
         "Contact",
       ]);
     });
@@ -107,7 +107,7 @@ describe("Explore", () => {
     it("shows no Sublabels", async () => {
       await renderExploreAt("/skills");
       expect(screen.queryByText(/^\d+ Takeovers$/)).not.toBeInTheDocument();
-      expect(screen.queryByText("AI agent trained on my data")).not.toBeInTheDocument();
+      expect(screen.queryByText("AI agent that knows my work")).not.toBeInTheDocument();
     });
 
     it("opens another Panel, as a new history entry, on a click on its Stripe", async () => {

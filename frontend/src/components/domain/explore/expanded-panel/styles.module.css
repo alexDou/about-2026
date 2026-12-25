@@ -1,12 +1,11 @@
 /*
  * The page and its close button, in the Expanded panel's slot (and its tone, see Slot); the page
  * scrolls with the document. Both share one grid cell: the button adds no room of its own, it
- * sits in the page's side padding.
+ * sits in the page's side padding. The cell is as tall as the slot at least, for a page that fills it.
  */
 .expanded-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
 }
 
 .expanded-panel__page {

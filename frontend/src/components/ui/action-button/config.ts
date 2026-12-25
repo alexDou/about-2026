@@ -1,5 +1,6 @@
-/** The pages a button sits on: it takes that page's own colour. */
+/** The pages a button sits on: each has a colour for its buttons. */
 export const ACTION_BUTTON_PANELS = {
   skills: "skills",
   whatIDo: "whatIDo",
+  chat: "chat",
 } as const;

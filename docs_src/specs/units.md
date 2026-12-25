@@ -418,30 +418,30 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - The state: format version, Conversation id, expiry, messages sent, Unrelated prompts, earlier turns. The Agent signs it, the Worker and the Agent both check it with the same secret.
   - An answer holds at most 2,000 characters, so a full Conversation's state stays under 400,000.
 - **Look**: the chat sits on a `#d1dcd9` surface, because palette text reaches only about 3:1 on the Panel's `#4c839f` (Unit 1). One centred column, the Visitor's messages on the right, the Agent's on the left, the input fixed at the bottom; full width on a phone. The site's fonts and palette only. Answers are plain text, in which an `https://` address becomes a link. While the backend is down, Unit 1's offline note takes the chat's place.
-- **Greeting** (approved): "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. Conversations are kept for 30 days to improve my answers, so please don't share personal details."
+- **Greeting** (approved), the page's subtitle under "Chat with me", not a message: "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. Conversations are kept for 30 days to improve my answers, so please don't share personal details."
 - **Sublabel** (approved): "AI agent that knows my work".
 - **Link to Contact**: a plain link to the Contact Panel under the answer. Nothing is carried over.
-- **Starter questions** (approved): three, picked at random from these 20, gone after the first message:
-  1. What does Alex do best?
-  2. What kind of role is Alex looking for, and where?
-  3. How does Alex start a new project?
-  4. When does Alex build a custom solution?
-  5. How does Alex approach a component library?
-  6. How does Alex approach a major rewrite?
-  7. How does Alex move a live system to a new version?
-  8. Monolith or microservices: where does Alex start?
-  9. What does Alex prefer for micro-frontends?
-  10. How does Alex keep a large frontend fast?
-  11. How does Alex approach a code review?
-  12. How does Alex decide on a new technology?
-  13. How does Alex like to work in a team?
-  14. How does Alex approach secure peer-to-peer apps?
-  15. What has Alex built for video conferencing?
-  16. How does Alex work with AI agents?
-  17. How does Alex keep AI-written code safe?
-  18. What has Alex built with AI?
-  19. What does Alex do outside work?
-  20. Which languages does Alex speak?
+- **Starter questions** (approved): three, picked at random from these 20, shown as links under the input; a click sends one; gone after the first message:
+  1. Why should I hire him?
+  2. What kind of role would fit him, and where?
+  3. How to start a new project?
+  4. Custom solution or third-party product?
+  5. Any advice on a component library?
+  6. How to approach a major rewrite?
+  7. How to move a live system to a new version?
+  8. Monolith or microservices: how to make a choice?
+  9. What about micro-frontends?
+  10. How to keep a large frontend fast?
+  11. How to approach a code review?
+  12. When does a new technology fit?
+  13. How to work well in a team?
+  14. How to approach secure peer-to-peer apps?
+  15. Do coding skills still matter?
+  16. How to work with AI agents?
+  17. How to keep AI-written code safe?
+  18. How to build projects with AI?
+  19. What are his hobbies?
+  20. Which languages does he speak, and how well?
 - **Other texts** (proposed, the Owner approves them in 7.8):
   - Thinking: "Thinking…"
   - Withdrawn or blocked: "I can't answer that one. Try asking about Alex's work, skills or approach."

@@ -16,7 +16,7 @@ describe("PanelSubLabel", () => {
 
   it("shows its message as plain text, not a link", () => {
     render(PanelSubLabel, { props: { panel: "chatWithMe" }, wrapper });
-    expect(screen.getByText("AI agent trained on my data")).toBeInTheDocument();
+    expect(screen.getByText("AI agent that knows my work")).toBeInTheDocument();
     expect(screen.queryByRole("link")).toBeNull();
   });
 

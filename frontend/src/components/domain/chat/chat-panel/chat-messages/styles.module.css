@@ -1,0 +1,47 @@
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  /* Not `none`: Safari's screen reader then no longer calls it a list. */
+  list-style-type: "";
+}
+
+/* A message is as wide as its text, and leaves room on the other sender's side. */
+.chat-messages__message {
+  max-width: 85%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+}
+
+.chat-messages__message--agent {
+  align-self: flex-start;
+  background: var(--color-field);
+  color: var(--text-on-light);
+}
+
+.chat-messages__message--visitor {
+  align-self: flex-end;
+  background: var(--panel-about);
+  color: var(--text-on-dark);
+}
+
+/* Out of sight but read by screen readers, as Heading's hidden variant. */
+.chat-messages__sender {
+  display: block;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The Visitor's own line breaks show; a long word or address breaks rather than overflows. */
+.chat-messages__text {
+  margin: 0;
+  line-height: var(--line-height-site);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

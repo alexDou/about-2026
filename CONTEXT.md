@@ -123,12 +123,13 @@ Everything the Agent knows about the Owner: Panel content and the Vault, its Cov
 _Avoid_: training data, knowledge base, memory
 
 **Conversation**:
-What one Visitor and the Agent say to each other, from the greeting until the Visitor reloads,
-starts a new one, or the Agent closes it. The Agent remembers nothing from earlier Conversations.
+What one Visitor and the Agent say to each other, from the Visitor's first message until the Visitor
+reloads, starts a new one, or the Agent closes it. The Agent remembers nothing from earlier
+Conversations.
 _Avoid_: session, thread, history, memory
 
 **Starter question**:
-A ready-made question shown under the Agent's greeting that a Visitor can send with one click.
+A ready-made question shown under the chat's input that a Visitor can send with one click.
 _Avoid_: suggestion, default prompt, example
 
 **Unrelated prompt**:

@@ -1,0 +1,46 @@
+.starter-questions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.625rem;
+  /* A fieldset's own frame, and its refusal to be narrower than its content. */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.7rem;
+}
+
+/*
+ * Looks like a link, and is a button in the markup: it sends a message and leads to no address.
+ * The minimum height is WCAG 2.5.8's 24px for a target, taller than the small text.
+ */
+.starter-questions__question {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-on-light);
+  font: inherit;
+  font-style: italic;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.starter-questions__question:focus-visible {
+  outline: 0.125rem solid var(--panel-about);
+  outline-offset: 0.125rem;
+}
+
+/* A phone: a line for each question, so nothing to separate. */
+@media (width < 35.5rem) {
+  .starter-questions {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .starter-questions__separator {
+    display: none;
+  }
+}

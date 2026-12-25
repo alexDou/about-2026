@@ -1,5 +1,6 @@
 import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import about from "./about.json";
+import chat from "./chat.json";
 import contact from "./contact.json";
 import explore from "./explore.json";
 import landing from "./landing.json";
@@ -15,6 +16,7 @@ const files = {
   ...offline,
   ...about,
   ...skills,
+  ...chat,
   ...contact,
   ...whatIDo,
 };

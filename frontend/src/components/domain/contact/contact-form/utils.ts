@@ -1,5 +1,6 @@
+import { nearLimit } from "@/utils/near-limit";
 import { CONTACT_LIMITS, contactRequestSchema } from "../../../../services/api";
-import { COUNTER_FROM, FIELD_ERROR } from "./config";
+import { FIELD_ERROR } from "./config";
 import type { TContactFieldName, TFieldError } from "./types";
 
 /** What is wrong with a field's value, by the same rules the request is checked by. */
@@ -14,7 +15,7 @@ export function characterCount(value: string): number {
   return Array.from(value.trim()).length;
 }
 
-/** Whether a field's counter shows: once the value is past its share of the limit. */
+/** Whether a field's counter shows: once the value is near its limit. */
 export function showsCounter(field: TContactFieldName, value: string): boolean {
-  return characterCount(value) > CONTACT_LIMITS[field] * COUNTER_FROM;
+  return nearLimit(characterCount(value), CONTACT_LIMITS[field]);
 }

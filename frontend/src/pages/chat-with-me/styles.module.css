@@ -1,6 +1,30 @@
+/*
+ * As tall as the Expanded panel at least (`min-height`: the page is a block in it, so stretching
+ * cannot reach), with the chat taking the height the heading leaves.
+ */
 .chat-with-me-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--element-distance-standard);
+  min-height: 100%;
   max-width: 60rem;
   margin: 0 auto;
   /* Room at the top, above the heading; the close button sits in the side padding. */
   padding: 4rem var(--element-distance-standard);
+}
+
+/*
+ * A phone: the chat runs from edge to edge, the close button sits in the chat's own padding, and
+ * the heading, the greeting and the offline note keep the side padding.
+ */
+@media (width < 35.5rem) {
+  .chat-with-me-page {
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+
+  .chat-with-me-page__intro {
+    padding-inline: var(--element-distance-standard);
+  }
 }

@@ -32,4 +32,9 @@ describe("ActionButton", () => {
     renderButton(undefined, ACTION_BUTTON_PANELS.skills);
     expect(screen.getByRole("button")).toHaveClass("action-button--skills");
   });
+
+  it("has a class for Chat with me as well", () => {
+    renderButton(undefined, ACTION_BUTTON_PANELS.chat);
+    expect(screen.getByRole("button")).toHaveClass("action-button--chat");
+  });
 });

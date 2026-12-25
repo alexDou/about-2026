@@ -1,0 +1,178 @@
+{
+  "chat.conversation.label": [
+    {
+      "type": 0,
+      "value": "Conversation"
+    }
+  ],
+  "chat.greeting": [
+    {
+      "type": 0,
+      "value": "Hi, I'm Alex's AI agent. Ask me about Alex's work, skills and approach. I can make mistakes. Conversations are kept for 30 days to improve my answers, so please don't share personal details."
+    }
+  ],
+  "chat.input.counter": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "chat.input.label": [
+    {
+      "type": 0,
+      "value": "What do you want to know?"
+    }
+  ],
+  "chat.input.send": [
+    {
+      "type": 0,
+      "value": "Send"
+    }
+  ],
+  "chat.sender.agent": [
+    {
+      "type": 0,
+      "value": "AI agent:"
+    }
+  ],
+  "chat.sender.visitor": [
+    {
+      "type": 0,
+      "value": "You:"
+    }
+  ],
+  "chat.starter.aiAgents": [
+    {
+      "type": 0,
+      "value": "How to work with AI agents?"
+    }
+  ],
+  "chat.starter.aiCodeSafety": [
+    {
+      "type": 0,
+      "value": "How to keep AI-written code safe?"
+    }
+  ],
+  "chat.starter.best": [
+    {
+      "type": 0,
+      "value": "Why should I hire him?"
+    }
+  ],
+  "chat.starter.builtWithAi": [
+    {
+      "type": 0,
+      "value": "How to build projects with AI?"
+    }
+  ],
+  "chat.starter.codeReview": [
+    {
+      "type": 0,
+      "value": "How to approach a code review?"
+    }
+  ],
+  "chat.starter.codingSkills": [
+    {
+      "type": 0,
+      "value": "Do coding skills still matter?"
+    }
+  ],
+  "chat.starter.componentLibrary": [
+    {
+      "type": 0,
+      "value": "Any advice on a component library?"
+    }
+  ],
+  "chat.starter.customSolution": [
+    {
+      "type": 0,
+      "value": "Custom solution or third-party product?"
+    }
+  ],
+  "chat.starter.label": [
+    {
+      "type": 0,
+      "value": "Starter questions"
+    }
+  ],
+  "chat.starter.languages": [
+    {
+      "type": 0,
+      "value": "Which languages does he speak, and how well?"
+    }
+  ],
+  "chat.starter.largeFrontend": [
+    {
+      "type": 0,
+      "value": "How to keep a large frontend fast?"
+    }
+  ],
+  "chat.starter.microFrontends": [
+    {
+      "type": 0,
+      "value": "What about micro-frontends?"
+    }
+  ],
+  "chat.starter.migration": [
+    {
+      "type": 0,
+      "value": "How to move a live system to a new version?"
+    }
+  ],
+  "chat.starter.monolith": [
+    {
+      "type": 0,
+      "value": "Monolith or microservices: how to make a choice?"
+    }
+  ],
+  "chat.starter.newProject": [
+    {
+      "type": 0,
+      "value": "How to start a new project?"
+    }
+  ],
+  "chat.starter.newTechnology": [
+    {
+      "type": 0,
+      "value": "When does a new technology fit?"
+    }
+  ],
+  "chat.starter.outsideWork": [
+    {
+      "type": 0,
+      "value": "What are his hobbies?"
+    }
+  ],
+  "chat.starter.peerToPeer": [
+    {
+      "type": 0,
+      "value": "How to approach secure peer-to-peer apps?"
+    }
+  ],
+  "chat.starter.rewrite": [
+    {
+      "type": 0,
+      "value": "How to approach a major rewrite?"
+    }
+  ],
+  "chat.starter.role": [
+    {
+      "type": 0,
+      "value": "What kind of role would fit him, and where?"
+    }
+  ],
+  "chat.starter.teamwork": [
+    {
+      "type": 0,
+      "value": "How to work well in a team?"
+    }
+  ]
+}

@@ -32,6 +32,12 @@ describe("ActionButton stylesheet", () => {
     );
   });
 
+  it("is light text on the About colour on Chat", () => {
+    const chat = rule(".action-button--chat");
+    expect(chat).toMatch(/--action-button-background:\s*var\(--panel-about\)/);
+    expect(chat).toMatch(/[^-]color:\s*var\(--panel-what-i-do\)/);
+  });
+
   it("is a darker colour on hover, reached with a short transition", () => {
     expect(rule(".action-button:hover")).toMatch(
       /background(-color)?:\s*var\(--action-button-hover\)/,

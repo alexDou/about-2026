@@ -1,10 +1,11 @@
 import { startTransition, useState } from "octane";
+import { shuffled } from "@/utils/shuffled";
 import { CopyTakeovers } from "./copy-takeovers";
 import { TakeoverCards } from "./takeover-cards";
 import { ShuffleButton } from "./shuffle-button";
 import styles from "./styles.module.css";
 import type { TTakeoverBoardProps } from "./types";
-import { reshuffled, shuffled } from "./utils";
+import { reshuffled } from "./utils";
 
 /**
  * The Takeovers as the Visitor deals them: a row of controls (Shuffle on the left, Copy takeovers
