@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T16:30:46Z
+updated_at: 2026-12-25T06:54:31Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-j65s
@@ -24,7 +24,8 @@ The ADK Agent with its core prompt and tools, following the spec's "Answers" dec
 ## Acceptance criteria
 
 - [ ] Speaks as itself, names the Owner as Alex and "he", answers in the Visitor's language
-- [ ] Documented facts, general knowledge and missing evidence are told apart as the spec says; nothing about the Owner is made up
+- [ ] Documented facts, inferred answers, general knowledge and missing evidence are told apart as the spec says; nothing about the Owner is made up
+- [ ] A question about the Owner that the sources settle without stating the answer gets the conclusion and what it rests on, however it is worded; what the spec excludes is never inferred
 - [ ] Covers are worked into answers in varied words; achievements and commercial results are never quoted
 - [ ] Off-limits topics: salary, rates and reasons for leaving a Role point to Contact; the others are declined briefly
 - [ ] Unrelated prompts are counted in code, not by the model: refusal, refusal with a warning, then the Conversation closes

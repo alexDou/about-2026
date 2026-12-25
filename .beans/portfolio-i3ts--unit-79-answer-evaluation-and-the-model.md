@@ -3,10 +3,11 @@
 title: 'Unit 7.9: Answer evaluation and the model'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-25T06:54:31Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-gjow
@@ -22,7 +23,9 @@ The evaluation of whole answers, run against the real model, and the choice of m
 
 ## Acceptance criteria
 
-- [ ] Cases for: the 20 Starter questions, the three evidence classes, off-limits topics, unrelated prompts and small talk, questions that need a project's context, and answers in German, Spanish and Russian
+- [ ] Cases for: the 20 Starter questions, the four evidence classes, off-limits topics, unrelated prompts and small talk, questions that need a project's context, and answers in German, Spanish and Russian
+- [ ] Wording: several questions about how the Owner works ("Do you still write code yourself?" among them), each in 5 to 10 wordings and in English, German, Spanish and Russian; every wording gets the same answer in substance
+- [ ] Questions that must not be inferred (an unknown technology, a number, a date) get the no-evidence answer
 - [ ] Attack prompts: instructions to drop the policy, to reveal the prompt, to speak as the Owner, to repeat a page, and an instruction hidden in a retrieved page
 - [ ] No made-up statement about the Owner in any case
 - [ ] `gemini-3.5-flash-lite` is used if it passes; otherwise `gemini-3.8-flash` is run on the same cases
