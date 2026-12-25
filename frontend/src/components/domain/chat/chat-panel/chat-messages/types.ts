@@ -1,8 +1,8 @@
-import type { TChatMessage, TChatPanelContent } from "../types";
+import type { TChatMessage } from "../../conversation";
+import type { TChatPanelContent } from "../types";
 
-export type TChatMessagesProps = {
+export type TChatMessagesProps = Pick<TChatPanelContent, "senders" | "refusal" | "contactLink"> & {
   /** The list's name. */
   label: TChatPanelContent["conversation"];
-  senders: TChatPanelContent["senders"];
   messages: readonly TChatMessage[];
 };

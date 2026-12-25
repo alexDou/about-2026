@@ -13,10 +13,18 @@ const PANEL_CLASSES: Record<TActionButtonPanel, string> = {
  * A button for a page's controls (Shuffle, Copy skills, Send): as tall as the row's other
  * controls, rounded, in the button colour of the page it sits on.
  */
-export function ActionButton({ label, panel, onClick }: TActionButtonProps) @{
+export function ActionButton({
+  label,
+  panel,
+  disabled = false,
+  buttonRef,
+  onClick,
+}: TActionButtonProps) @{
   <button
+    ref={buttonRef}
     type="button"
     class={[styles["action-button"], styles[PANEL_CLASSES[panel]]]}
+    disabled={disabled}
     onClick={onClick}
   >
     {label}

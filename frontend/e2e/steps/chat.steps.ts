@@ -154,8 +154,10 @@ When("I send {int} chat messages", async function (this: PortfolioWorld, count: 
   for (let number = 1; number <= count; number++) {
     await input(this).fill(`Message ${number}`);
     await input(this).press("Enter");
+    // The next message waits for this one's answer.
+    await expect(messages(this)).toHaveCount(number * 2);
+    await expect(this.page.getByRole("button", { name: "Send" })).toBeEnabled();
   }
-  await expect(messages(this)).toHaveCount(count);
 });
 
 Then("the page is taller than the window", async function (this: PortfolioWorld) {
@@ -178,6 +180,34 @@ Then(
     expect(chat.y + chat.height).toBeGreaterThan(window.height);
     expect(field.y + field.height).toBeLessThanOrEqual(window.height);
     expect(field.y).toBeGreaterThan(window.height / 2);
+  },
+);
+
+When("I scroll to the top of the page", async function (this: PortfolioWorld) {
+  await this.page.evaluate(() => window.scrollTo(0, 0));
+});
+
+/** The lower edge of a message is in the window and not behind the input. */
+const endInView = (world: PortfolioWorld, nr: number) =>
+  expect(async () => {
+    const message = await box(messages(world).nth(nr - 1));
+    const field = await box(input(world));
+    expect(message.y + message.height).toBeGreaterThan(0);
+    expect(message.y + message.height).toBeLessThanOrEqual(field.y);
+  }).toPass({ timeout: 5000 });
+
+Then(
+  "message {int} stands in view above the chat's input",
+  async function (this: PortfolioWorld, nr: number) {
+    await endInView(this, nr);
+  },
+);
+
+Then(
+  "the end of message {int} stands in view above the chat's input",
+  async function (this: PortfolioWorld, nr: number) {
+    await expect(messages(this)).toHaveCount(nr);
+    await endInView(this, nr);
   },
 );
 

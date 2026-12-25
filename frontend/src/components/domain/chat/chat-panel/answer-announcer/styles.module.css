@@ -1,0 +1,10 @@
+/* Out of sight but read by screen readers, as Heading's hidden variant. */
+.answer-announcer {
+  display: block;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,5 +1,6 @@
 import { Given, Then, When } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
+import { CHALLENGE, expectSolved } from "../support/human-check.ts";
 import type { PortfolioWorld } from "../support/world.ts";
 
 const TRANSPARENT = "rgba(0, 0, 0, 0)";
@@ -146,23 +147,6 @@ Then("the page heading is in capitals", async function (this: PortfolioWorld) {
   );
 });
 
-/**
- * A challenge along the contract (`TChallengeResponse`): one the real widget can solve in the
- * browser, as the backend does not sign it here.
- */
-const CHALLENGE = {
-  parameters: {
-    algorithm: "PBKDF2/SHA-256",
-    cost: 1,
-    keyLength: 32,
-    keyPrefix: "00",
-    nonce: "00112233445566778899aabbccddeeff",
-    salt: "ffeeddccbbaa99887766554433221100",
-    expiresAt: 4_102_444_800,
-  },
-  signature: "e2e-stub-signature",
-};
-
 /** Stubs `GET /api/contact/challenge`, which the widget fetches when the form is submitted. */
 const stubChallenge = (world: PortfolioWorld) =>
   world.page.route("**/api/contact/challenge", async (route) => {
@@ -253,13 +237,7 @@ Then(
   async function (this: PortfolioWorld) {
     expect(this.contactRequests).toHaveLength(1);
     const { altcha } = this.contactRequests[0] as { altcha: string };
-    // The widget's payload: the challenge it was given and the solution it found.
-    const payload = JSON.parse(Buffer.from(altcha, "base64").toString("utf8")) as {
-      challenge: { parameters: unknown; signature: string };
-      solution: { counter: number; derivedKey: string };
-    };
-    expect(payload.challenge).toEqual(CHALLENGE);
-    expect(payload.solution.derivedKey.startsWith(CHALLENGE.parameters.keyPrefix)).toBe(true);
+    expectSolved(altcha);
   },
 );
 

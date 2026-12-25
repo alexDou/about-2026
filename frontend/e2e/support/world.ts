@@ -51,6 +51,8 @@ export class PortfolioWorld extends World {
   apiAnswers = 0;
   /** The bodies of the Contact requests the stubbed backend received (`contact.steps.ts`). */
   contactRequests: unknown[] = [];
+  /** The bodies of the chat messages the stubbed backend received (`conversation.steps.ts`). */
+  chatRequests: { message: string; altcha?: string; state?: string }[] = [];
   /** The titles of the What I do cards in the order a scenario noted them (`what-i-do.steps.ts`). */
   cardOrder: string[] = [];
   /** WebKit, Safari's engine, once a scenario asked for it. */

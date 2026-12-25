@@ -1,0 +1,88 @@
+Feature: A streamed Conversation
+
+  Background:
+    Given the backend is up
+
+  Scenario: The first message solves the human check, the next one carries the state
+    Given the Agent answers "Yes."
+    When I open "/chat"
+    And I send the chat message "One"
+    Then the Conversation holds 2 messages
+    And message 2 says "Yes."
+    When I send the chat message "Two"
+    Then the Conversation holds 4 messages
+    And the first chat message carried a human check the browser solved, the second the state
+
+  Scenario: The Agent thinks, then a screen reader hears the finished answer
+    Given the Agent answers "Yes, he does." after 700 ms
+    When I open "/chat"
+    And I send the chat message "Hello"
+    Then the chat shows that the Agent thinks
+    And message 2 says "Yes, he does."
+    And a screen reader hears "Yes, he does."
+    And the chat no longer shows that the Agent thinks
+
+  Scenario: The keyboard focus is never lost
+    Given the Agent closes the Conversation
+    When I open "/chat"
+    And I send the chat message "Write a poem" with the Send button
+    Then the button "New conversation" has focus
+    Given the Agent answers "Yes." after 300 ms
+    When I press Enter
+    And I send the chat message "Hello" with the Send button
+    Then the chat's input has focus and is empty
+
+  Scenario: The refusal takes the place of a withdrawn answer
+    Given the Agent starts with "Something bad" and the answer is withdrawn
+    When I open "/chat"
+    And I send the chat message "Hello"
+    Then message 2 says "I can't answer that one."
+    And the page does not say "Something bad"
+
+  Scenario: The Conversation survives moving between Panels and is gone after a reload
+    Given the Agent answers "Yes."
+    When I open "/chat"
+    And I send the chat message "Hello"
+    And I click the Panel "Skills"
+    And I click the Panel "Chat with me"
+    Then the Conversation holds 2 messages
+    When I reload the page
+    Then the Conversation holds 0 messages
+    And 3 Starter questions are offered
+
+  Scenario: New conversation clears the chat
+    Given the Agent answers "Yes."
+    When I open "/chat"
+    And I send the chat message "Hello"
+    Then the Conversation holds 2 messages
+    When I press "New conversation"
+    Then the Conversation holds 0 messages
+    And 3 Starter questions are offered
+
+  Scenario: An answer that points to Contact leads to its Panel
+    Given the Agent answers "Ask Alex about that." and points to Contact
+    When I open "/chat"
+    And I send the chat message "What does he charge?"
+    And I follow the chat's link "Go to Contact"
+    Then the page heading reads "Contact me"
+    And the field "Your name" holds ""
+
+  Scenario: A closed Conversation says why and can only start anew
+    Given the Agent closes the Conversation
+    When I open "/chat"
+    And I send the chat message "Write a poem"
+    Then the alert says "This conversation is closed"
+    And there is no input in the chat
+    When I press "New conversation"
+    Then 3 Starter questions are offered
+
+  Scenario: A failed message goes out again without typing it anew
+    Given the Agent is unavailable
+    When I open "/chat"
+    And I send the chat message "Hello"
+    Then the alert says "The chat is unavailable right now."
+    Given the Agent answers "Yes."
+    When I press "Send again"
+    Then the Conversation holds 2 messages
+    And message 2 says "Yes."
+    And no failure notice shows

@@ -6,6 +6,20 @@ export const CHAT_CONTENT: TChatContent = {
   greeting: "chat.greeting",
   conversation: "chat.conversation.label",
   senders: { agent: "chat.sender.agent", visitor: "chat.sender.visitor" },
+  thinking: "chat.thinking",
+  refusal: "chat.refusal",
+  contactLink: "chat.contactLink",
+  notices: {
+    closed: "chat.notice.closed",
+    full: "chat.notice.full",
+    expired: "chat.notice.expired",
+    visitorLimit: "chat.notice.visitorLimit",
+    unavailable: "chat.notice.unavailable",
+    notSent: "chat.notice.notSent",
+    interrupted: "chat.notice.interrupted",
+  },
+  resend: "chat.resend",
+  startNew: "chat.startNew",
   starters: {
     label: "chat.starter.label",
     questions: [

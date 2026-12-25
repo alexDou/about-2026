@@ -1,4 +1,10 @@
 {
+  "chat.contactLink": [
+    {
+      "type": 0,
+      "value": "Go to Contact"
+    }
+  ],
   "chat.conversation.label": [
     {
       "type": 0,
@@ -37,6 +43,60 @@
       "value": "Send"
     }
   ],
+  "chat.notice.closed": [
+    {
+      "type": 0,
+      "value": "This conversation is closed because it moved away from Alex's work. You can start a new one."
+    }
+  ],
+  "chat.notice.expired": [
+    {
+      "type": 0,
+      "value": "This conversation has expired. You can start a new one."
+    }
+  ],
+  "chat.notice.full": [
+    {
+      "type": 0,
+      "value": "This conversation has reached its limit. You can start a new one."
+    }
+  ],
+  "chat.notice.interrupted": [
+    {
+      "type": 0,
+      "value": "The answer was interrupted. Please try again."
+    }
+  ],
+  "chat.notice.notSent": [
+    {
+      "type": 0,
+      "value": "Your message wasn't sent. Please try again."
+    }
+  ],
+  "chat.notice.unavailable": [
+    {
+      "type": 0,
+      "value": "The chat is unavailable right now. You can reach Alex through Contact."
+    }
+  ],
+  "chat.notice.visitorLimit": [
+    {
+      "type": 0,
+      "value": "Too many messages from your connection. Please try again later."
+    }
+  ],
+  "chat.refusal": [
+    {
+      "type": 0,
+      "value": "I can't answer that one. Try asking about Alex's work, skills or approach."
+    }
+  ],
+  "chat.resend": [
+    {
+      "type": 0,
+      "value": "Send again"
+    }
+  ],
   "chat.sender.agent": [
     {
       "type": 0,
@@ -47,6 +107,12 @@
     {
       "type": 0,
       "value": "You:"
+    }
+  ],
+  "chat.startNew": [
+    {
+      "type": 0,
+      "value": "New conversation"
     }
   ],
   "chat.starter.aiAgents": [
@@ -173,6 +239,12 @@
     {
       "type": 0,
       "value": "How to work well in a team?"
+    }
+  ],
+  "chat.thinking": [
+    {
+      "type": 0,
+      "value": "Thinking…"
     }
   ]
 }

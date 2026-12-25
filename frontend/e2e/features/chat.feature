@@ -73,10 +73,28 @@ Feature: Chat Panel layout
   Scenario Outline: The input stays in view while a long Conversation scrolls
     Given the window is <width> by <height>
     And the backend is up
+    And the Agent answers "Yes."
     When I open "/chat"
     And I send 20 chat messages
     Then the page is taller than the window
     And the chat's input stays in view while the Conversation scrolls
+
+    Examples:
+      | width | height |
+      | 1280  | 800    |
+      | 390   | 844    |
+
+  Scenario Outline: A sent message and its long answer come into view in a long Conversation
+    Given the window is <width> by <height>
+    And the backend is up
+    And the Agent answers "Yes."
+    When I open "/chat"
+    And I send 10 chat messages
+    And the Agent now answers with 30 lines after 300 ms
+    And I scroll to the top of the page
+    And I send the chat message "And then?"
+    Then message 21 stands in view above the chat's input
+    And the end of message 22 stands in view above the chat's input
 
     Examples:
       | width | height |

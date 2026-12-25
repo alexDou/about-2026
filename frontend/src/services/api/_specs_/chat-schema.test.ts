@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { chatEventSchema, chatLimitResponseSchema, chatRequestSchema } from "../chat-schema";
 import {
   ALTCHA_MAX_LENGTH,
-  CHAT_CHALLENGE_URL,
   CHAT_STATUS,
   CONVERSATION_MAX_MESSAGES,
   CHAT_MESSAGE_MAX_LENGTH,
@@ -113,9 +112,5 @@ describe("the answers without a stream", () => {
   it("know no other limit", () => {
     const body = { detail: "Limit reached", limit: "country" };
     expect(chatLimitResponseSchema.safeParse(body).success).toBe(false);
-  });
-
-  it("the challenge is fetched under /api/chat", () => {
-    expect(CHAT_CHALLENGE_URL).toBe("/api/chat/challenge");
   });
 });

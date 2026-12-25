@@ -1,6 +1,12 @@
 import type { z } from "zod";
 import type { chatEventSchema, chatLimitResponseSchema, chatRequestSchema } from "./chat-schema";
-import type { CONTACT_FIELD_ERROR, CONTACT_OUTCOME, CONTACT_STATUS } from "./config";
+import type {
+  CHAT_FAILED,
+  CHAT_FAILURE,
+  CONTACT_FIELD_ERROR,
+  CONTACT_OUTCOME,
+  CONTACT_STATUS,
+} from "./config";
 import type { contactRequestSchema } from "./contact-schema";
 
 export type THealthResponse = {
@@ -53,6 +59,13 @@ export type TChatRequest = z.output<typeof chatRequestSchema>;
 
 /** One event of an answer's stream. */
 export type TChatEvent = z.output<typeof chatEventSchema>;
+
+export type TChatFailure = (typeof CHAT_FAILURE)[keyof typeof CHAT_FAILURE];
+
+/** What `streamChatAnswer` gives: an event of the answer, or why there is none. */
+export type TChatAnswerPart =
+  | TChatEvent
+  | { readonly event: typeof CHAT_FAILED; readonly reason: TChatFailure };
 
 /** A `429` of `POST /api/chat`. */
 export type TChatLimitResponse = z.output<typeof chatLimitResponseSchema>;

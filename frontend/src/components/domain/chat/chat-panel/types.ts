@@ -1,14 +1,5 @@
 import type { TMessageId } from "@/i18n";
-import type { CHAT_SENDER } from "./config";
-
-export type TChatSender = (typeof CHAT_SENDER)[keyof typeof CHAT_SENDER];
-
-/** One message of the Conversation, as it is shown. */
-export type TChatMessage = {
-  readonly id: string;
-  readonly sender: TChatSender;
-  readonly text: string;
-};
+import type { TChatSender, TConversationNotice } from "../conversation";
 
 /** What the chat says: which message each piece of it reads. */
 export type TChatPanelContent = {
@@ -16,6 +7,16 @@ export type TChatPanelContent = {
   readonly conversation: TMessageId;
   /** Who says a message, for assistive technology. */
   readonly senders: Readonly<Record<TChatSender, TMessageId>>;
+  /** Stands for the answer until its first text. */
+  readonly thinking: TMessageId;
+  /** Takes the place of a withdrawn answer. */
+  readonly refusal: TMessageId;
+  /** The link under an answer that points to Contact. */
+  readonly contactLink: TMessageId;
+  /** What the Visitor is told when the Conversation is over or a message failed. */
+  readonly notices: Readonly<Record<TConversationNotice, TMessageId>>;
+  readonly resend: TMessageId;
+  readonly startNew: TMessageId;
   readonly starters: {
     readonly label: TMessageId;
     /** Every Starter question there is; a few of them show. */

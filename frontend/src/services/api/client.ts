@@ -39,8 +39,8 @@ export async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** Posts `body` as JSON to the backend. Resolves on any 2xx; throws `ApiError` otherwise. */
-export async function postJson(path: string, body: unknown, init?: RequestInit): Promise<void> {
+/** Posts `body` as JSON to the backend and gives the 2xx response, unread; throws `ApiError` otherwise. */
+export async function openPost(path: string, body: unknown, init?: RequestInit): Promise<Response> {
   const response = await fetch(`/api${path}`, {
     ...init,
     method: "POST",
@@ -48,4 +48,10 @@ export async function postJson(path: string, body: unknown, init?: RequestInit):
     body: JSON.stringify(body),
   });
   if (!response.ok) throw await apiError(response, `POST /api${path}`);
+  return response;
+}
+
+/** Posts `body` as JSON to the backend. Resolves on any 2xx; throws `ApiError` otherwise. */
+export async function postJson(path: string, body: unknown, init?: RequestInit): Promise<void> {
+  await openPost(path, body, init);
 }

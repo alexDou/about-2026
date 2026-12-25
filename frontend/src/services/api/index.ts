@@ -1,9 +1,11 @@
 export { ApiError, getJson, postJson } from "./client";
+export { fetchChatChallenge, streamChatAnswer } from "./chat";
 export { chatEventSchema, chatLimitResponseSchema, chatRequestSchema } from "./chat-schema";
 export {
   ALTCHA_MAX_LENGTH,
-  CHAT_CHALLENGE_URL,
   CHAT_EVENT,
+  CHAT_FAILED,
+  CHAT_FAILURE,
   CHAT_LIMIT,
   CHAT_STATUS,
   CONTACT_CHALLENGE_URL,
@@ -23,7 +25,9 @@ export { fetchHealth } from "./health";
 export type {
   TChallengeParameters,
   TChallengeResponse,
+  TChatAnswerPart,
   TChatEvent,
+  TChatFailure,
   TChatLimitResponse,
   TChatRequest,
   TContactFieldError,

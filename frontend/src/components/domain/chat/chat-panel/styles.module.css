@@ -18,10 +18,24 @@
   padding: var(--element-distance-standard);
 }
 
+/*
+ * The browser holds on to the Conversation's end, its only scroll anchor: at the end, a growing
+ * answer moves up; a Visitor who scrolled away stays where they are.
+ */
+.chat-panel__conversation > * {
+  overflow-anchor: none;
+}
+
+.chat-panel__conversation > .chat-panel__end {
+  height: 1px;
+  overflow-anchor: auto;
+}
+
 /* Stays at the window's bottom while the Conversation scrolls under it. */
 .chat-panel__input {
   position: sticky;
   bottom: 0;
+  overflow-anchor: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
@@ -29,6 +43,31 @@
   border-top: 0.0625rem solid color-mix(in srgb, currentColor 25%, transparent);
   border-radius: 0 0 0.5rem 0.5rem;
   background: var(--panel-what-i-do);
+}
+
+.chat-panel__thinking {
+  margin: 0;
+  font-style: italic;
+}
+
+/* In the Starter questions' place and look: small text, a target of WCAG 2.5.8's 24px. */
+.chat-panel__start-new {
+  justify-self: start;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.7rem;
+  font-style: italic;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chat-panel__start-new:focus-visible {
+  outline: 0.125rem solid var(--panel-about);
+  outline-offset: 0.125rem;
 }
 
 /* A phone: the surface runs from edge to edge. */

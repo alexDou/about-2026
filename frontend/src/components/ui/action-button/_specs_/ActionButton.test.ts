@@ -23,6 +23,16 @@ describe("ActionButton", () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
+  it("does nothing while it is disabled", () => {
+    const onClick = vi.fn<() => void>();
+    render(ActionButton, {
+      props: { label: "Do it", panel: ACTION_BUTTON_PANELS.chat, disabled: true, onClick },
+    });
+    expect(screen.getByRole("button")).toBeDisabled();
+    fireEvent.click(screen.getByRole("button"));
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("takes the colour of the page it sits on", () => {
     renderButton(undefined, ACTION_BUTTON_PANELS.whatIDo);
     expect(screen.getByRole("button")).toHaveClass("action-button", "action-button--what-i-do");

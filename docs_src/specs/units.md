@@ -398,7 +398,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 - **Conversation state**: the browser holds it and sends it with each message. It is signed (HMAC) and expires after 24 hours, so earlier turns can't be forged. An older state of the same Conversation can still be sent again, which takes back a warning; the limits below bound what that gains.
 - **Only the Worker can call the Agent**: Cloud Run accepts one service account, and the Worker signs in as it. Google turns everyone else away before the Agent starts, and those requests are not billed.
 - **Limits**:
-  - The human check from Contact (ALTCHA, invisible) before a Conversation's first message.
+  - The human check from Contact (ALTCHA, invisible) before a Conversation's first message. Chat has no form for the widget to take over, so it solves the challenge with the same package's solver, in workers. A challenge older than 4 minutes is replaced by a new one.
   - 20 messages per Conversation, 1,000 characters each.
   - 30 messages an hour per IP address, 100 a day and 1,500 a calendar month for the whole site: built in Unit 8 (portfolio-xti9). At a site limit, the chat is unavailable until the next day or month and points to Contact. The monthly limit keeps Model Armor inside its free allowance.
 - **Logs**: one record per message: time, a random Conversation id, question, answer, evidence, pages used, whether something was blocked, tokens. No IP address and no identity; the Worker never sends the IP address on. Kept for 30 days in a log bucket in `europe-west1`, read in Google's log console with a saved search. Model Armor's own message logging stays off, and traces hold no message text. The greeting tells the Visitor.
@@ -442,7 +442,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   18. How to build projects with AI?
   19. What are his hobbies?
   20. Which languages does he speak, and how well?
-- **Other texts** (proposed, the Owner approves them in 7.8):
+- **Other texts**:
   - Thinking: "Thinking…"
   - Withdrawn or blocked: "I can't answer that one. Try asking about Alex's work, skills or approach."
   - Closed: "This conversation is closed because it moved away from Alex's work. You can start a new one."
@@ -450,6 +450,9 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - Too many messages (`visitor`): "Too many messages from your connection. Please try again later."
   - Unavailable (`site`, `503`): "The chat is unavailable right now. You can reach Alex through Contact."
   - Broken answer: "The answer was interrupted. Please try again."
+  - Not sent (no connection, failed human check): "Your message wasn't sent. Please try again."
+  - Expired (`400` with a state): "This conversation has expired. You can start a new one." "Send again" sends the message in a new Conversation.
+  - Buttons and link: "Send again", "New conversation", "Go to Contact".
 - **Evaluation**: two sets, kept in `agent/`. Search (7.3): 30 to 50 questions with the pages they should find, covering exact names, meaning, other languages, ambiguity and questions with no answer; it runs whenever the Vault pages or the search change. Answers (7.9): policy, evidence, the same question in many wordings, off-limits, languages and attack prompts against the real model, run by hand because it costs credit.
 - **Tests**: as in Unit 4, every module is tested with its dependencies mocked along their contracts; no test calls Google or spends credit. The Cucumber scenarios stub `/api/chat`. One full run through browser, Worker, Agent, Model Armor and Gemini is done by hand (7.N).
 

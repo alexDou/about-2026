@@ -40,8 +40,11 @@ export const CONVERSATION_MAX_MESSAGES = 20;
 /** The most characters a signed state may hold. */
 export const CHAT_STATE_MAX_LENGTH = 400_000;
 
-/** Where Chat's human check fetches its challenge: `GET`, answered with a `TChallengeResponse`. */
-export const CHAT_CHALLENGE_URL = "/api/chat/challenge";
+/** Where a message goes, under `/api`: `POST`, answered with the events of the answer. */
+export const CHAT_PATH = "/chat";
+
+/** Where Chat's human check fetches its challenge, under `/api`: `GET`, answered with a `TChallengeResponse`. */
+export const CHAT_CHALLENGE_PATH = "/chat/challenge";
 
 /** What `POST /api/chat` answers. `refused`: a failed human check, or a changed or expired state. */
 export const CHAT_STATUS = {
@@ -65,3 +68,14 @@ export const CONVERSATION_STATUS = { open: "open", closed: "closed", full: "full
 
 /** Whose limit a `429` reports. */
 export const CHAT_LIMIT = { visitor: "visitor", site: "site" } as const;
+
+/** What `streamChatAnswer` gives, beside the contract's events, when no answer came. */
+export const CHAT_FAILED = "failed";
+
+/** Why no answer came. `unavailable`: the site's limit, or the Agent is down. */
+export const CHAT_FAILURE = {
+  refused: "refused",
+  visitorLimit: "visitorLimit",
+  unavailable: "unavailable",
+  notSent: "notSent",
+} as const;

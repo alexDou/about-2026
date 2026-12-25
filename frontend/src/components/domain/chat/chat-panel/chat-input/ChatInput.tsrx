@@ -11,7 +11,7 @@ import type { TChatInputProps } from "./types";
  * Where the Visitor writes: a text area that grows with its text, named for assistive technology
  * only, and Send. Enter sends, Shift+Enter adds a line. The message goes out as the contract cleans it; an empty one does not.
  */
-export function ChatInput({ content, fieldRef, onSend }: TChatInputProps) @{
+export function ChatInput({ content, fieldRef, busy, onSend }: TChatInputProps) @{
   const intl = useIntl();
   const counterId = useId();
   const [draft, setDraft] = useState("");
@@ -19,6 +19,7 @@ export function ChatInput({ content, fieldRef, onSend }: TChatInputProps) @{
   const showsCounter = nearLimit(draft.length, CHAT_MESSAGE_MAX_LENGTH);
 
   function send() {
+    if (busy) return;
     const request = chatRequestSchema.safeParse({ message: draft });
     if (!request.success) return;
     onSend(request.data.message);
@@ -48,6 +49,7 @@ export function ChatInput({ content, fieldRef, onSend }: TChatInputProps) @{
       <ActionButton
         label={intl.formatMessage({ id: content.send })}
         panel={ACTION_BUTTON_PANELS.chat}
+        disabled={busy}
         onClick={send}
       />
     </div>

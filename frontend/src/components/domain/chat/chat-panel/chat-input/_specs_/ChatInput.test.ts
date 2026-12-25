@@ -14,6 +14,7 @@ const renderInput = () => {
         counter: "chat.input.counter",
         send: "chat.input.send",
       },
+      busy: false,
       onSend,
     },
     wrapper: intlWrapper(),
