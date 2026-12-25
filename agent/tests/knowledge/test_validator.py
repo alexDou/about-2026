@@ -51,6 +51,7 @@ def test_a_complete_file_passes_and_tells_where_it_comes_from(path: Path) -> Non
         ("DROP TABLE page_tags", "page_tags"),
         ("ALTER TABLE pages ADD COLUMN author TEXT", "pages"),
         ("DELETE FROM core", "core"),
+        ("DELETE FROM core WHERE position = 0", "answer policy"),
         ("DELETE FROM chunks WHERE page_id = 'site/about'", "site/about"),
         ("DELETE FROM chunks_fts WHERE rowid = 2", "chunks_fts"),
         ("UPDATE chunks_fts SET text = 'Else' WHERE rowid = 2", "chunks_fts"),

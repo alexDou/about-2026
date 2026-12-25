@@ -21,7 +21,7 @@ NEAR, FAR = MAX_DISTANCE - 0.1, MAX_DISTANCE + 0.1
 
 # Title, chunks with their distance, related pages.
 PAGES = {
-    "experiences/covers": ("A Cover", [("Alex buys when it fits.", 0.9)], []),
+    "experiences/covers": ("A Cover", [("Alex buys {when} it fits.", 0.9)], []),
     "site/skills/kafka": ("Kafka", [("Used for events.", FAR)], ["wiki/queues"]),
     "wiki/queues": ("Queues", [("Intro.", FAR), ("Messages wait in Kafka.", NEAR)], []),
     "wiki/streams": ("Streams", [("Data keeps moving.", NEAR - 0.1)], []),

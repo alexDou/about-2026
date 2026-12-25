@@ -17,6 +17,8 @@ FORMAT_VERSION: Final = 1
 CHUNKING_VERSION: Final = 1
 EMBEDDING_MODEL: Final = "gemini-embedding-2"
 EMBEDDING_DIMENSIONS: Final = 768
+# The title of the core's first row.
+POLICY_TITLE: Final = "Answer policy"
 
 TABLES: Final = {
     # One row: what the file was built from, and with what.

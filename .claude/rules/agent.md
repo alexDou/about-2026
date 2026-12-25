@@ -12,11 +12,12 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 
 ## Layout
 
-- `src/app/main.py`: the HTTP interface. `create_app(model, store)` loads the Knowledge and builds the Starlette app; uvicorn calls it as a factory.
-- `src/app/agent.py`: `create_agent(model)`, the model's name and the instruction.
+- `src/app/main.py`: the HTTP interface. `create_app(model, store, embeddings)` loads the Knowledge and builds the Starlette app; uvicorn calls it as a factory.
+- `src/app/agent.py`: the model, the instruction built from the core, the caps on tool calls, and `run_agent`, one message in one ADK session.
+- The answer policy is `src/app/knowledge/sync/policy.md`. The sync puts it first in the core, so a change reaches the Agent only after a sync. Its names of evidence are those of `Evidence` in `src/app/chat/reply.py`: change both together. The same goes for the 5 tool calls (`MAX_TOOL_CALLS` in `agent.py`). `agent.py` adds what stands closest to the message: reminders of the rules a small model forgets, and how to treat an Unrelated prompt.
 - ADK's own server (`adk api_server`, `get_fast_api_app`) is not used: it exposes sessions and the development UI.
 - No FastAPI in our code, as in `backend/`. It is installed only because `google-adk` requires it. Pydantic checks the request body.
-- `src/app/chat/`: the contract with the Worker (`models.py`) and the signed state (`state.py`).
+- `src/app/chat/`: the contract with the Worker (`models.py`) and the signed state (`state.py`); `answer.py` turns the model's reply into events, `conversation.py` counts messages and Unrelated prompts, `reply.py` is the JSON form the model answers in, `record.py` the log record.
 - `src/app/knowledge/`: the Knowledge file. `schema.py` holds its tables and versions, `validator.py` the check that the sync and the Agent both run. Raise `FORMAT_VERSION` with every change to the tables. `store.py` holds the published files, `embeddings.py` the vectors.
 - `src/app/knowledge/sync/`: the command that builds and publishes the file (`src/sync_knowledge.py` starts it). Raise `CHUNKING_VERSION` when a page is cut differently or its text goes to the embedding model in another form: otherwise unchanged pages keep their old vectors.
 - `src/app/knowledge/search.py`: both rankings, their merge and the cut-off; `tools.py` wraps it for the model. The cut-off comes from the evaluation (`src/evaluate_search.py`), so change it only with new results, and don't tune the search to single questions of the set. Its `names` are what the Agent's model really passed to the tool: check them again when the tool's docstring or the model changes.
@@ -25,8 +26,11 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 ## Behaviour
 
 - Nothing is remembered between requests. Each one runs in a new ADK session that is deleted afterwards.
+- The model only says what a message is; what follows from it (the count, the end of the Conversation, the link to Contact) is decided in code.
+- Only `answer` of the reply is shown. The order of the reply's fields matters: each one steers what the model writes after it.
+- A model that cannot be reached answers `503`, a failure after its first response the `error` event.
 - Errors carry a static text, never exception text.
 
 ## Tests
 
-- The Agent is tested through HTTP (`TestClient(create_app(model, store))`, with a store of its own: the default is the developer's `.knowledge/`) with a `BaseLlm` subclass in place of Gemini; contracts are tested on their own functions. No test needs a key, calls Google or spends credit.
+- The Agent is tested through HTTP: the `chat` fixture has a store of its own (the default is the developer's `.knowledge/`) and `tests/chat/mock_model.py` in place of Gemini; contracts are tested on their own functions. No test needs a key, calls Google or spends credit.

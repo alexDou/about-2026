@@ -1,54 +1,32 @@
 """The Agent's HTTP interface."""
 
 import logging
+import os
+from collections.abc import AsyncGenerator
+from contextlib import aclosing
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from google.adk.apps import App
 from google.adk.models import BaseLlm
-from google.adk.runners import InMemoryRunner
-from google.genai import types
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from app.agent import MODEL, create_agent
-from app.chat.models import AgentRequest
+from app.agent import MODEL, create_runner
+from app.chat.answer import AgentUnavailableError, answer
+from app.chat.conversation import Conversation
+from app.chat.models import AgentRequest, StreamEvent, encode_event
+from app.chat.state import StateError
+from app.knowledge.embeddings import GeminiEmbeddings
 from app.knowledge.loader import KnowledgeUnavailableError, load_knowledge
 from app.knowledge.search import Knowledge
 from app.knowledge.store import LOCAL_FOLDER, KnowledgeStore, LocalStore
-
-# ADK files every session under a user; the Agent knows no Visitor's identity.
-USER_ID = "visitor"
+from app.knowledge.tools import QueryEmbeddings
 
 log = logging.getLogger(__name__)
-
-
-class ChatResponse(BaseModel):
-    """Until Unit 7.4 answers with the contract's events and reads the state."""
-
-    text: str
-
-
-async def answer(runner: InMemoryRunner, message: str) -> str:
-    """Runs the Agent on one message, in a session that is deleted afterwards."""
-    session = await runner.session_service.create_session(app_name=runner.app_name, user_id=USER_ID)
-    texts: list[str] = []
-    try:
-        async for event in runner.run_async(
-            user_id=USER_ID,
-            session_id=session.id,
-            new_message=types.Content(role="user", parts=[types.Part.from_text(text=message)]),
-        ):
-            if event.is_final_response() and event.content:
-                texts += [part.text for part in event.content.parts or [] if part.text]
-    finally:
-        await runner.session_service.delete_session(
-            app_name=runner.app_name, user_id=USER_ID, session_id=session.id
-        )
-    return "".join(texts)
 
 
 def error_response(status: int, detail: str) -> JSONResponse:
@@ -64,25 +42,64 @@ def load(store: KnowledgeStore, folder: Path) -> Knowledge | None:
         return None
 
 
-def create_app(model: str | BaseLlm = MODEL, store: KnowledgeStore | None = None) -> Starlette:
+def setting(name: str) -> str | None:
+    value = os.environ.get(name)
+    if not value:
+        log.error("%s is not set", name)
+    return value or None
+
+
+def create_embeddings() -> QueryEmbeddings | None:
+    key = setting("GEMINI_API_KEY")
+    return GeminiEmbeddings(key) if key else None
+
+
+def create_app(
+    model: str | BaseLlm = MODEL,
+    store: KnowledgeStore | None = None,
+    embeddings: QueryEmbeddings | None = None,
+) -> Starlette:
     folder = TemporaryDirectory(prefix="knowledge-")
     knowledge = load(store or LocalStore(LOCAL_FOLDER), Path(folder.name))
-    runner = InMemoryRunner(app=App(name="app", root_agent=create_agent(model)))
+    embeddings = embeddings or create_embeddings()
+    key = setting("CHAT_STATE_HMAC_KEY")
+    runner = create_runner(model, knowledge, embeddings) if knowledge and embeddings else None
 
-    async def chat(request: Request) -> JSONResponse:
+    async def chat(request: Request) -> Response:
         try:
             body = AgentRequest.model_validate_json(await request.body())
         except ValidationError:
             return error_response(422, "Invalid request")
-        if knowledge is None:
+        if runner is None or key is None:
             return error_response(503, "The Agent is unavailable")
-        text = await answer(runner, body.message)
-        if not text:
-            # The model was blocked or stopped without writing anything.
+        try:
+            conversation = (
+                Conversation.resume(body.state, key, datetime.now(UTC))
+                if body.state
+                else Conversation.new()
+            )
+        except StateError:
+            return error_response(400, "Invalid state")
+        events = answer(runner, conversation, body.message, key)
+        try:
+            # Once the stream has started, the status can no longer say that the model is down.
+            first = await anext(events)
+        except AgentUnavailableError:
             return error_response(503, "The Agent is unavailable")
-        return JSONResponse(ChatResponse(text=text).model_dump())
+        return StreamingResponse(
+            encoded(first, events),
+            media_type="text/event-stream",
+            headers={"cache-control": "no-store"},
+        )
 
     app = Starlette(routes=[Route("/chat", chat, methods=["POST"])])
     # The folder is deleted with the app, not before.
     app.state.knowledge_folder = folder
     return app
+
+
+async def encoded(first: StreamEvent, events: AsyncGenerator[StreamEvent]) -> AsyncGenerator[str]:
+    async with aclosing(events):
+        yield encode_event(first)
+        async for event in events:
+            yield encode_event(event)

@@ -408,7 +408,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - `200` is an event stream:
     - `delta` `{ text }`: a checked piece of the answer;
     - `withdrawn` `{}`: drop the text shown so far and show the refusal; a `done` always follows, so the browser gets the new state;
-    - `done` `{ state, conversation, contact }`: the new state, `conversation` `open` | `closed` | `full`, and whether to show the link to Contact;
+    - `done` `{ state, conversation, contact }`: the new state, `conversation` `open` | `closed` | `full`, and whether to show the link to Contact. It comes alone, without a `delta`, when an Unrelated prompt closes the Conversation: the site's own text says why;
     - `error` `{}`: the answer broke off.
   - `400` failed human check, or a state that is changed or expired, or whose Conversation is `closed` or `full`; `422` message empty or too long; `429` `{ detail, limit }` with `limit` `visitor` | `site`; `503` the Agent is unavailable (down, or out of credit).
   - The order: limits (Unit 8), human check or state, field rules, Agent.

@@ -62,6 +62,11 @@ class KnowledgePage(BaseModel):
     related: list[RelatedPage]
 
 
+class CorePart(NamedTuple):
+    title: str
+    text: str
+
+
 class _Part(NamedTuple):
     """A page's chunk that is nearest to the query."""
 
@@ -91,6 +96,12 @@ class Knowledge:
 
     def open(self) -> sqlite3.Connection:
         return open_knowledge(self._path)
+
+    def core(self) -> list[CorePart]:
+        """What is always in the prompt, the answer policy first."""
+        with closing(self.open()) as db:
+            rows = db.execute("SELECT title, text FROM core ORDER BY position")
+            return [CorePart(title, text) for title, text in rows]
 
     def rankings(self, query: str, vector: Sequence[float]) -> Rankings:
         with closing(self.open()) as db:

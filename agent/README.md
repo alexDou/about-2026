@@ -14,11 +14,15 @@ uv run ruff check . && uv run ruff format --check .
 curl localhost:8788/chat -H 'content-type: application/json' -d '{"message": "Hello"}'
 ```
 
-The Agent starts without a key, but answering needs one, and every answer costs credit. It also needs a Knowledge file: without one it starts, but answers `503` (see "Knowledge sync").
+The answer is a stream of server-sent events (`src/app/chat/models.py`). To go on with the Conversation, send the `state` of the last `done` event with the next message.
+
+The Agent starts without keys, but answering needs `GEMINI_API_KEY` and `CHAT_STATE_HMAC_KEY`, and every answer costs credit. It also needs a Knowledge file. Without one of these it answers `503` and the log names what is missing (see "Knowledge sync").
+
+Each message leaves one line of JSON on standard output, with `"log": "chat"`: the question, the answer, what it rests on, the pages used and the tokens.
 
 ## Knowledge sync
 
-Builds the Knowledge file from a checkout of the Vault and the frontend's message files, validates it and publishes it to `agent/.knowledge/` (git-ignored; the bucket in Unit 8).
+Builds the Knowledge file from a checkout of the Vault and the frontend's message files, validates it and publishes it to `agent/.knowledge/` (git-ignored; the bucket in Unit 8). The answer policy (`src/app/knowledge/sync/policy.md`) is part of the file: run the sync after changing it, then restart the Agent.
 
 ```sh
 uv run --env-file .env python src/sync_knowledge.py --vault <path to the Vault>

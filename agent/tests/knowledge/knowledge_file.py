@@ -44,7 +44,10 @@ def fill(db: sqlite3.Connection) -> None:
             "INSERT INTO chunks_fts (rowid, title, text) VALUES (?, ?, ?)", (chunk_id, title, text)
         )
         db.execute("INSERT INTO chunk_vectors VALUES (?, ?)", (chunk_id, VECTOR))
-    db.execute("INSERT INTO core (position, title, text) VALUES (0, 'Languages', 'German.')")
+    db.executemany(
+        "INSERT INTO core (position, title, text) VALUES (?, ?, ?)",
+        [(0, "Answer policy", "Speak as yourself."), (1, "Languages", "Alex speaks {German}.")],
+    )
 
 
 def write_knowledge(path: Path) -> Path:

@@ -12,6 +12,7 @@ from app.knowledge.schema import (
     EMBEDDING_DIMENSIONS,
     EMBEDDING_MODEL,
     FORMAT_VERSION,
+    POLICY_TITLE,
     create_knowledge,
     open_knowledge,
     page_hash,
@@ -19,6 +20,8 @@ from app.knowledge.schema import (
 from app.knowledge.sync.page import Page
 from app.knowledge.sync.site import PROFILE_ID
 from app.knowledge.sync.vault import is_cover
+
+_POLICY: Final = Path(__file__).with_name("policy.md")
 
 # A chunk's text and its vector, as the file stores it.
 type EmbeddedChunk = tuple[str, bytes]
@@ -106,10 +109,13 @@ def write_file(
             "INSERT INTO related_pages (page_id, related_id) VALUES (?, ?)",
             [(page.id, other) for page in pages for other in sorted(page.related)],
         )
-        core = [page for page in pages if page.id == PROFILE_ID or is_cover(page)]
+        core = [
+            (POLICY_TITLE, _POLICY.read_text(encoding="utf-8")),
+            *((page.title, page.text) for page in pages if page.id == PROFILE_ID or is_cover(page)),
+        ]
         db.executemany(
             "INSERT INTO core (position, title, text) VALUES (?, ?, ?)",
-            [(position, page.title, page.text) for position, page in enumerate(core)],
+            [(position, title, text) for position, (title, text) in enumerate(core)],
         )
 
 

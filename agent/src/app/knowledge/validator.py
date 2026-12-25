@@ -12,6 +12,7 @@ from app.knowledge.schema import (
     EMBEDDING_DIMENSIONS,
     EMBEDDING_MODEL,
     FORMAT_VERSION,
+    POLICY_TITLE,
     expected_definitions,
     open_knowledge,
     page_hash,
@@ -110,8 +111,10 @@ def _check_content(db: sqlite3.Connection) -> None:
         raise KnowledgeError(f"{broken[0]} points to a missing row in {broken[2]}")
     if db.execute("SELECT 1 FROM pages").fetchone() is None:
         raise KnowledgeError("no pages")
-    if db.execute("SELECT 1 FROM core").fetchone() is None:
-        raise KnowledgeError("core is empty")
+    first = db.execute("SELECT title FROM core ORDER BY position").fetchone()
+    if first != (POLICY_TITLE,):
+        # Without it the Agent would answer with no rules at all.
+        raise KnowledgeError("core does not start with the answer policy")
     for page_id, title, text, content_hash in db.execute(
         "SELECT id, title, text, content_hash FROM pages"
     ):

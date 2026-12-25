@@ -248,9 +248,11 @@ def test_a_page_that_fails_the_check_stops_the_sync_and_is_named(setup: Setup) -
     assert setup.embeddings.calls == []
 
 
-def test_the_core_holds_the_main_site_facts_and_all_covers(setup: Setup) -> None:
+def test_the_core_holds_the_policy_the_main_site_facts_and_all_covers(setup: Setup) -> None:
     setup.run()
-    core = setup.rows("SELECT title, text FROM core ORDER BY position")
+    policy, *core = setup.rows("SELECT title, text FROM core ORDER BY position")
+    assert policy[0] == "Answer policy"
+    assert "I don't have that information in my knowledge base." in policy[1]
     assert [title for title, _ in core] == ["Alexander Durnev", "Build or buy"]
     assert core[0][1] == "\n\n".join(
         [

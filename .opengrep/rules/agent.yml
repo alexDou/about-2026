@@ -24,7 +24,7 @@ rules:
           - pattern: HTTPException(..., detail=<... $ERR ...>, ...)
           - pattern: JSONResponse(<... $ERR ...>, ...)
           - pattern: JSONResponse(..., content=<... $ERR ...>, ...)
-          - pattern: ChatResponse(..., text=<... $ERR ...>, ...)
+          - pattern: DeltaEvent(..., text=<... $ERR ...>, ...)
     paths:
       include:
         - /agent/src/

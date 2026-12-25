@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T06:54:31Z
+updated_at: 2026-12-25T07:21:27Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-gjow
@@ -35,3 +35,8 @@ The evaluation of whole answers, run against the real model, and the choice of m
 ## Blocked by
 
 - portfolio-gjow Unit 7.5: Model Armor in the Agent
+
+## Notes from 7.4
+
+- The warning on the second Unrelated prompt is written by the model: check it in every language.
+- Questions about how Alex works were answered wrongly only when the model did not search first: check that it does.

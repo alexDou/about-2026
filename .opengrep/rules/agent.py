@@ -3,9 +3,9 @@ from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
 
 
-async def chat(request: ChatRequest) -> ChatResponse:
+async def chat(request: AgentRequest) -> DeltaEvent:
     try:
-        return ChatResponse(text=await answer(request.message))
+        return DeltaEvent(text=await answer(request.message))
     except ValueError as err:
         # ruleid: agent-exception-text-in-response
         raise HTTPException(503, str(err)) from err
@@ -20,7 +20,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
         return JSONResponse(status_code=503, content={"detail": repr(err)})
     except LookupError as err:
         # ruleid: agent-exception-text-in-response
-        return ChatResponse(text=str(err))
+        return DeltaEvent(text=str(err))
     except EOFError as err:
         # ruleid: agent-exception-text-in-response
         return error_response(503, str(err))

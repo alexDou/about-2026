@@ -3,10 +3,11 @@
 title: 'Unit 7.8: A streamed Conversation'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-25T07:21:27Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-ictv
@@ -35,3 +36,7 @@ Sending, streaming and every state of a Conversation in the browser, against a m
 ## Blocked by
 
 - portfolio-ictv Unit 7.7: Chat Panel layout
+
+## Notes from 7.4
+
+- `done` with `closed` comes alone, without a `delta`: only the closing text is shown for that message.

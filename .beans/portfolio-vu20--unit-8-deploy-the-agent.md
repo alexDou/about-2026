@@ -3,8 +3,9 @@
 title: 'Unit 8: Deploy the Agent'
 status: draft
 type: task
+priority: normal
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-25T07:21:27Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-xmrt
@@ -33,3 +34,8 @@ The Agent on Google Cloud in `europe-west1`, all of it in Terraform. To be refin
 ## Blocked by
 
 - portfolio-xmrt Unit 7.N: Chat E2E and Definition of Done
+
+## Notes from 7.4
+
+- The answer policy is part of the Knowledge file: the sync must also run when `agent/src/app/knowledge/sync/policy.md` changes on main.
+- The log records are lines of JSON on standard output with `"log": "chat"`: select them by that field.
