@@ -13,6 +13,21 @@ Feature: A streamed Conversation
     Then the Conversation holds 4 messages
     And the first chat message carried a human check the browser solved, the second the state
 
+  Scenario: A Starter question is answered and a typed follow-up goes on with the Conversation
+    Given the Agent answers "Because he ships."
+    When I open "/chat"
+    And I click the first Starter question
+    Then the Conversation holds 2 messages
+    And the Agent's latest question is message 1
+    And message 2 says "Because he ships."
+    And 0 Starter questions are offered
+    Given the Agent answers "In Berlin."
+    When I send the chat message "Where?"
+    Then the Conversation holds 4 messages
+    And message 2 says "Because he ships."
+    And the Agent's latest question is message 3, sent with the state
+    And message 4 says "In Berlin."
+
   Scenario: The Agent thinks, then a screen reader hears the finished answer
     Given the Agent answers "Yes, he does." after 700 ms
     When I open "/chat"
@@ -59,13 +74,17 @@ Feature: A streamed Conversation
     Then the Conversation holds 0 messages
     And 3 Starter questions are offered
 
-  Scenario: An answer that points to Contact leads to its Panel
+  Scenario: An answer that points to Contact leads to its Panel, and the Conversation is there on the way back
     Given the Agent answers "Ask Alex about that." and points to Contact
     When I open "/chat"
     And I send the chat message "What does he charge?"
     And I follow the chat's link "Go to Contact"
     Then the page heading reads "Contact me"
     And the field "Your name" holds ""
+    When I go back
+    Then the page heading reads "Chat with me"
+    And the Conversation holds 2 messages
+    And message 2 says "Ask Alex about that."
 
   Scenario: A closed Conversation says why and can only start anew
     Given the Agent closes the Conversation

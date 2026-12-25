@@ -292,7 +292,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
 - A free-text message field.
 - Deploying is Unit 8: the domain on Cloudflare with Email Routing, the Worker secrets, the WAF rule, and every check and prototype. That includes CPU time per request under 10 ms (fallback: a TypeScript Worker), `altcha` and Pydantic under Pyodide, Durable Object SQL, `send_email`, WAF-blocked requests not counting toward the quota, and the first email from the deployed site.
 - The rate limiter and its `429` message: Unit 8 (portfolio-vd9x).
-- Chat's rate limit and storage (Unit 7).
+- Chat's rate limit: decided in Unit 7, built in Unit 8 (portfolio-xti9).
 - Fixing the Cloud Skill overview that still names Firestore (portfolio-7x8l).
 
 **Sub-unit breakdown** (tickets, vertical slices):
@@ -391,7 +391,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
 - **Model Armor**, in the Agent, without Agent Gateway:
   - Checks every Visitor message before the model sees it and every answer before it is shown, with `enableMultiLanguageDetection` on, in `europe-west1`. When it can't be reached, no answer is given.
   - Only the message and the answer are sent for checking, the answer once per check. Measured in 7.5: a token is about 4.8 characters of an English answer and 2.4 of a Russian one. Six real messages took between 35 and about 1,000 tokens, the highest a Russian answer of 1,084 characters. The free 2 million tokens leave 1,333 for each of 1,500 messages a month. Only Russian answers near the 2,000-character limit would need more, an estimated 2,500.
-  - Our own check beside the model's stream, not ADK's `ModelArmorPlugin` (it hides the answer until it is complete) and not Model Armor's streaming method (it gives no verdict before about 1,500 characters). Text is held until a sentence ends, then everything written so far is checked in one ordinary call and the new sentences are released. One check runs at a time; what the model writes meanwhile goes into the next one, and the last check covers the whole answer. Measured in 7.1 on a development machine, without tools or Knowledge: first text after about 1.8 s, against 2.4 s with the plugin and 0.7 s with no check.
+  - Our own check beside the model's stream, not ADK's `ModelArmorPlugin` (it hides the answer until it is complete) and not Model Armor's streaming method (it gives no verdict before about 1,500 characters). Text is held until a sentence ends, then everything written so far is checked in one ordinary call and the new sentences are released. One check runs at a time; what the model writes meanwhile goes into the next one, and the last check covers the whole answer. Measured in 7.1 on a development machine, without tools or Knowledge: first text after about 1.8 s, against 2.4 s with the plugin and 0.7 s with no check. Measured in 7.N through browser, Worker and Agent, one question at a time: first text after 4 to 8 s when the Agent searches; the Worker and the human check add almost nothing.
   - Model Armor sees one message at a time, without the Conversation. The Agent's narrow rights cover the rest: two read-only tools, no secrets in the prompt, caps on tool calls (5 per message) and answer length.
   - Retrieved pages are data, never instructions. Changed pages are checked by Model Armor during the sync.
 - **Streaming**: the answer appears as it is written, each piece after its check. When a piece fails, the text shown so far is withdrawn and a short refusal takes its place.

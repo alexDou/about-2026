@@ -11,6 +11,6 @@ The Agent's model is paid, from prepaid Gemini credit without auto-reload, start
 ## Consequences
 
 - The credit is not an exact stop: Google's billing lags by about 10 minutes, so a small overrun is possible. Credit expires after 12 months.
-- The limits on `/api/chat` (Unit 7) decide how long the credit lasts under a flood: at most 100 messages a day site-wide.
+- The rate limits on `/api/chat` (decided in Unit 7, built in Unit 8) decide how long the credit lasts under a flood: at most 100 messages a day site-wide.
 - Cloud Run, Model Armor, Cloud Logging and the bucket sit on a Google Cloud billing account. Their use stays inside the free allowances, or at a fraction of a cent for the European bucket, but unlike Cloudflare's free plan nothing there stops at the allowance. The limits above and a budget alert cover that.
 - Google Cloud's Agent Gateway is not used. For an Agent on Cloud Run it needs a load balancer with a fixed monthly price, and the Worker is already the only way in. Model Armor is called from the Agent itself.

@@ -88,6 +88,33 @@ Then(
   },
 );
 
+const expectLatestQuestion = async (world: PortfolioWorld, nr: number) => {
+  const asked = world.chatRequests.at(-1)?.message;
+  expect(asked).toBeTruthy();
+  await expect(
+    messages(world)
+      .nth(nr - 1)
+      .getByRole("paragraph"),
+  ).toHaveText(asked!);
+};
+
+Then(
+  "the Agent's latest question is message {int}",
+  async function (this: PortfolioWorld, nr: number) {
+    await expectLatestQuestion(this, nr);
+  },
+);
+
+Then(
+  "the Agent's latest question is message {int}, sent with the state",
+  async function (this: PortfolioWorld, nr: number) {
+    await expectLatestQuestion(this, nr);
+    const [before, latest] = this.chatRequests.slice(-2);
+    expect(before?.state).toBeUndefined();
+    expect(latest).toEqual({ message: latest?.message, state: "state-1" });
+  },
+);
+
 When("I follow the chat's link {string}", async function (this: PortfolioWorld, name: string) {
   await messages(this).getByRole("link", { name }).click();
 });
