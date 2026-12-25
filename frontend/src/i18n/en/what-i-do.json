@@ -86,7 +86,7 @@
   "what-i-do.takeover.agileDevelopment.description": [
     {
       "type": 0,
-      "value": "I follow agile development methodology and am equally comfortable with Scrum and Kanban. I delegate a significant chunk of work on each development stage to AI, and I review and verify everything it produces. I bring a mindset of contribution and teamwork. I also gladly share my own experience and rely on my colleagues' expertise in turn."
+      "value": "I follow agile development methodology and am equally comfortable with Scrum and Kanban. AI agents write the code and take on a significant chunk of every other development stage, and I review and verify everything they produce. I bring a mindset of contribution and teamwork. I also gladly share my own experience and rely on my colleagues' expertise in turn."
     }
   ],
   "what-i-do.takeover.agileDevelopment.title": [
@@ -314,7 +314,7 @@
   "what-i-do.takeover.infrastructureAsCode.description": [
     {
       "type": 0,
-      "value": "I support infrastructure work through configuration as code: I write and amend Terraform configurations, Helm charts and deployment manifests, and keep environments consistent from development to production."
+      "value": "I support infrastructure work through configuration as code: I create and amend Terraform configurations, Helm charts and deployment manifests, and keep environments consistent from development to production."
     }
   ],
   "what-i-do.takeover.infrastructureAsCode.title": [
