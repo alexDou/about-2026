@@ -1,3 +1,12 @@
+/** Where the backend answers, on the site's own address. The dev server proxies it to the Worker. */
+export const API_PREFIX = "/api";
+
+/** The media type of every body but the chat's stream. */
+export const JSON_TYPE = "application/json";
+
+/** Where the backend says it is up, under `API_PREFIX`: `GET`. */
+export const HEALTH_PATH = "/health";
+
 // Values of the Contact contract, mirrored by `backend/src/app/contact/models.py`.
 
 /** The most characters each Contact field may hold, in code points (as zod's `max` counts). */
@@ -7,8 +16,14 @@ export const CONTACT_LIMITS = { name: 80, company: 100, position: 120, contact: 
 export const ALTCHA_MAX_LENGTH = 2048;
 export const WEBSITE_MAX_LENGTH = CONTACT_LIMITS.contact;
 
-/** Where the human check's widget fetches its challenge: `GET`, answered with a `TChallengeResponse`. */
-export const CONTACT_CHALLENGE_URL = "/api/contact/challenge";
+/** Where a Contact request goes, under `API_PREFIX`: `POST`. */
+export const CONTACT_PATH = "/contact";
+
+/** Where Contact's human check fetches its challenge, under `API_PREFIX`: `GET`, answered with a `TChallengeResponse`. */
+export const CONTACT_CHALLENGE_PATH = `${CONTACT_PATH}/challenge` as const;
+
+/** The same as a full address, for the widget, which fetches it by itself. */
+export const CONTACT_CHALLENGE_URL = `${API_PREFIX}${CONTACT_CHALLENGE_PATH}` as const;
 
 /** What `POST /api/contact` answers. A filled honeypot gets a silent `sent` too. */
 export const CONTACT_STATUS = {
@@ -40,11 +55,11 @@ export const CONVERSATION_MAX_MESSAGES = 20;
 /** The most characters a signed state may hold. */
 export const CHAT_STATE_MAX_LENGTH = 400_000;
 
-/** Where a message goes, under `/api`: `POST`, answered with the events of the answer. */
+/** Where a message goes, under `API_PREFIX`: `POST`, answered with the events of the answer. */
 export const CHAT_PATH = "/chat";
 
-/** Where Chat's human check fetches its challenge, under `/api`: `GET`, answered with a `TChallengeResponse`. */
-export const CHAT_CHALLENGE_PATH = "/chat/challenge";
+/** Where Chat's human check fetches its challenge, under `API_PREFIX`: `GET`, answered with a `TChallengeResponse`. */
+export const CHAT_CHALLENGE_PATH = `${CHAT_PATH}/challenge` as const;
 
 /** What `POST /api/chat` answers. `refused`: a failed human check, or a changed or expired state. */
 export const CHAT_STATUS = {

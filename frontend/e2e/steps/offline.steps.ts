@@ -1,22 +1,21 @@
 import { Given, Then } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
+import { API_ROUTES } from "../support/api.ts";
 import type { PortfolioWorld } from "../support/world.ts";
-
-/** The static server has no backend: each scenario says how `/api` answers. */
-const API = "**/api/**";
 
 const note = (world: PortfolioWorld) =>
   world.page.getByRole("status").filter({ hasText: "The backend is not reachable" });
 
+// The static server has no backend: each scenario says how the API answers.
 Given("the backend is unreachable", async function (this: PortfolioWorld) {
-  await this.page.route(API, async (route) => {
+  await this.page.route(API_ROUTES.all, async (route) => {
     await route.abort("connectionrefused");
     this.apiAnswers += 1;
   });
 });
 
 Given("the backend is up", async function (this: PortfolioWorld) {
-  await this.page.route(API, async (route) => {
+  await this.page.route(API_ROUTES.all, async (route) => {
     await route.fulfill({ json: { status: "ok" } });
     this.apiAnswers += 1;
   });

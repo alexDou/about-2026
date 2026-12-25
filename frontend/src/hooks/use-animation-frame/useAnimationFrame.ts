@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent } from "octane";
+import { REDUCED_MOTION_QUERY } from "@/utils/reduced-motion";
 import type { TAnimationFrameOptions, TFrameCallback } from "./types";
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * Runs `callback` on a throttled requestAnimationFrame loop.
@@ -14,7 +13,7 @@ export function useAnimationFrame(
   const onFrame = useEffectEvent(callback);
 
   useEffect(() => {
-    const reduced = window.matchMedia?.(REDUCED_MOTION);
+    const reduced = window.matchMedia?.(REDUCED_MOTION_QUERY);
     let frame = 0;
     let last: number | undefined;
     let elapsed = 0;

@@ -1,3 +1,4 @@
+import { API_PREFIX, JSON_TYPE } from "./config";
 import type { TErrorResponse } from "./types";
 
 export class ApiError extends Error {
@@ -31,23 +32,23 @@ async function apiError(response: Response, request: string): Promise<ApiError> 
 
 /** Fetches JSON from the backend (`/api/*`, proxied to the Worker in dev). */
 export async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_PREFIX}${path}`, {
     ...init,
-    headers: { Accept: "application/json", ...init?.headers },
+    headers: { Accept: JSON_TYPE, ...init?.headers },
   });
-  if (!response.ok) throw await apiError(response, `GET /api${path}`);
+  if (!response.ok) throw await apiError(response, `GET ${API_PREFIX}${path}`);
   return (await response.json()) as T;
 }
 
 /** Posts `body` as JSON to the backend and gives the 2xx response, unread; throws `ApiError` otherwise. */
 export async function openPost(path: string, body: unknown, init?: RequestInit): Promise<Response> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_PREFIX}${path}`, {
     ...init,
     method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },
+    headers: { Accept: JSON_TYPE, "Content-Type": JSON_TYPE, ...init?.headers },
     body: JSON.stringify(body),
   });
-  if (!response.ok) throw await apiError(response, `POST /api${path}`);
+  if (!response.ok) throw await apiError(response, `POST ${API_PREFIX}${path}`);
   return response;
 }
 

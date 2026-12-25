@@ -1,5 +1,6 @@
 import { useRef } from "octane";
 import { useIntl } from "@/hooks/use-intl";
+import { KEYS } from "@/utils/keys";
 import { PinButton } from "./pin-button";
 import { TakeoverCardBody } from "./takeover-card-body";
 import { POINTER_TYPES, TAKEOVER_CARD_TONES } from "./config";
@@ -71,7 +72,7 @@ export function TakeoverCard({
         if (type !== POINTER_TYPES.mouse) holdCard();
       }}
       onKeyDown={(event: KeyboardEvent) => {
-        if (event.key !== "Enter") return;
+        if (event.key !== KEYS.enter) return;
         event.preventDefault();
         holdCardByKeyboard();
       }}
@@ -89,8 +90,8 @@ export function TakeoverCard({
           onClick={() => (cardIsHeld ? releaseCard() : holdCard())}
           onKeyDown={(event: KeyboardEvent) => {
             // Enter held down since the front repeats onto the unpin, and would click it at once.
-            if (event.key === "Enter" && event.repeat) event.preventDefault();
-            if (event.key !== "Escape" || !cardIsHeld) return;
+            if (event.key === KEYS.enter && event.repeat) event.preventDefault();
+            if (event.key !== KEYS.escape || !cardIsHeld) return;
             // Only a held card with focus: any other Escape reaches the Expanded panel.
             event.stopPropagation();
             releaseCard();

@@ -5,14 +5,25 @@ import {
   HtmlRspackPlugin,
   LightningCssMinimizerRspackPlugin,
 } from "@rspack/core";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { devServer } from "./tools/dev-server.ts";
 import { OxcMinifyRspackPlugin } from "./tools/oxc-minify-plugin.mjs";
+
+/** The build mode that minifies and hashes; any other is for development. */
+const PRODUCTION_MODE = "production";
+
+/** The dev server's settings. Variables already set in the shell win over the file's. */
+const ENV_FILE = fileURLToPath(new URL("./.env", import.meta.url));
 
 // Toolchain: Octane compiler (@tsrx/oxc) -> Oxc TS stripping (tools/oxc-loader.mjs) -> Rspack.
 // JS minified by Oxc (tools/oxc-minify-plugin.mjs). No SWC, esbuild or Babel.
 // CSS Modules use Rspack's native CSS support. CSS is minified by Lightning CSS (Oxc has no CSS minifier).
-export default defineConfig((_env, argv) => {
-  const isProd = argv.mode === "production";
+export default defineConfig((env, argv) => {
+  const isProd = argv.mode === PRODUCTION_MODE;
+  // `rspack dev` and `rspack preview` start a server and need its settings; a build runs without them.
+  const isBuild = Boolean(env.RSPACK_BUILD || env.RSPACK_WATCH);
+  if (!isBuild && existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
   return {
     entry: { main: "./src/main.ts" },
     output: { clean: true, publicPath: "/" },
@@ -71,10 +82,6 @@ export default defineConfig((_env, argv) => {
         ],
       }),
     ],
-    devServer: {
-      port: 5173,
-      historyApiFallback: true,
-      proxy: [{ context: ["/api"], target: "http://127.0.0.1:8787" }],
-    },
+    devServer: isBuild ? undefined : devServer(process.env),
   };
 });

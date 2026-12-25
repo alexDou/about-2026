@@ -1,5 +1,6 @@
 import { Given, Then, When } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
+import { API_ROUTES } from "../support/api.ts";
 import { CHALLENGE, expectSolved } from "../support/human-check.ts";
 import type { PortfolioWorld } from "../support/world.ts";
 
@@ -17,8 +18,8 @@ async function stubAnswers(
   events: string,
   { conversation = "open", contact = false, delay = 0 } = {},
 ) {
-  await world.page.route("**/api/chat/challenge", (route) => route.fulfill({ json: CHALLENGE }));
-  await world.page.route("**/api/chat", async (route) => {
+  await world.page.route(API_ROUTES.chatChallenge, (route) => route.fulfill({ json: CHALLENGE }));
+  await world.page.route(API_ROUTES.chat, async (route) => {
     world.chatRequests.push(
       route.request().postDataJSON() as PortfolioWorld["chatRequests"][number],
     );
@@ -69,8 +70,8 @@ Given("the Agent closes the Conversation", async function (this: PortfolioWorld)
 });
 
 Given("the Agent is unavailable", async function (this: PortfolioWorld) {
-  await this.page.route("**/api/chat/challenge", (route) => route.fulfill({ json: CHALLENGE }));
-  await this.page.route("**/api/chat", (route) =>
+  await this.page.route(API_ROUTES.chatChallenge, (route) => route.fulfill({ json: CHALLENGE }));
+  await this.page.route(API_ROUTES.chat, (route) =>
     route.fulfill({ status: 503, json: { detail: "The Agent is unavailable" } }),
   );
 });

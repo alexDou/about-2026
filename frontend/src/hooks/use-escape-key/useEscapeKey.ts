@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "octane";
+import { KEYS } from "@/utils/keys";
 
 /**
  * Calls `onEscape` on every Escape key press anywhere in the document while the caller is mounted.
@@ -7,7 +8,7 @@ import { useLayoutEffect } from "octane";
 export function useEscapeKey(onEscape: () => void): void {
   useLayoutEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onEscape();
+      if (event.key === KEYS.escape) onEscape();
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);

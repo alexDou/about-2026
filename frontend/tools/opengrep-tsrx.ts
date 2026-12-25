@@ -9,6 +9,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { compileToVolarMappings } from "octane/compiler";
+import { PACKAGES_DIR } from "./config.ts";
 
 /** The parts of a Volar mapping this tool reads: parallel arrays of offset segments. */
 export interface IOffsetMapping {
@@ -75,7 +76,7 @@ export function lineAndColumn(text: string, offset: number): { line: number; col
 function tsrxFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === "node_modules" ? [] : tsrxFiles(path);
+    if (entry.isDirectory()) return entry.name === PACKAGES_DIR ? [] : tsrxFiles(path);
     return entry.name.endsWith(".tsrx") ? [path] : [];
   });
 }

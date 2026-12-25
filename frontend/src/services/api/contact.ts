@@ -1,5 +1,5 @@
 import { ApiError, postJson } from "./client";
-import { CONTACT_FIELD_ERROR, CONTACT_OUTCOME, CONTACT_STATUS } from "./config";
+import { CONTACT_FIELD_ERROR, CONTACT_OUTCOME, CONTACT_PATH, CONTACT_STATUS } from "./config";
 import type { TContactFieldError, TContactOutcome, TContactRequest } from "./types";
 
 const FIELD_ERRORS: readonly string[] = Object.values(CONTACT_FIELD_ERROR);
@@ -19,7 +19,7 @@ function fieldErrors(body: unknown): TContactFieldError[] {
 /** Sends a Contact request and says what came of it. Never throws: a failure is an outcome. */
 export async function submitContact(request: TContactRequest): Promise<TContactOutcome> {
   try {
-    await postJson("/contact", request);
+    await postJson(CONTACT_PATH, request);
     return { kind: CONTACT_OUTCOME.sent };
   } catch (error) {
     if (error instanceof ApiError && error.status === CONTACT_STATUS.invalidFields) {

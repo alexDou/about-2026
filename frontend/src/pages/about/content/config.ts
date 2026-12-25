@@ -1,3 +1,5 @@
+import { PROFILE_URLS } from "@/utils/profile-urls";
+
 /** The availability badges, in the order they show. */
 export const ABOUT_BADGE_KINDS = [
   "availableNow",
@@ -19,6 +21,6 @@ export const ABOUT_HOBBY_NUMBERS = [1, 2, 3, 4] as const;
 
 /** The Owner's profiles linked from the top card, in the order they show, with their addresses. */
 export const ABOUT_PROFILE_URLS = {
-  linkedin: "https://www.linkedin.com/in/a-doo/",
-  github: "https://github.com/alexDou",
+  linkedin: PROFILE_URLS.linkedin,
+  github: PROFILE_URLS.github,
 } as const;

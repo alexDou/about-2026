@@ -1,4 +1,5 @@
 import { useIntl } from "../../../../../hooks/use-intl";
+import { KEYS } from "@/utils/keys";
 import { formatCertificateDate } from "../../format-certificate-date";
 import styles from "./styles.module.css";
 import type { TCertificateViewProps } from "./types";
@@ -31,7 +32,7 @@ export function CertificateView({ certificate, label }: TCertificateViewProps) @
       class={styles["certificate-view__dialog"]}
       aria-labelledby={titleId}
       onKeyDown={(event: KeyboardEvent) => {
-        if (event.key === "Escape") event.stopPropagation();
+        if (event.key === KEYS.escape) event.stopPropagation();
       }}
     >
       <button

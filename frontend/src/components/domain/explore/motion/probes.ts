@@ -1,4 +1,5 @@
-import { REDUCED_MOTION_QUERY, STILL_FRAMES } from "./config";
+import { REDUCED_MOTION_QUERY } from "@/utils/reduced-motion";
+import { STILL_FRAMES } from "./config";
 
 /** The visitor asks for no motion. */
 export function prefersReducedMotion(): boolean {

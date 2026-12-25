@@ -3,6 +3,7 @@
 //   node tools/import-cycles.ts src e2e tools
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { PACKAGES_DIR } from "./config.ts";
 
 const SOURCE_EXTENSIONS = [".ts", ".tsrx", ".tsx", ".mts", ".js", ".mjs"];
 
@@ -50,7 +51,7 @@ function isSource(path: string): boolean {
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === "node_modules" ? [] : sourceFiles(path);
+    if (entry.isDirectory()) return entry.name === PACKAGES_DIR ? [] : sourceFiles(path);
     return isSource(path) ? [path] : [];
   });
 }

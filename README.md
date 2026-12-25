@@ -16,6 +16,14 @@ cd agent    && uv sync && uv run uvicorn --app-dir src --factory app.main:create
 cd frontend && pnpm install && pnpm dev          # Rspack dev server :5173, proxies /api -> :8787
 ```
 
+`pnpm dev` and `pnpm preview` read two variables from `frontend/.env` (git-ignored) or from the shell. A build needs neither: in production the site and `/api` share one address.
+
+```sh
+# frontend/.env
+API_URL=http://127.0.0.1:8787   # the backend the dev server proxies /api to
+DEV_PORT=5173                   # the port the dev server listens on
+```
+
 ## Check
 
 ```sh

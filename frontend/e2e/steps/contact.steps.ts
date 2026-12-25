@@ -1,5 +1,6 @@
 import { Given, Then, When } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
+import { API_ROUTES } from "../support/api.ts";
 import { CHALLENGE, expectSolved } from "../support/human-check.ts";
 import type { PortfolioWorld } from "../support/world.ts";
 
@@ -149,14 +150,14 @@ Then("the page heading is in capitals", async function (this: PortfolioWorld) {
 
 /** Stubs `GET /api/contact/challenge`, which the widget fetches when the form is submitted. */
 const stubChallenge = (world: PortfolioWorld) =>
-  world.page.route("**/api/contact/challenge", async (route) => {
+  world.page.route(API_ROUTES.contactChallenge, async (route) => {
     await route.fulfill({ json: CHALLENGE });
   });
 
 Given("the backend accepts Contact requests", async function (this: PortfolioWorld) {
   await stubChallenge(this);
   // Registered after the health stub, so it answers first for this path.
-  await this.page.route("**/api/contact", async (route) => {
+  await this.page.route(API_ROUTES.contact, async (route) => {
     this.contactRequests.push(route.request().postDataJSON());
     await route.fulfill({ status: 204 });
   });
@@ -166,7 +167,7 @@ Given(
   "the backend refuses Contact requests with {int}",
   async function (this: PortfolioWorld, status: number) {
     await stubChallenge(this);
-    await this.page.route("**/api/contact", async (route) => {
+    await this.page.route(API_ROUTES.contact, async (route) => {
       this.contactRequests.push(route.request().postDataJSON());
       await route.fulfill({ status, json: { detail: "refused" } });
     });
@@ -177,7 +178,7 @@ Given(
   "the backend refuses Contact requests with 422 for {string} as {string}",
   async function (this: PortfolioWorld, field: string, error: string) {
     await stubChallenge(this);
-    await this.page.route("**/api/contact", async (route) => {
+    await this.page.route(API_ROUTES.contact, async (route) => {
       this.contactRequests.push(route.request().postDataJSON());
       await route.fulfill({
         status: 422,
@@ -188,10 +189,10 @@ Given(
 );
 
 Given("the Contact challenge cannot be fetched", async function (this: PortfolioWorld) {
-  await this.page.route("**/api/contact/challenge", async (route) => {
+  await this.page.route(API_ROUTES.contactChallenge, async (route) => {
     await route.abort("connectionrefused");
   });
-  await this.page.route("**/api/contact", async (route) => {
+  await this.page.route(API_ROUTES.contact, async (route) => {
     this.contactRequests.push(route.request().postDataJSON());
     await route.fulfill({ status: 204 });
   });
@@ -199,7 +200,7 @@ Given("the Contact challenge cannot be fetched", async function (this: Portfolio
 
 Given("Contact requests cannot reach the backend", async function (this: PortfolioWorld) {
   await stubChallenge(this);
-  await this.page.route("**/api/contact", async (route) => {
+  await this.page.route(API_ROUTES.contact, async (route) => {
     this.contactRequests.push(route.request().postDataJSON());
     await route.abort("connectionrefused");
   });
