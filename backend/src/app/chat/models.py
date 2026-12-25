@@ -2,7 +2,8 @@
 
 Browser and Worker, mirrored by `frontend/src/services/api/chat-schema.ts`:
   `POST /api/chat` takes a `ChatRequest` and answers with a stream of server-sent events, or with
-  400 failed human check or a state that is changed or expired, 422 message empty or too long,
+  400 failed human check or a state that is changed, expired, closed or full, 422 message empty or
+  too long,
   429 limit reached (`ChatLimitResponse`), 503 the Agent is unavailable. Errors carry a `detail`.
 
 Worker and Agent, mirrored by `agent/src/app/chat/models.py`:
@@ -15,8 +16,8 @@ from typing import Annotated, ClassVar, Final, Literal
 
 from pydantic import BaseModel, BeforeValidator, Field
 
-from app.contact.models import ALTCHA_MAX_LENGTH
 from app.http import ErrorResponse
+from app.human_check import ALTCHA_MAX_LENGTH
 from app.text import refuse_null, trim
 
 # Lengths are in code points, as zod counts them.
@@ -57,14 +58,20 @@ type State = Annotated[
 ]
 
 
-class ChatRequest(BaseModel):
-    """`POST /api/chat`: `altcha` with a Conversation's first message, `state` with every other."""
+class ChatAccess(BaseModel):
+    """What lets a message in, read before the message is: `altcha` with a Conversation's first
+    message, `state` with every other."""
 
-    message: Message
     altcha: Annotated[
         str | None, Field(min_length=1, max_length=ALTCHA_MAX_LENGTH), BeforeValidator(refuse_null)
     ] = None
     state: State = None
+
+
+class ChatRequest(ChatAccess):
+    """`POST /api/chat`."""
+
+    message: Message
 
 
 class AgentRequest(BaseModel):

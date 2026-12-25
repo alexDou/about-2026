@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T07:21:27Z
+updated_at: 2026-12-25T08:16:57Z
 parent: portfolio-h69y
 blocked_by:
     - portfolio-ictv
@@ -40,3 +40,8 @@ Sending, streaming and every state of a Conversation in the browser, against a m
 ## Notes from 7.4
 
 - `done` with `closed` comes alone, without a `delta`: only the closing text is shown for that message.
+
+## Notes from 7.6
+
+- A challenge lives 5 minutes, but the Panel asks for it when it opens. A Visitor who reads longer before the first message gets 400: fetch a new challenge when the old one has expired.
+- The Worker adds an `error` event when the answer breaks off, so a stream always ends with `done` or `error`.

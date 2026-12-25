@@ -1,22 +1,55 @@
 """The human check: an ALTCHA v2 proof of work, self-hosted (no third party, no cookies).
 
-The backend hands out a challenge signed with `ALTCHA_HMAC_KEY`; the widget in the form solves it
-in the browser and sends the payload with the Contact request, and the backend verifies it.
+The backend hands out a challenge signed with `ALTCHA_HMAC_KEY`; the widget solves it in the browser
+and sends the payload with the Contact request or with a Conversation's first message, and the
+backend verifies it.
 """
 
 from collections.abc import Callable
 from datetime import datetime, timedelta
+from typing import Final
 
 import altcha
+from pydantic import BaseModel, ConfigDict
+from pydantic.alias_generators import to_camel
 
-from app.contact.models import ChallengeResponse
+from app.http import ApiResponse, json_response
 
 ALGORITHM = "PBKDF2/SHA-256"
 # Iterations of the key derivation: what verifying one payload costs the Worker, and about
 # 256 times that what solving one costs the browser. Unit 8 tunes it against the CPU budget.
 COST = 2000
-# A challenge is fetched when the form is submitted, so a short life is enough.
 CHALLENGE_LIFETIME = timedelta(minutes=5)
+# The most characters a payload may hold. A solved one is about 600.
+ALTCHA_MAX_LENGTH: Final = 2048
+
+
+class ChallengeParameters(BaseModel):
+    """The parameters of an ALTCHA v2 challenge, in the library's camelCase JSON."""
+
+    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
+
+    algorithm: str
+    cost: int
+    key_length: int
+    key_prefix: str
+    nonce: str
+    salt: str
+    expires_at: int
+    key_signature: str | None = None
+
+
+class ChallengeResponse(BaseModel):
+    """What both `/challenge` routes answer: an ALTCHA v2 challenge signed with
+    `ALTCHA_HMAC_KEY`."""
+
+    parameters: ChallengeParameters
+    signature: str
+
+
+def challenge_response(challenge: ChallengeResponse) -> ApiResponse:
+    # One challenge per request: it must never be served twice from a cache.
+    return json_response(challenge, headers={"cache-control": "no-store"})
 
 
 class AltchaHumanCheck:
@@ -28,7 +61,7 @@ class AltchaHumanCheck:
 
     def _key(self) -> str:
         # Checked where it is used, not when built: the entry builds this for every request, and
-        # a missing secret must not take `/api/health` down with the Contact routes.
+        # a missing secret must not take `/api/health` down with the routes that need it.
         if not self._hmac_key:
             raise ValueError("ALTCHA_HMAC_KEY is not set")
         return self._hmac_key

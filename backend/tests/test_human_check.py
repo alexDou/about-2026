@@ -1,5 +1,5 @@
 """The human check against the `altcha` library's own solver: a payload it solved passes, a
-tampered, expired or malformed one does not."""
+tampered, expired or malformed one does not. And the contract of the challenge."""
 
 import base64
 import json
@@ -7,9 +7,15 @@ from datetime import UTC, datetime, timedelta
 
 import altcha
 import pytest
+from pydantic import ValidationError
 
-from app.contact.human_check import CHALLENGE_LIFETIME, AltchaHumanCheck
-from app.contact.models import ChallengeResponse
+from app.http import json_response
+from app.human_check import (
+    CHALLENGE_LIFETIME,
+    AltchaHumanCheck,
+    ChallengeParameters,
+    ChallengeResponse,
+)
 
 KEY = "test-hmac-key"
 NOW = datetime.now(UTC)
@@ -123,3 +129,38 @@ def test_a_missing_key_is_refused_where_it_is_used_not_when_built() -> None:
         human_check.create_challenge()
     with pytest.raises(ValueError, match="ALTCHA_HMAC_KEY"):
         human_check.verify("payload")
+
+
+CHALLENGE_JSON = {
+    "parameters": {
+        "algorithm": "PBKDF2/SHA-256",
+        "cost": 5000,
+        "keyLength": 32,
+        "keyPrefix": "00",
+        "nonce": "359789ddd71a7f311103bab530dfe498",
+        "salt": "efa12180eee8848e8cd0af47bf12c4b0",
+        "expiresAt": 1795179859,
+    },
+    "signature": "c6ab2614258fd40c2b41339078d1742fc641f91c581e63f2ed2dabf2f1bf7a1e",
+}
+
+
+def test_challenge_serializes_to_the_altcha_v2_json() -> None:
+    challenge = ChallengeResponse.model_validate(CHALLENGE_JSON)
+    response = json_response(challenge)
+    assert json.loads(response.body) == CHALLENGE_JSON
+
+
+def test_challenge_carries_the_key_signature_when_there_is_one() -> None:
+    parameters = {**CHALLENGE_JSON["parameters"], "keySignature": "ab12"}
+    challenge = ChallengeResponse.model_validate({**CHALLENGE_JSON, "parameters": parameters})
+    assert json.loads(json_response(challenge).body)["parameters"]["keySignature"] == "ab12"
+
+
+@pytest.mark.parametrize(
+    "field", ["algorithm", "cost", "keyLength", "keyPrefix", "nonce", "salt", "expiresAt"]
+)
+def test_challenge_parameters_require_every_contract_field(field: str) -> None:
+    parameters = {k: v for k, v in CHALLENGE_JSON["parameters"].items() if k != field}
+    with pytest.raises(ValidationError):
+        ChallengeParameters.model_validate(parameters)

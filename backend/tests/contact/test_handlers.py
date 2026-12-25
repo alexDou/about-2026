@@ -3,33 +3,17 @@ contracts."""
 
 import asyncio
 import json
-from datetime import UTC, datetime
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 
 from app.contact.mailer import MailerError
-from app.contact.models import ChallengeParameters, ChallengeResponse, ContactRequest
-from app.dependencies import Dependencies
+from app.contact.models import ContactRequest
 from app.http import ApiRequest, ApiResponse
 from app.routes import dispatch
+from tests.mocks import CHALLENGE, NOW, mock_dependencies, passing_human_check
 
-NOW = datetime(2026, 11, 20, 13, 5, tzinfo=UTC)
 VALID = {"name": "Ada Lovelace", "company": "Analytical Engines", "altcha": "payload"}
-
-
-CHALLENGE = ChallengeResponse(
-    parameters=ChallengeParameters(
-        algorithm="PBKDF2/SHA-256",
-        cost=1000,
-        keyLength=32,
-        keyPrefix="00",
-        nonce="a" * 32,
-        salt="b" * 32,
-        expiresAt=1_795_000_000,
-    ),
-    signature="c" * 64,
-)
 
 
 @pytest.fixture
@@ -47,18 +31,10 @@ def human_check() -> Mock:
 
 
 def post(mailer: AsyncMock, body: object, human_check: Mock | None = None) -> ApiResponse:
-    deps = Dependencies(
-        mailer=mailer, human_check=human_check or passing_human_check(), clock=lambda: NOW
-    )
+    deps = mock_dependencies(mailer=mailer, human_check=human_check or passing_human_check())
     raw = body if isinstance(body, bytes) else json.dumps(body).encode()
     request = ApiRequest(method="POST", path="/api/contact", body=raw)
     return asyncio.run(dispatch(request, deps))
-
-
-def passing_human_check() -> Mock:
-    mock = Mock()
-    mock.verify.return_value = True
-    return mock
 
 
 def test_204_with_no_body_after_the_mailer_sent(mailer: AsyncMock) -> None:
@@ -135,7 +111,7 @@ def test_502_when_the_mailer_cannot_send(mailer: AsyncMock) -> None:
 
 
 def test_other_methods_on_the_path_answer_405(mailer: AsyncMock) -> None:
-    deps = Dependencies(mailer=mailer, human_check=passing_human_check(), clock=lambda: NOW)
+    deps = mock_dependencies(mailer=mailer)
     response = asyncio.run(dispatch(ApiRequest(method="GET", path="/api/contact"), deps))
     assert response.status == 405
     assert response.headers["allow"] == "POST"
@@ -211,7 +187,7 @@ def test_the_honeypot_is_answered_before_the_human_check(
 
 
 def challenge(human_check: Mock) -> ApiResponse:
-    deps = Dependencies(mailer=AsyncMock(), human_check=human_check, clock=lambda: NOW)
+    deps = mock_dependencies(human_check=human_check)
     return asyncio.run(dispatch(ApiRequest(method="GET", path="/api/contact/challenge"), deps))
 
 
@@ -238,7 +214,7 @@ def test_a_challenge_is_never_cached(human_check: Mock) -> None:
 
 
 def test_the_challenge_path_answers_only_get(mailer: AsyncMock, human_check: Mock) -> None:
-    deps = Dependencies(mailer=mailer, human_check=human_check, clock=lambda: NOW)
+    deps = mock_dependencies(mailer=mailer, human_check=human_check)
     request = ApiRequest(method="POST", path="/api/contact/challenge")
     response = asyncio.run(dispatch(request, deps))
     assert response.status == 405

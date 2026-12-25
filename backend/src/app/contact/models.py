@@ -1,6 +1,6 @@
-"""The Contact contract (Unit 4.0): what `POST /api/contact` takes, what
-`GET /api/contact/challenge` returns, and the status codes. It mirrors the frontend's zod schema
-(`frontend/src/services/api/contact-schema.ts`) field for field and rule for rule.
+"""The Contact contract (Unit 4.0): what `POST /api/contact` takes, and the status codes. It mirrors
+the frontend's zod schema (`frontend/src/services/api/contact-schema.ts`) field for field and rule
+for rule.
 
 `POST /api/contact` answers:
   204 sent (and a filled honeypot, silently), 422 invalid fields, 400 failed human check,
@@ -14,11 +14,11 @@ from enum import IntEnum
 from types import MappingProxyType
 from typing import Annotated, Final, Literal, NamedTuple
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
-from pydantic.alias_generators import to_camel
+from pydantic import BaseModel, BeforeValidator, Field
 from pydantic_core import ErrorDetails
 
 from app.http import ErrorResponse
+from app.human_check import ALTCHA_MAX_LENGTH
 from app.text import refuse_null, trim
 
 
@@ -35,9 +35,7 @@ CONTACT_LIMITS: Final = MappingProxyType(
     {"name": 80, "company": 100, "position": 120, "contact": 200}
 )
 
-# The most characters the human check payload and the honeypot may hold. A solved payload is about
-# 600 characters; the honeypot is read by bots only, so the longest real field is limit enough.
-ALTCHA_MAX_LENGTH: Final = 2048
+# The honeypot is read by bots only, so the longest real field is limit enough.
 WEBSITE_MAX_LENGTH: Final = CONTACT_LIMITS["contact"]
 
 # Line breaks and tabs become a space, so every value is one line and words stay apart; then the
@@ -135,25 +133,3 @@ def field_errors(errors: list[ErrorDetails]) -> list[FieldError]:
         field = str(error["loc"][0])
         found.setdefault(field, "tooLong" if error["type"] == "string_too_long" else "required")
     return [FieldError(field=field, error=error) for field, error in found.items()]
-
-
-class ChallengeParameters(BaseModel):
-    """The parameters of an ALTCHA v2 challenge, in the library's camelCase JSON."""
-
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
-    algorithm: str
-    cost: int
-    key_length: int
-    key_prefix: str
-    nonce: str
-    salt: str
-    expires_at: int
-    key_signature: str | None = None
-
-
-class ChallengeResponse(BaseModel):
-    """`GET /api/contact/challenge`: an ALTCHA v2 challenge signed with `ALTCHA_HMAC_KEY`."""
-
-    parameters: ChallengeParameters
-    signature: str

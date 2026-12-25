@@ -1,6 +1,6 @@
 """Plain request and response values: what handlers see instead of the Workers runtime."""
 
-from collections.abc import Mapping
+from collections.abc import AsyncGenerator, Mapping
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel
@@ -18,10 +18,11 @@ class ApiRequest:
 
 @dataclass(frozen=True)
 class ApiResponse:
-    """One HTTP response. Header names are lower-case; an empty body is sent as no body."""
+    """One HTTP response. Header names are lower-case; an empty body is sent as no body. A generator
+    is streamed: each piece is sent as it comes, and it is closed when the client leaves."""
 
     status: int
-    body: str = ""
+    body: str | AsyncGenerator[bytes] = ""
     headers: Mapping[str, str] = field(default_factory=dict)
 
 

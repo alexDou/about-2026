@@ -1,16 +1,13 @@
 """Contract test: the Worker reads the state the Agent signs."""
 
-import base64
-import hmac
-import json
 from datetime import UTC, datetime
 
 import pytest
 
 from app.chat.state import ChatState, StateError, Turn, read_state
+from tests.chat.states import FIELDS, KEY, signed
 
 # Made with openssl, not with our code. The same vector is in agent/tests/chat/test_state.py.
-KEY = "test-key"
 SIGNED = (
     "eyJ2ZXJzaW9uIjoxLCJjb252ZXJzYXRpb25JZCI6IjNmMmI4YzFlOWQ0YTRmNmI4YTdjNWQyZTFmMGE5YjhjIiwi"
     "ZXhwaXJlc0F0IjoxNzk4MjAwMDAwLCJtZXNzYWdlcyI6MiwidW5yZWxhdGVkIjoxLCJ0dXJucyI6W3sibWVzc2Fn"
@@ -26,24 +23,6 @@ STATE = ChatState(
     turns=[Turn(message="Grüße!\nReact or Svelte?", answer="That depends on the project.")],
 )
 BEFORE = datetime.fromtimestamp(1798200000 - 1, UTC)
-
-
-def signed(payload: object) -> str:
-    """A token with a right signature, whatever it carries."""
-    raw = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
-    body = base64.urlsafe_b64encode(raw).rstrip(b"=")
-    signature = hmac.digest(KEY.encode(), body, "sha256")
-    return (body + b"." + base64.urlsafe_b64encode(signature).rstrip(b"=")).decode()
-
-
-FIELDS = {
-    "version": 1,
-    "conversationId": "abc",
-    "expiresAt": 1798200000,
-    "messages": 1,
-    "unrelated": 0,
-    "turns": [],
-}
 
 
 def test_reads_the_shared_vector() -> None:

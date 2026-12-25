@@ -1,21 +1,16 @@
 """Contract test: the Contact models accept and reject along the rules the frontend's zod schema
 holds (`frontend/src/services/api/contact-schema.ts`)."""
 
-import json
-
 import pytest
 from pydantic import ValidationError
 
 from app.contact.models import (
-    ALTCHA_MAX_LENGTH,
     CONTACT_LIMITS,
     WEBSITE_MAX_LENGTH,
-    ChallengeParameters,
-    ChallengeResponse,
     ContactRequest,
     ContactStatus,
 )
-from app.http import json_response
+from app.human_check import ALTCHA_MAX_LENGTH
 
 VALID = {
     "name": "Ada Lovelace",
@@ -137,38 +132,3 @@ def test_status_codes_match_the_contract() -> None:
         "LIMIT_REACHED": 429,
         "EMAIL_NOT_SENT": 502,
     }
-
-
-CHALLENGE_JSON = {
-    "parameters": {
-        "algorithm": "PBKDF2/SHA-256",
-        "cost": 5000,
-        "keyLength": 32,
-        "keyPrefix": "00",
-        "nonce": "359789ddd71a7f311103bab530dfe498",
-        "salt": "efa12180eee8848e8cd0af47bf12c4b0",
-        "expiresAt": 1795179859,
-    },
-    "signature": "c6ab2614258fd40c2b41339078d1742fc641f91c581e63f2ed2dabf2f1bf7a1e",
-}
-
-
-def test_challenge_serializes_to_the_altcha_v2_json() -> None:
-    challenge = ChallengeResponse.model_validate(CHALLENGE_JSON)
-    response = json_response(challenge)
-    assert json.loads(response.body) == CHALLENGE_JSON
-
-
-def test_challenge_carries_the_key_signature_when_there_is_one() -> None:
-    parameters = {**CHALLENGE_JSON["parameters"], "keySignature": "ab12"}
-    challenge = ChallengeResponse.model_validate({**CHALLENGE_JSON, "parameters": parameters})
-    assert json.loads(json_response(challenge).body)["parameters"]["keySignature"] == "ab12"
-
-
-@pytest.mark.parametrize(
-    "field", ["algorithm", "cost", "keyLength", "keyPrefix", "nonce", "salt", "expiresAt"]
-)
-def test_challenge_parameters_require_every_contract_field(field: str) -> None:
-    parameters = {k: v for k, v in CHALLENGE_JSON["parameters"].items() if k != field}
-    with pytest.raises(ValidationError):
-        ChallengeParameters.model_validate(parameters)

@@ -10,4 +10,7 @@
   "dev": { "ip": "127.0.0.1", "port": 8787 },
   // Contact request emails (ADR 0006). MAIL_FROM, MAIL_TO and ALTCHA_HMAC_KEY are secrets.
   "send_email": [{ "name": "EMAIL" }],
+  // The Agent in development; Unit 8 sets the deployed one. CHAT_STATE_HMAC_KEY and
+  // AGENT_SERVICE_ACCOUNT_KEY are secrets.
+  "vars": { "AGENT_URL": "http://127.0.0.1:8788" },
 }

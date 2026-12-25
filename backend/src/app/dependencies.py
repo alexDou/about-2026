@@ -1,12 +1,14 @@
 """What the handlers need from outside, handed over by the entry module (or a test) as plain
 values. Nothing here imports the Workers runtime."""
 
-from collections.abc import Callable
+from collections.abc import AsyncGenerator, Callable, Coroutine
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol
+from typing import Any, Protocol
 
-from app.contact.models import ChallengeResponse, ContactRequest
+from app.chat.models import AgentRequest
+from app.contact.models import ContactRequest
+from app.human_check import ChallengeResponse
 
 
 class ContactMailer(Protocol):
@@ -25,9 +27,27 @@ class HumanCheck(Protocol):
         ...
 
 
+class Agent(Protocol):
+    """The AI Agent behind Chat."""
+
+    async def ask(self, request: AgentRequest) -> AsyncGenerator[bytes]:
+        """The answer's server-sent events, cut anywhere. Raises `AgentUnavailableError` when there
+        is no answer; the stream raises when it breaks."""
+        ...
+
+    async def wake(self) -> None:
+        """Starts the Agent if it sleeps. Never raises."""
+        ...
+
+
 @dataclass(frozen=True)
 class Dependencies:
     mailer: ContactMailer
     human_check: HumanCheck
+    agent: Agent
+    # Checks the signed state of a Conversation.
+    chat_state_key: str
     # The current time, timezone-aware.
     clock: Callable[[], datetime]
+    # Runs work that the response does not wait for.
+    run_in_background: Callable[[Coroutine[Any, Any, None]], None]

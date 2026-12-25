@@ -1,19 +1,13 @@
 import asyncio
 import json
-from datetime import UTC, datetime
-from unittest.mock import AsyncMock, Mock
 
-from app.dependencies import Dependencies
 from app.http import ApiRequest, ApiResponse
 from app.routes import dispatch
-
-DEPENDENCIES = Dependencies(
-    mailer=AsyncMock(), human_check=Mock(), clock=lambda: datetime(2026, 11, 20, tzinfo=UTC)
-)
+from tests.mocks import mock_dependencies
 
 
 def call(method: str, path: str) -> ApiResponse:
-    return asyncio.run(dispatch(ApiRequest(method=method, path=path), DEPENDENCIES))
+    return asyncio.run(dispatch(ApiRequest(method=method, path=path), mock_dependencies()))
 
 
 def test_health_answers_ok_as_json() -> None:

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T07:54:18Z
+updated_at: 2026-12-25T08:16:57Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-vd9x
@@ -46,3 +46,7 @@ The limit of 1,500 messages a month holds: it leaves 1,333 of the free 2 million
 - Six real messages, their repeated checks included: English 35 to 220 tokens (answers of 145 to 782 characters), Russian 50 to about 1,000 (91 to 1,084 characters). The English total of 370 is measured, the split and the Russian numbers are worked out from the characters sent.
 - Worst case, a Russian answer of 2,000 characters: an estimated 2,500 tokens. 1,500 of those would be about 3.8 million, some $0.18 above the free allowance at $0.10 a million.
 - A sync that checks every page takes about 31,000 tokens.
+
+## Notes from 7.6
+
+- One solved challenge starts any number of Conversations while it lives (5 minutes), and one from Contact works for Chat too. Accepting it once is portfolio-kpue.

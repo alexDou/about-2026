@@ -413,6 +413,8 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   - `400` failed human check, or a state that is changed or expired, or whose Conversation is `closed` or `full`; `422` message empty or too long; `429` `{ detail, limit }` with `limit` `visitor` | `site`; `503` the Agent is unavailable (down, or out of credit).
   - The order: limits (Unit 8), human check or state, field rules, Agent.
   - Worker to Agent: `POST /chat`, JSON `{ message, state? }`, answered with the same four events, which the Worker passes on. `altcha` and the IP address stay in the Worker.
+  - The Worker overwrites `CF-Connecting-IP` on its requests to the Agent: Cloudflare does not say that the header is left out for servers outside its network, only that a Worker can set it.
+  - The Worker passes on whole events only, and adds the `error` event when the Agent's stream breaks or stops without a `done` or an `error`.
   - The state: format version, Conversation id, expiry, messages sent, Unrelated prompts, earlier turns. The Agent signs it, the Worker and the Agent both check it with the same secret.
   - An answer holds at most 2,000 characters, so a full Conversation's state stays under 400,000.
 - **Look**: the chat sits on a `#d1dcd9` surface, because palette text reaches only about 3:1 on the Panel's `#4c839f` (Unit 1). One centred column, the Visitor's messages on the right, the Agent's on the left, the input fixed at the bottom; full width on a phone. The site's fonts and palette only. Answers are plain text, in which an `https://` address becomes a link. While the backend is down, Unit 1's offline note takes the chat's place.

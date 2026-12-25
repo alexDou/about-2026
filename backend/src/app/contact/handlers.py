@@ -15,15 +15,13 @@ from app.contact.models import (
 )
 from app.dependencies import Dependencies
 from app.http import ApiRequest, ApiResponse, error_response, json_response
+from app.human_check import challenge_response
 
 logger = logging.getLogger(__name__)
 
 
 async def get_challenge(_request: ApiRequest, dependencies: Dependencies) -> ApiResponse:
-    # One challenge per request: it must never be served twice from a cache.
-    return json_response(
-        dependencies.human_check.create_challenge(), headers={"cache-control": "no-store"}
-    )
+    return challenge_response(dependencies.human_check.create_challenge())
 
 
 async def submit_contact(request: ApiRequest, dependencies: Dependencies) -> ApiResponse:
