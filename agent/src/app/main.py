@@ -17,6 +17,7 @@ from starlette.routing import Route
 
 from app.agent import MODEL, create_runner
 from app.chat.answer import AgentUnavailableError, answer
+from app.chat.checks import Checks, ModelArmorChecks
 from app.chat.conversation import Conversation
 from app.chat.models import AgentRequest, StreamEvent, encode_event
 from app.chat.state import StateError
@@ -25,6 +26,7 @@ from app.knowledge.loader import KnowledgeUnavailableError, load_knowledge
 from app.knowledge.search import Knowledge
 from app.knowledge.store import LOCAL_FOLDER, KnowledgeStore, LocalStore
 from app.knowledge.tools import QueryEmbeddings
+from app.model_armor import ModelArmorError
 
 log = logging.getLogger(__name__)
 
@@ -54,14 +56,28 @@ def create_embeddings() -> QueryEmbeddings | None:
     return GeminiEmbeddings(key) if key else None
 
 
+def create_checks() -> Checks | None:
+    prompt = setting("MODEL_ARMOR_PROMPT_TEMPLATE")
+    response = setting("MODEL_ARMOR_RESPONSE_TEMPLATE")
+    if not (prompt and response):
+        return None
+    try:
+        return ModelArmorChecks(prompt, response)
+    except ModelArmorError as error:
+        log.error("no checks: %s", error)
+        return None
+
+
 def create_app(
     model: str | BaseLlm = MODEL,
     store: KnowledgeStore | None = None,
     embeddings: QueryEmbeddings | None = None,
+    checks: Checks | None = None,
 ) -> Starlette:
     folder = TemporaryDirectory(prefix="knowledge-")
     knowledge = load(store or LocalStore(LOCAL_FOLDER), Path(folder.name))
     embeddings = embeddings or create_embeddings()
+    checks = checks or create_checks()
     key = setting("CHAT_STATE_HMAC_KEY")
     runner = create_runner(model, knowledge, embeddings) if knowledge and embeddings else None
 
@@ -70,7 +86,7 @@ def create_app(
             body = AgentRequest.model_validate_json(await request.body())
         except ValidationError:
             return error_response(422, "Invalid request")
-        if runner is None or key is None:
+        if runner is None or checks is None or key is None:
             return error_response(503, "The Agent is unavailable")
         try:
             conversation = (
@@ -80,7 +96,7 @@ def create_app(
             )
         except StateError:
             return error_response(400, "Invalid state")
-        events = answer(runner, conversation, body.message, key)
+        events = answer(runner, checks, conversation, body.message, key)
         try:
             # Once the stream has started, the status can no longer say that the model is down.
             first = await anext(events)

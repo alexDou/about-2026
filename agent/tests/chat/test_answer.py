@@ -5,15 +5,27 @@ from google.adk.models import LlmResponse
 
 from app.chat.models import ANSWER_MAX_LENGTH
 from tests.chat.chat_client import Chat, shown
-from tests.chat.mock_model import SEARCH, Response, calls, replies, sent_texts, tool_results, writes
+from tests.chat.mock_model import (
+    SEARCH,
+    Response,
+    calls,
+    replies,
+    sent_texts,
+    tool_results,
+    writes,
+    writes_slowly,
+)
 
 
 def test_an_answer_is_streamed_as_it_is_written(chat: Chat) -> None:
-    chat.model.will(replies('Alex says: "Grüße 😀"\nHe buys when it fits.'))
+    chat.model.will(writes_slowly('Alex says: "Grüße 😀"\n', "He buys ", "when it fits. ", "Bye."))
     *deltas, (last, done) = chat.send()
-    assert len(deltas) > 3
-    assert {name for name, _ in deltas} == {"delta"}
-    assert shown(deltas) == 'Alex says: "Grüße 😀"\nHe buys when it fits.'
+    assert [data["text"] for _, data in deltas] == [
+        "Alex says:",
+        ' "Grüße 😀"',
+        "\nHe buys when it fits.",
+        " Bye.",
+    ]
     assert last == "done"
     assert (done["conversation"], done["contact"]) == ("open", False)
 
@@ -86,11 +98,8 @@ def test_a_model_that_cannot_be_reached_answers_503(chat: Chat) -> None:
 
 
 def test_an_answer_that_breaks_off_ends_with_an_error(chat: Chat) -> None:
-    chat.model.will([*replies("He knows Kafka.")[:-3], ConnectionError("secret address")])
-    *deltas, last = chat.send()
-    assert "He knows Kafka.".startswith(shown(deltas))
-    assert shown(deltas)
-    assert last == ("error", {})
+    chat.model.will([*writes_slowly("He knows Kafka. ", "And")[:-1], ConnectionError("secret")])
+    assert chat.send() == [("delta", {"text": "He knows Kafka."}), ("error", {})]
 
 
 def test_without_a_search_nothing_is_answered(chat: Chat) -> None:
@@ -121,7 +130,7 @@ def test_a_reply_that_stops_halfway_is_an_error(chat: Chat) -> None:
             '"language": "", "answer": "He kn',
         )
     )
-    assert chat.send() == [("delta", {"text": "He kn"}), ("error", {})]
+    assert chat.send() == [("error", {})]
 
 
 def test_an_answer_followed_by_a_tool_call_is_an_error(chat: Chat) -> None:

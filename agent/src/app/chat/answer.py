@@ -10,6 +10,7 @@ from google.adk.events import Event
 from google.adk.runners import InMemoryRunner
 
 from app.agent import run_agent
+from app.chat.checks import Checks, checked
 from app.chat.conversation import Conversation
 from app.chat.models import (
     ANSWER_MAX_LENGTH,
@@ -22,6 +23,7 @@ from app.chat.models import (
 from app.chat.record import ChatRecord
 from app.chat.reply import Evidence, Reply, clean, is_complete, read_partial
 from app.chat.state import Turn
+from app.model_armor import ModelArmorError
 
 # What only Alex can answer: the link to Contact is shown whether the model asked for it or not.
 _FOR_ALEX: Final = frozenset({Evidence.PROJECT, Evidence.MISSING, Evidence.CONTACT})
@@ -33,32 +35,58 @@ log = logging.getLogger(__name__)
 
 
 class AgentUnavailableError(Exception):
-    """The model could not be reached, and nothing was sent yet."""
+    """The model or the check of the message could not be reached, and nothing was sent yet."""
 
 
 async def answer(
-    runner: InMemoryRunner, conversation: Conversation, message: str, key: str
+    runner: InMemoryRunner, checks: Checks, conversation: Conversation, message: str, key: str
 ) -> AsyncGenerator[StreamEvent]:
     """Raises `AgentUnavailableError`, before the first event only. Leaves one log record."""
     record = ChatRecord(time=datetime.now(UTC), conversation_id=conversation.id, question=message)
     try:
-        async with aclosing(_answer(runner, conversation, record, key)) as events:
+        async with aclosing(_checked_answer(runner, checks, conversation, record, key)) as events:
             async for event in events:
                 if isinstance(event, DeltaEvent):
                     record.answer += event.text
                 yield event
+                if isinstance(event, WithdrawnEvent):
+                    record.blocked = True
+                    is_unrelated = record.evidence is Evidence.UNRELATED
+                    yield _done(conversation.after(None, is_unrelated=is_unrelated), key)
     finally:
         # Also when the Visitor leaves before the end.
         record.write()
 
 
+async def _checked_answer(
+    runner: InMemoryRunner,
+    checks: Checks,
+    conversation: Conversation,
+    record: ChatRecord,
+    key: str,
+) -> AsyncGenerator[StreamEvent]:
+    try:
+        if await checks.finds_in_message(record.question):
+            yield WithdrawnEvent()
+            return
+    except ModelArmorError as error:
+        log.error("the message was not checked: %s", error)
+        raise AgentUnavailableError from error
+    unchecked = _answer(runner, conversation, record, key)
+    try:
+        async with aclosing(checked(unchecked, checks)) as events:
+            async for event in events:
+                yield event
+    except ModelArmorError as error:
+        # What was shown so far passed its check.
+        log.error("the answer was not checked: %s", error)
+        yield ErrorEvent()
+
+
 async def _answer(
     runner: InMemoryRunner, conversation: Conversation, record: ChatRecord, key: str
 ) -> AsyncGenerator[StreamEvent]:
-    def done(after: Conversation, *, contact: bool = False) -> DoneEvent:
-        state = after.sign(key, datetime.now(UTC))
-        return DoneEvent(state=state, conversation=after.status, contact=contact)
-
+    """The unchecked answer. Withdrawn when Gemini itself blocks it."""
     started = False
     written = shown = ""
     try:
@@ -68,9 +96,7 @@ async def _answer(
                 started = started or event.content is not None
                 record.add(event)
                 if event.error_code in _BLOCKED:
-                    record.blocked = True
                     yield WithdrawnEvent()
-                    yield done(conversation.after(None))
                     return
                 if event.get_function_calls() or event.get_function_responses():
                     if shown:
@@ -88,7 +114,7 @@ async def _answer(
                 unanswered = conversation.after(None, is_unrelated=is_unrelated)
                 if unanswered.status == "closed":
                     # The site says why; what the model writes is not needed.
-                    yield done(unanswered)
+                    yield _done(unanswered, key)
                     return
                 text = clean(reply.answer)
                 is_cut = len(text) > ANSWER_MAX_LENGTH
@@ -99,8 +125,9 @@ async def _answer(
                     shown = visible
                 if is_last and shown:
                     turn = Turn(message=record.question, answer=shown)
-                    yield done(
+                    yield _done(
                         conversation.after(turn, is_unrelated=is_unrelated),
+                        key,
                         contact=_links_to_contact(reply),
                     )
                     return
@@ -112,6 +139,11 @@ async def _answer(
     else:
         log.error("answering failed: no usable reply")
     yield ErrorEvent()
+
+
+def _done(conversation: Conversation, key: str, *, contact: bool = False) -> DoneEvent:
+    state = conversation.sign(key, datetime.now(UTC))
+    return DoneEvent(state=state, conversation=conversation.status, contact=contact)
 
 
 def _links_to_contact(reply: Reply) -> bool:

@@ -3,10 +3,11 @@
 title: 'Unit 8: Chat rate limit'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
+updated_at: 2026-12-25T07:54:18Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-vd9x
@@ -36,3 +37,12 @@ Floods of `/api/chat` are refused with the Durable Object limiter of portfolio-v
 - portfolio-vd9x 
 - portfolio-xzno Unit 7.6: `/api/chat` in the Worker
 - portfolio-8ol7 Unit 7.8: A streamed Conversation
+
+## Measured in 7.5
+
+The limit of 1,500 messages a month holds: it leaves 1,333 of the free 2 million Model Armor tokens for each message.
+
+- From `used_token_count` in Cloud Monitoring (2026-12-25): 4.8 characters a token for a 2,000-character English answer, 2.4 for a Russian one. A 200-character message takes 33 and 83 tokens.
+- Six real messages, their repeated checks included: English 35 to 220 tokens (answers of 145 to 782 characters), Russian 50 to about 1,000 (91 to 1,084 characters). The English total of 370 is measured, the split and the Russian numbers are worked out from the characters sent.
+- Worst case, a Russian answer of 2,000 characters: an estimated 2,500 tokens. 1,500 of those would be about 3.8 million, some $0.18 above the free allowance at $0.10 a million.
+- A sync that checks every page takes about 31,000 tokens.

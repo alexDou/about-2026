@@ -16,7 +16,7 @@ curl localhost:8788/chat -H 'content-type: application/json' -d '{"message": "He
 
 The answer is a stream of server-sent events (`src/app/chat/models.py`). To go on with the Conversation, send the `state` of the last `done` event with the next message.
 
-The Agent starts without keys, but answering needs `GEMINI_API_KEY` and `CHAT_STATE_HMAC_KEY`, and every answer costs credit. It also needs a Knowledge file. Without one of these it answers `503` and the log names what is missing (see "Knowledge sync").
+The Agent starts without keys, but answering needs `GEMINI_API_KEY`, `CHAT_STATE_HMAC_KEY`, both Model Armor templates and a Google sign-in for them (`gcloud auth application-default login`), and every answer costs credit. It also needs a Knowledge file. Without one of these it answers `503` and the log names what is missing (see "Knowledge sync").
 
 Each message leaves one line of JSON on standard output, with `"log": "chat"`: the question, the answer, what it rests on, the pages used and the tokens.
 

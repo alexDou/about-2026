@@ -5,7 +5,7 @@ status: draft
 type: task
 priority: normal
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T07:21:27Z
+updated_at: 2026-12-25T07:54:18Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-xmrt
@@ -39,3 +39,5 @@ The Agent on Google Cloud in `europe-west1`, all of it in Terraform. To be refin
 
 - The answer policy is part of the Knowledge file: the sync must also run when `agent/src/app/knowledge/sync/policy.md` changes on main.
 - The log records are lines of JSON on standard output with `"log": "chat"`: select them by that field.
+
+- The first message after a start waits 1 to 5 s for the connection to Model Armor, on a development machine: count it in the time to the first answer.
