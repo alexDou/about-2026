@@ -37,3 +37,5 @@ select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "S"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+# A run writes about 1 GB of Knowledge files, and pytest would keep three runs.
+tmp_path_retention_policy = "failed"
