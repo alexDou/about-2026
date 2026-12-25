@@ -1,9 +1,12 @@
 """The human check against the `altcha` library's own solver: a payload it solved passes, a
 tampered, expired or malformed one does not. And the contract of the challenge."""
 
+import asyncio
 import base64
+import hashlib
 import json
 from datetime import UTC, datetime, timedelta
+from unittest.mock import AsyncMock
 
 import altcha
 import pytest
@@ -15,14 +18,26 @@ from app.human_check import (
     AltchaHumanCheck,
     ChallengeParameters,
     ChallengeResponse,
+    DeriveKey,
 )
 
 KEY = "test-hmac-key"
 NOW = datetime.now(UTC)
 
 
-def check(key: str = KEY, now: datetime | None = None) -> AltchaHumanCheck:
-    return AltchaHumanCheck(hmac_key=key, clock=lambda: now or NOW)
+async def pbkdf2(password: bytes, salt: bytes, iterations: int, length: int) -> bytes:
+    """Python's own, which the Workers runtime does not have."""
+    return hashlib.pbkdf2_hmac("sha256", password, salt, iterations, length)
+
+
+def check(
+    key: str = KEY, now: datetime | None = None, derive: DeriveKey = pbkdf2
+) -> AltchaHumanCheck:
+    return AltchaHumanCheck(hmac_key=key, clock=lambda: now or NOW, pbkdf2=derive)
+
+
+def passes(human_check: AltchaHumanCheck, payload: str) -> bool:
+    return asyncio.run(human_check.verify(payload))
 
 
 def solved_payload(human_check: AltchaHumanCheck) -> dict:
@@ -64,46 +79,46 @@ def test_every_challenge_is_new() -> None:
 
 def test_a_payload_the_library_solved_passes() -> None:
     human_check = check()
-    assert human_check.verify(encode(solved_payload(human_check))) is True
+    assert passes(human_check, encode(solved_payload(human_check))) is True
 
 
 def test_a_payload_signed_with_another_key_fails() -> None:
     payload = encode(solved_payload(check(key="another-key")))
-    assert check().verify(payload) is False
+    assert passes(check(), payload) is False
 
 
 def test_a_tampered_challenge_fails() -> None:
     human_check = check()
     payload = solved_payload(human_check)
     payload["challenge"]["parameters"]["cost"] = 1
-    assert human_check.verify(encode(payload)) is False
+    assert passes(human_check, encode(payload)) is False
 
 
 def test_a_tampered_signature_fails() -> None:
     human_check = check()
     payload = solved_payload(human_check)
     payload["challenge"]["signature"] = "0" * 64
-    assert human_check.verify(encode(payload)) is False
+    assert passes(human_check, encode(payload)) is False
 
 
 def test_a_wrong_solution_fails() -> None:
     human_check = check()
     payload = solved_payload(human_check)
     payload["solution"]["counter"] += 1
-    assert human_check.verify(encode(payload)) is False
+    assert passes(human_check, encode(payload)) is False
 
 
 def test_an_unsigned_challenge_fails() -> None:
     human_check = check()
     payload = solved_payload(human_check)
     del payload["challenge"]["signature"]
-    assert human_check.verify(encode(payload)) is False
+    assert passes(human_check, encode(payload)) is False
 
 
 def test_an_expired_challenge_fails() -> None:
     issued = NOW - CHALLENGE_LIFETIME - timedelta(minutes=1)
     issuing = check(now=issued)
-    assert check().verify(encode(solved_payload(issuing))) is False
+    assert passes(check(), encode(solved_payload(issuing))) is False
 
 
 @pytest.mark.parametrize(
@@ -120,7 +135,32 @@ def test_an_expired_challenge_fails() -> None:
     ],
 )
 def test_a_malformed_payload_fails(payload: str) -> None:
-    assert check().verify(payload) is False
+    assert passes(check(), payload) is False
+
+
+def test_a_solved_challenge_is_checked_without_the_librarys_own_derivation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The Workers runtime has no `hashlib.pbkdf2_hmac`."""
+    payload, native = encode(solved_payload(check())), hashlib.pbkdf2_hmac
+    monkeypatch.delattr(hashlib, "pbkdf2_hmac")
+
+    async def derive(password: bytes, salt: bytes, iterations: int, length: int) -> bytes:
+        return native("sha256", password, salt, iterations, length)
+
+    assert passes(check(derive=derive), payload) is True
+
+
+def test_only_our_own_unexpired_challenge_costs_a_derivation() -> None:
+    derive = AsyncMock(side_effect=pbkdf2)
+    human_check = check(derive=derive)
+    tampered = solved_payload(human_check)
+    tampered["challenge"]["parameters"]["cost"] = 1_000_000
+    expired = solved_payload(check(now=NOW - CHALLENGE_LIFETIME - timedelta(minutes=1)))
+    foreign = solved_payload(check(key="another-key"))
+    for payload in (tampered, expired, foreign, {}):
+        assert passes(human_check, encode(payload)) is False
+    derive.assert_not_awaited()
 
 
 def test_a_missing_key_is_refused_where_it_is_used_not_when_built() -> None:
@@ -128,7 +168,7 @@ def test_a_missing_key_is_refused_where_it_is_used_not_when_built() -> None:
     with pytest.raises(ValueError, match="ALTCHA_HMAC_KEY"):
         human_check.create_challenge()
     with pytest.raises(ValueError, match="ALTCHA_HMAC_KEY"):
-        human_check.verify("payload")
+        passes(human_check, "payload")
 
 
 CHALLENGE_JSON = {

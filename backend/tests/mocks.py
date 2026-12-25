@@ -21,17 +21,18 @@ CHALLENGE = ChallengeResponse(
 )
 
 
-def passing_human_check() -> Mock:
-    mock = Mock()
-    mock.verify.return_value = True
-    return mock
+def mock_human_check(*, passes: bool = True) -> Mock:
+    """Judges every payload alike and hands out one fixed challenge."""
+    return Mock(
+        verify=AsyncMock(return_value=passes), create_challenge=Mock(return_value=CHALLENGE)
+    )
 
 
 def mock_dependencies(**given: object) -> Dependencies:
     """The given dependencies, and a mock for every other one."""
     defaults = {
         "mailer": AsyncMock(),
-        "human_check": passing_human_check(),
+        "human_check": mock_human_check(),
         "agent": Mock(),
         "chat_state_key": "test-key",
         "clock": lambda: NOW,

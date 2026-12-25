@@ -5,7 +5,7 @@ and sends the payload with the Contact request or with a Conversation's first me
 backend verifies it.
 """
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import datetime, timedelta
 from typing import Final
 
@@ -22,6 +22,10 @@ COST = 2000
 CHALLENGE_LIFETIME = timedelta(minutes=5)
 # The most characters a payload may hold. A solved one is about 600.
 ALTCHA_MAX_LENGTH: Final = 2048
+
+# PBKDF2 with SHA-256, of a password, a salt, the iterations and the length of the key in bytes.
+# Passed in: Python in a Worker has no `hashlib.pbkdf2_hmac`, which needs OpenSSL.
+type DeriveKey = Callable[[bytes, bytes, int, int], Awaitable[bytes]]
 
 
 class ChallengeParameters(BaseModel):
@@ -55,9 +59,10 @@ def challenge_response(challenge: ChallengeResponse) -> ApiResponse:
 class AltchaHumanCheck:
     """The `HumanCheck` the Worker uses, wrapping the `altcha` library."""
 
-    def __init__(self, hmac_key: str, clock: Callable[[], datetime]):
+    def __init__(self, hmac_key: str, clock: Callable[[], datetime], pbkdf2: DeriveKey):
         self._hmac_key = hmac_key
         self._clock = clock
+        self._pbkdf2 = pbkdf2
 
     def _key(self) -> str:
         # Checked where it is used, not when built: the entry builds this for every request, and
@@ -75,6 +80,19 @@ class AltchaHumanCheck:
         )
         return ChallengeResponse.model_validate(challenge.to_dict())
 
-    def verify(self, payload: str) -> bool:
-        """Whether `payload` is a challenge signed by us, unexpired and solved."""
-        return altcha.verify_solution(payload, self._key()).verified
+    async def verify(self, payload: str) -> bool:
+        """Whether `payload` is a challenge signed by us, unexpired and solved.
+
+        The library cannot wait for a key, so it is asked twice: first for what to derive, which it
+        says only once everything else holds, then for its verdict on the derived key."""
+        asked: list[tuple[bytes, bytes, int, int]] = []
+
+        def ask(parameters: altcha.ChallengeParameters, salt: bytes, password: bytes) -> bytes:
+            asked.append((password, salt, parameters.cost, parameters.key_length))
+            return b""
+
+        altcha.verify_solution(payload, self._key(), ask)
+        if not asked:
+            return False
+        key = await self._pbkdf2(*asked[0])
+        return altcha.verify_solution(payload, self._key(), lambda *_: key).verified

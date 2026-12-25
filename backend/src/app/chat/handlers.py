@@ -32,7 +32,7 @@ async def get_challenge(_request: ApiRequest, dependencies: Dependencies) -> Api
 async def post_message(request: ApiRequest, dependencies: Dependencies) -> ApiResponse:
     """The order: human check or state, field rules, Agent. (Unit 8 adds the rate limit before
     them.) A bot learns nothing about the field rules."""
-    refusal = _refusal(request.body, dependencies)
+    refusal = await _refusal(request.body, dependencies)
     if refusal:
         logger.warning("Chat message refused: %s", refusal)
         return error_response(ChatStatus.REFUSED, refusal)
@@ -55,7 +55,7 @@ async def post_message(request: ApiRequest, dependencies: Dependencies) -> ApiRe
     )
 
 
-def _refusal(body: bytes, dependencies: Dependencies) -> str | None:
+async def _refusal(body: bytes, dependencies: Dependencies) -> str | None:
     """Why the message is not let in, or None."""
     try:
         access = ChatAccess.model_validate_json(body)
@@ -63,7 +63,7 @@ def _refusal(body: bytes, dependencies: Dependencies) -> str | None:
         return "Invalid request"
     if access.state is not None:
         return None if _can_go_on(access.state, dependencies) else "Invalid state"
-    if access.altcha is None or not dependencies.human_check.verify(access.altcha):
+    if access.altcha is None or not await dependencies.human_check.verify(access.altcha):
         return "Human check failed"
     return None
 

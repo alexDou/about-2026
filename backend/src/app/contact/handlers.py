@@ -32,7 +32,7 @@ async def submit_contact(request: ApiRequest, dependencies: Dependencies) -> Api
     if probe.honeypot_filled:
         # A bot is told it succeeded, so it does not adapt. Nothing is sent.
         return ApiResponse(status=ContactStatus.SENT)
-    if probe.altcha is None or not dependencies.human_check.verify(probe.altcha):
+    if probe.altcha is None or not await dependencies.human_check.verify(probe.altcha):
         logger.warning("Contact human check failed")
         return error_response(ContactStatus.FAILED_HUMAN_CHECK, "Human check failed")
     try:

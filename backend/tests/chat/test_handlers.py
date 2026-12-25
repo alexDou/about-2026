@@ -13,7 +13,7 @@ from app.chat.models import AgentRequest, DeltaEvent, DoneEvent, WithdrawnEvent,
 from app.http import ApiRequest, ApiResponse
 from app.routes import dispatch
 from tests.chat.states import signed_state
-from tests.mocks import CHALLENGE, NOW, mock_dependencies
+from tests.mocks import CHALLENGE, NOW, mock_dependencies, mock_human_check
 
 FIRST = {"message": "Hello", "altcha": "payload"}
 DELTA = encode_event(DeltaEvent(text="Grüße")).encode()
@@ -103,7 +103,7 @@ def test_the_agent_gets_the_cleaned_message_without_the_human_check(agent: MockA
 
 
 def test_a_following_message_needs_no_human_check(agent: MockAgent) -> None:
-    human_check, state = Mock(), signed_state()
+    human_check, state = mock_human_check(), signed_state()
     response, _ = post(agent, {"message": "And?", "state": state}, human_check=human_check)
     assert response.status == 200
     assert agent.requests == [AgentRequest(message="And?", state=state)]
@@ -111,14 +111,13 @@ def test_a_following_message_needs_no_human_check(agent: MockAgent) -> None:
 
 
 def test_the_human_check_gets_the_widgets_payload(agent: MockAgent) -> None:
-    human_check = Mock()
+    human_check = mock_human_check()
     post(agent, FIRST, human_check=human_check)
     human_check.verify.assert_called_once_with("payload")
 
 
 def test_400_when_the_human_check_rejects(agent: MockAgent) -> None:
-    human_check = Mock()
-    human_check.verify.return_value = False
+    human_check = mock_human_check(passes=False)
     response, body = post(agent, FIRST, human_check=human_check)
     assert response.status == 400
     assert json.loads(body) == {"detail": "Human check failed"}
@@ -142,7 +141,7 @@ def test_400_when_the_human_check_rejects(agent: MockAgent) -> None:
     ],
 )
 def test_400_without_a_usable_payload_or_state(agent: MockAgent, body: object) -> None:
-    human_check = Mock()
+    human_check = mock_human_check()
     assert post(agent, body, human_check=human_check)[0].status == 400
     human_check.verify.assert_not_called()
     assert agent.requests == []
@@ -185,8 +184,7 @@ def test_422_when_the_message_is_missing(agent: MockAgent) -> None:
 
 def test_the_human_check_is_answered_before_the_message_is_checked(agent: MockAgent) -> None:
     """A bot learns nothing about the field rules."""
-    human_check = Mock()
-    human_check.verify.return_value = False
+    human_check = mock_human_check(passes=False)
     assert post(agent, {**FIRST, "message": ""}, human_check=human_check)[0].status == 400
 
 
@@ -240,11 +238,8 @@ def test_the_agents_stream_is_closed_when_the_visitor_leaves(agent: MockAgent) -
 
 
 def test_the_challenge_wakes_the_agent_without_waiting_for_it(agent: MockAgent) -> None:
-    human_check, background = Mock(), []
-    human_check.create_challenge.return_value = CHALLENGE
-    given = mock_dependencies(
-        agent=agent, human_check=human_check, run_in_background=background.append
-    )
+    background = []
+    given = mock_dependencies(agent=agent, run_in_background=background.append)
 
     async def run() -> ApiResponse:
         response = await dispatch(ApiRequest(method="GET", path="/api/chat/challenge"), given)

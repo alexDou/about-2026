@@ -77,6 +77,17 @@ async def sign(private_key: bytes, data: bytes) -> bytes:
     return (await crypto.subtle.sign(algorithm, key, to_js(data))).to_bytes()
 
 
+async def pbkdf2(password: bytes, salt: bytes, iterations: int, length: int) -> bytes:
+    algorithm = to_js(
+        {"name": "PBKDF2", "hash": "SHA-256", "salt": salt, "iterations": iterations},
+        dict_converter=Object.fromEntries,
+    )
+    key = await crypto.subtle.importKey(
+        "raw", to_js(password), "PBKDF2", False, to_js(["deriveBits"])
+    )
+    return (await crypto.subtle.deriveBits(algorithm, key, length * 8)).to_bytes()
+
+
 @cache
 def id_token_source(service_account_key: str, audience: str) -> GoogleIdToken:
     """One for the isolate, which outlives a request: it holds the token."""
@@ -125,7 +136,7 @@ class Default(WorkerEntrypoint):
         )
         return Dependencies(
             mailer=mailer,
-            human_check=AltchaHumanCheck(hmac_key=self.setting("ALTCHA_HMAC_KEY"), clock=clock),
+            human_check=AltchaHumanCheck(self.setting("ALTCHA_HMAC_KEY"), clock, pbkdf2),
             agent=agent,
             chat_state_key=self.setting("CHAT_STATE_HMAC_KEY"),
             clock=clock,

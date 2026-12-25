@@ -22,7 +22,7 @@ class HumanCheck(Protocol):
 
     def create_challenge(self) -> ChallengeResponse: ...
 
-    def verify(self, payload: str) -> bool:
+    async def verify(self, payload: str) -> bool:
         """Whether `payload` is a solved, signed, unexpired challenge. Never raises."""
         ...
 

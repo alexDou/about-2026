@@ -11,7 +11,7 @@ from app.contact.mailer import MailerError
 from app.contact.models import ContactRequest
 from app.http import ApiRequest, ApiResponse
 from app.routes import dispatch
-from tests.mocks import CHALLENGE, NOW, mock_dependencies, passing_human_check
+from tests.mocks import NOW, mock_dependencies, mock_human_check
 
 VALID = {"name": "Ada Lovelace", "company": "Analytical Engines", "altcha": "payload"}
 
@@ -23,15 +23,11 @@ def mailer() -> AsyncMock:
 
 @pytest.fixture
 def human_check() -> Mock:
-    """A human check that passes every payload and hands out one fixed challenge."""
-    mock = Mock()
-    mock.verify.return_value = True
-    mock.create_challenge.return_value = CHALLENGE
-    return mock
+    return mock_human_check()
 
 
 def post(mailer: AsyncMock, body: object, human_check: Mock | None = None) -> ApiResponse:
-    deps = mock_dependencies(mailer=mailer, human_check=human_check or passing_human_check())
+    deps = mock_dependencies(mailer=mailer, human_check=human_check or mock_human_check())
     raw = body if isinstance(body, bytes) else json.dumps(body).encode()
     request = ApiRequest(method="POST", path="/api/contact", body=raw)
     return asyncio.run(dispatch(request, deps))
