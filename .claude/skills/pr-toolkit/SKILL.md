@@ -16,7 +16,7 @@ Use `gh` for all GitHub interactions. Commits and PRs are authored by the human 
    - `git status --porcelain` is empty.
    - `scripts/verify.sh` prints `verify: GREEN`.
    - UI-visible change → `pnpm --dir frontend e2e` passes.
-   - **Contract check:** if a route or Pydantic model in `backend/src/app/` changed, the matching types in `frontend/src/services/` changed in the same branch, and vice versa. Removing or renaming a field the frontend reads is breaking.
+   - **Contract check:** if a route or Pydantic model in `backend/src/app/` changed, the matching types in `frontend/src/services/` changed in the same branch, and vice versa. The same goes for `backend/src/app/chat/` and `agent/src/app/chat/`. Removing or renaming a field the other side reads is breaking.
 4. `git push -u origin HEAD`.
 5. `gh pr create --title "<type>(<scope>): <summary>" --body "<body>"`, body built from the beans (template below).
 6. Return the PR URL.
@@ -30,6 +30,7 @@ Use `gh` for all GitHub interactions. Commits and PRs are authored by the human 
 ## Architecture
 - **Frontend:** new or moved chunks, code promoted to / demoted from shared levels, animation or performance impact.
 - **Backend / API:** endpoints, models, contract changes.
+- **Agent:** tools, instruction, Knowledge format, contract with the Worker.
 
 ## Breaking changes
 - [ ] Yes: (API contract or a chunk's public `index.ts` changed)
@@ -46,7 +47,7 @@ Use `gh` for all GitHub interactions. Commits and PRs are authored by the human 
 1. `gh pr diff <n>` and `gh pr view <n> --comments`. Read the beans named in the PR.
 2. Run the `code-reviewer` subagent on the diff, or review against the same criteria:
    - **Blast radius:** every changed chunk's `index.ts` exports and their importers.
-   - **Contract parity:** backend models and frontend types still match field for field.
+   - **Contract parity:** backend models, frontend types and the Agent's `chat/` models still match field for field.
    - **Structure:** new code lives in the chunk that owns it; nothing deep-imports another chunk's internals.
    - **Hot paths:** no per-frame allocations, leaked listeners or timers in animation code.
 3. Report by severity: [P0] Blocker, [P1] Performance, [P2] Suggestion, [Nit].

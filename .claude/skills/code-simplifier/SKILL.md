@@ -21,7 +21,8 @@ Whenever simplifying a file or module:
 1. **Pre-flight Check:** Run existing tests to establish a baseline:
    - Frontend: `pnpm --dir frontend test`
    - Backend: `uv run --directory backend pytest`
+   - Agent: `uv run --directory agent pytest`
    If tests fail before starting, stop and notify the user.
 2. **Apply Transformation:** Simplify the target code in small, focused chunks.
-3. **Post-flight Verification:** Re-run the tests. If anything regresses, revert immediately.
+3. **Post-flight Verification:** Re-run the tests. If anything regresses, revert.
 4. **Linter Validation:** Finish with `scripts/verify.sh` (oxlint, tsrs, ruff included).

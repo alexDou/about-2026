@@ -13,11 +13,13 @@ cd "$ROOT"
 OUT="$ROOT/.verify"
 
 # Tree hash of the working tree incl. untracked (non-ignored) files, without touching the real index.
+# .beans/ is left out: no check reads it, so ticking a bean after a green run keeps the tree green.
 fingerprint() {
   local idx
   idx="$(mktemp)"
   cp "$(git rev-parse --git-path index)" "$idx" 2>/dev/null || true
   GIT_INDEX_FILE="$idx" git add -A . >/dev/null 2>&1
+  GIT_INDEX_FILE="$idx" git rm -r -q --cached --ignore-unmatch .beans >/dev/null 2>&1
   GIT_INDEX_FILE="$idx" git write-tree
   rm -f "$idx"
 }

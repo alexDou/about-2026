@@ -29,6 +29,6 @@ The API is a Python Worker (Pyodide) with no web framework (ADR 0006). FastAPI, 
 - Errors: `error_response(status, detail)` with a stable, static `detail`. Never put raw exception text or tracebacks in a response. Log the detail server-side.
 - A response with an empty body is sent with no body (204 must have none).
 
-## AI providers
+## AI models
 
-The cloud AI-model provider for delegated tasks is **not chosen yet**. Don't pick or wire one without asking the user.
+The Worker calls no AI model. Chat goes to the Agent, which runs on paid Gemini (ADR 0008). Ask the user before wiring any other provider.

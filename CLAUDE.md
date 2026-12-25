@@ -1,40 +1,41 @@
 # CLAUDE.md
 
-**IMPORTANT**: before you do anything else, run the `beans prime` command and heed its output.
-
 @AGENTS.md
 
 ## Work comes from beans
 
-- Every task is a bean. Its body is the spec: what to do, the acceptance criteria and the `- [ ]` checklist. Read it with `beans show --json <id>` before touching code, and do what it says, nothing more.
-- The user names a bean → work on that bean. The user asks for work that has no bean → search (`beans list --json -S "<keywords>"`), and if nothing matches, report the case to a user.
-- No todo lists or TodoWrite. Progress lives in the bean: set `in-progress` when you start, tick checklist items as they're done, append findings and decisions to the body.
-- Scope that grows beyond the bean becomes a new bean (`--blocked-by` or `--parent` as fits), not extra work in this one.
-- Done = checklist fully ticked, `scripts/verify.sh` GREEN, `## Summary of Changes` appended, status `completed`, bean file committed with the code.
-- Gotcha in `beans prime`'s examples: `--body-append "## Notes\n\n..."` stores a literal `\n`. Pipe multi-line text through stdin instead: `printf '## Notes\n\n...\n' | beans update <id> --body-append -`.
+A SessionStart hook runs `beans prime`. If its output is not in your context, run it before anything else. Where it differs from this file, this file wins.
+
+- Every task is a bean, and its body is the spec: what to do, the acceptance criteria and the `- [ ]` checklist. Read it with `beans show --json <id>` before touching code. Do what it says, nothing more.
+- Work that has no bean: search (`beans list --json -S "<keywords>"`). If nothing matches, report it to the user and wait; create a bean only once they agree.
+- Progress lives in the bean, not in a todo list: set `in-progress` when you start, tick items as they're done, append findings and decisions to the body.
+- Scope that grows beyond the bean becomes a new bean (`--blocked-by` or `--parent` as fits).
+- Done = checklist ticked, `verify: GREEN`, `## Summary of Changes` appended, status `completed`, bean file committed with the code.
+- `--body-append "a\n\nb"` stores a literal `\n`. Pipe multi-line text: `printf '## Notes\n\n...\n' | beans update <id> --body-append -`.
+
+## Working with the user
+
+- When a request can be read in ways that lead to different work, report your reading and wait for an answer. Base it on the code and the docs, not on assumptions.
 - **Conversations with the Owner stay local.** Questionnaires, grilling notes and the Owner's answers live in git-ignored `docs_src/<area>/` (only `docs_src/specs/` is tracked). Specs, beans, code and commits carry results only: decisions and approved text, never quotes, round logs or pointers to the notes.
-- **Report your reading before you act on it, never guess. Never halucinate. Base your work on facts and knowledge, NOT suggestions** When a request can be read more than one way, report how you interpret it and wait on a human input.
+- What a subagent or a review reports is a claim: check it against the code before you act on it.
 
-## End-of-task gate
+## Testing and the end-of-task gate
 
-- Finish every file-changing task with `/verify` (runs `scripts/verify.sh`). Don't say "done", complete a bean or commit until it prints `verify: GREEN`. A Stop hook blocks ending a turn while the working tree differs from the last green run.
-- Edited files are auto-formatted by a PostToolUse hook: oxfmt under `frontend/` (incl. `.tsrx`), `ruff format` under `backend/` and `agent/`.
+- While you work, run only the tests of what you changed. Run the full gate once, at the end. Don't repeat a check that passed unless its code changed.
+- Every task that changes files ends with `/verify` (`scripts/verify.sh`). Don't say "done", complete a bean or commit before `verify: GREEN`. A Stop hook blocks ending a turn on an unverified tree; edits in `.beans/` don't count.
+- After 3 failed attempts at the same failure, stop and report the cause and the options.
+- A risky change (contract, stored data, a bug that is hard to reproduce) gets as many checks as it needs.
+- Report failures that existed before your change by name.
+- `pnpm --dir frontend e2e` (builds first; Cucumber + Playwright, not the Playwright runner) is outside the gate. Run it for UI-visible changes.
 
-## Commands that aren't obvious
+## Commands
 
-- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm dlx`, `pnpm view`. Backend via `uv run --directory backend ...`, Agent via `uv run --directory agent ...`.
-- Frontend E2E is Cucumber + Playwright, not the Playwright runner: `pnpm --dir frontend e2e` (builds first). It is not part of `scripts/verify.sh`; run it for UI-visible changes.
-- Type checking is tsrs with mandatory `--runExternalCode` (`pnpm --dir frontend typecheck`): `.tsrx` files reach it through `@tsrx/content-mapper` (tsconfig `contentMappers`). There is no `tsc` in this project.
+- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm dlx`, `pnpm view`. Python: `uv run --directory backend ...`, `uv run --directory agent ...`.
+- There is no `tsc`: `pnpm --dir frontend typecheck` runs tsrs, whose `--runExternalCode` is mandatory for `.tsrx` files.
+- Change source files with Edit or Write, not from the shell: only those run the format hook (oxfmt, ruff), and a shell edit does not load the area's rules from `.claude/rules/`.
 
-## Rules (`.claude/rules/`)
+## Git
 
-- `structure.md` is always loaded: where files go, the colocation rule.
-- `frontend/` (`conventions.md`, plus `octane.md`, `tsrx.md`, `oxc.md`, `formatjs-intl.md`, `app.md`), `backend.md`, `agent.md`, `api-contract.md` and `opengrep.md` load automatically when you read or edit a file under their `paths`.
-- `testing.md` loads for test files: check presence, composition, palette, layout mode and functionality, never the exact value of a padding, margin or gap.
-
-## Workflow
-
-- Commits: `type(scope): summary (portfolio-xxxx)`, using the bean ID. Scopes: frontend, backend, agent, logo, docs, agents. Tracker-only commits use `chore(tracker): <id> completed`.
+- Commits: `type(scope): summary (portfolio-xxxx)`, with the bean ID. Scopes: frontend, backend, agent, logo, docs, agents. Tracker-only commits: `chore(tracker): <id> completed`.
 - Branches: `type/slug` off `main`, e.g. `feat/projects-section`.
-- Features: the `feature-dev` skill turns a bean into a design plus staged child beans. Review with the `code-reviewer` subagent; PRs with the `pr-toolkit` skill.
-- Project skills live in `.claude/skills/`. Add new ones there.
+- Features start with the `feature-dev` skill, reviews use the `code-reviewer` subagent, PRs the `pr-toolkit` skill.
