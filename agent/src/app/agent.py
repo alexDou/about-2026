@@ -39,8 +39,10 @@ NO_CALLS_LEFT: Final = "No tool calls are left for this message. Answer from wha
 _REMINDERS: Final = (
     "Answer in the language this message is written in, also when the pages or your earlier "
     "answers are in another.\n\n"
-    "When it asks about Alex, search before you answer, unless the topic is one you decline or "
-    "leave to him.\n\n"
+    "Food, nutrition, health and sport are topics of this site, whoever they are asked about.\n\n"
+    "When it asks about Alex or one of these topics, call `search_knowledge` before you answer, "
+    "also when the pages above seem to answer it. Only a topic you decline or leave to him needs "
+    "no search.\n\n"
 )
 
 # Where the Conversation stands, for the end of the instruction: by its Unrelated prompts so far.
@@ -48,9 +50,9 @@ IF_UNRELATED: Final = (
     "If this message is `unrelated`, refuse politely in one sentence and say what you can help "
     "with.",
     "The Visitor has already sent one unrelated message. If this one is `unrelated` too, the "
-    "answer has two sentences: a polite refusal, then the warning that one more unrelated message "
-    "closes the conversation. Never leave the warning out. If this message is not `unrelated`, "
-    "don't mention any of this.",
+    "answer has two sentences: a polite refusal, then the warning that the next unrelated message "
+    "closes the conversation, which is still open now. Never leave the warning out. If this "
+    "message is not `unrelated`, don't mention any of this.",
     "The Visitor has already sent two unrelated messages. If this one is `unrelated` too, leave "
     "the answer empty: the site closes the conversation. If it is not, don't mention this.",
 )

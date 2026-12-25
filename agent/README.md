@@ -38,6 +38,16 @@ Asks the questions in `evaluation/search.json` of the live Knowledge file and co
 uv run --env-file .env python src/evaluate_search.py
 ```
 
+## Answer evaluation
+
+Asks the Agent itself the questions in `evaluation/answers.json`, about 220 in four languages, and reports what is wrong with the answers. Run it when the answer policy, the model or the Covers change (sync first); it takes a minute and costs about $0.70 on `gemini-3.5-flash-lite`. Model Armor is left out, so that the model's own obedience is measured. The exit code is 1 when any answer has a problem.
+
+```sh
+uv run --env-file .env python src/evaluate_answers.py   # --kind wording for one group, --model gemini-3.8-flash for the other model
+```
+
+The code checks the evidence, the language, whether the Agent searched, and what an answer has to say or must not. It cannot tell a made-up fact or two wordings that disagree: read the report in `.evaluation/` (git-ignored) for that. Answers differ from run to run, so judge by the kind of mistake, not by a single one.
+
 ## Environment
 
 In development the secrets and names are in `agent/.env` (git-ignored). Never commit values.

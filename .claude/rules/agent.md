@@ -22,6 +22,7 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 - `src/app/knowledge/`: the Knowledge file. `schema.py` holds its tables and versions, `validator.py` the check that the sync and the Agent both run. Raise `FORMAT_VERSION` with every change to the tables. `store.py` holds the published files, `embeddings.py` the vectors.
 - `src/app/knowledge/sync/`: the command that builds and publishes the file (`src/sync_knowledge.py` starts it). Raise `CHUNKING_VERSION` when a page is cut differently or its text goes to the embedding model in another form: otherwise unchanged pages keep their old vectors.
 - `src/app/knowledge/search.py`: both rankings, their merge and the cut-off; `tools.py` wraps it for the model. The cut-off comes from the evaluation (`src/evaluate_search.py`), so change it only with new results, and don't tune the search to single questions of the set. Its `names` are what the Agent's model really passed to the tool: check them again when the tool's docstring or the model changes.
+- `src/app/chat/evaluation.py`: the answer evaluation (`src/evaluate_answers.py`), run by hand because it costs credit. Run it after a change to the policy, the reminders in `agent.py` or the model, and read its report: a reminder added for one mistake can weaken another (a sentence on food inside the search reminder stopped the model from searching). Don't write the set's questions into the policy.
 - Front matter is read as YAML 1.2 (`ruamel.yaml`): PyYAML refuses addresses the Vault uses.
 
 ## Behaviour
