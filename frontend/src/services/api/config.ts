@@ -41,6 +41,7 @@ export const CONTACT_FIELD_ERROR = { required: "required", tooLong: "tooLong" } 
 export const CONTACT_OUTCOME = {
   sent: "sent",
   invalidFields: "invalidFields",
+  limitReached: "limitReached",
   failed: "failed",
 } as const;
 

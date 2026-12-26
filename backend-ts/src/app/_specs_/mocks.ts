@@ -2,6 +2,7 @@
 
 import { vi } from "vitest";
 import type { TChallenge, THumanCheck } from "@/app/human-check";
+import type { TRateLimit } from "@/app/rate-limit";
 import type { TDependencies } from "@/app/routes";
 
 export const NOW = new Date("2026-11-20T13:05:00Z");
@@ -28,11 +29,17 @@ export function mockHumanCheck({ passes = true } = {}) {
   };
 }
 
+/** Finds the same limit reached for every request, or none. */
+export function mockRateLimit(reached: Awaited<ReturnType<TRateLimit["findReached"]>> = null) {
+  return { findReached: vi.fn<TRateLimit["findReached"]>(async () => reached) };
+}
+
 /** The given dependencies, and a mock for every other one. */
 export function mockDependencies(given: Partial<TDependencies> = {}): TDependencies {
   return {
     mailer: { send: async () => true },
     humanCheck: mockHumanCheck(),
+    contactRateLimit: mockRateLimit(),
     agent: { ask: async () => null, wake: async () => undefined },
     chatStateKey: STATE_KEY,
     now: () => NOW,

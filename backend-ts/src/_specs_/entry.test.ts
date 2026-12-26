@@ -16,6 +16,7 @@ const fetchMock = vi.fn<typeof fetch>();
 const ENV = {
   EMAIL: { send },
   USED_NONCES: bindings.USED_NONCES,
+  REQUEST_TIMES: bindings.REQUEST_TIMES,
   // The slash at the end must not double.
   AGENT_URL: "http://127.0.0.1:8788/",
   MAIL_FROM: "site@owner.test",
@@ -50,6 +51,23 @@ async function solvedPayload(): Promise<string> {
   );
 }
 
+/** A Contact request without a human check: 400 says the limiter let it through. */
+async function submitFrom(ip: string): Promise<number> {
+  const request = post("/api/contact", { name: "Ada", company: "Engines" });
+  request.headers.set("cf-connecting-ip", ip);
+  return (await call(request)).status;
+}
+
+async function submitTimes(count: number, ipOf: (index: number) => string): Promise<number[]> {
+  const statuses: number[] = [];
+  for (let index = 0; index < count; index += 1) {
+    // One after the other, as the order decides which one is refused.
+    // oxlint-disable-next-line no-await-in-loop
+    statuses.push(await submitFrom(ipOf(index)));
+  }
+  return statuses;
+}
+
 it("sends a Contact request with a solved human check to the Owner", async () => {
   const body = { name: "Ada", company: "Engines", altcha: await solvedPayload() };
   expect((await call(post("/api/contact", body))).status).toBe(204);
@@ -67,6 +85,42 @@ it("accepts a solved human check once, for Contact and Chat together", async () 
   expect((await call(post("/api/chat", { message: "Hello", altcha }))).status).toBe(400);
   expect(send).toHaveBeenCalledOnce();
   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+describe("the rate limit of Contact requests", () => {
+  // Far ahead: the other tests count at the real time, which must have left every window.
+  const FIRST_REQUEST = Date.UTC(2100, 0, 1);
+  const MINUTE = 60_000;
+
+  beforeEach(() => {
+    vi.spyOn(console, "warn").mockReturnValue();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(FIRST_REQUEST);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("refuses the 6th within 15 minutes from one address, and only from that one", async () => {
+    const statuses = await submitTimes(6, () => "203.0.113.7");
+    expect(statuses).toEqual([400, 400, 400, 400, 400, 429]);
+    expect(await submitFrom("203.0.113.8")).toBe(400);
+    vi.setSystemTime(FIRST_REQUEST + 15 * MINUTE - 1);
+    expect(await submitFrom("203.0.113.7")).toBe(429);
+    vi.setSystemTime(FIRST_REQUEST + 15 * MINUTE);
+    expect(await submitFrom("203.0.113.7")).toBe(400);
+  });
+
+  it("refuses the 101st of a day, whatever its address", async () => {
+    // Two days on: the objects of the test above have forgotten its requests.
+    const start = FIRST_REQUEST + 2 * 24 * 60 * MINUTE;
+    vi.setSystemTime(start);
+    const statuses = await submitTimes(101, (index) => `198.51.100.${index}`);
+    expect(statuses.slice(0, 100).every((status) => status === 400)).toBe(true);
+    expect(statuses.at(-1)).toBe(429);
+    vi.setSystemTime(start + 24 * 60 * MINUTE);
+    expect(await submitFrom("198.51.100.200")).toBe(400);
+  });
 });
 
 it("streams the Agent's answer to a message with a signed state", async () => {
@@ -127,7 +181,11 @@ describe("the sign-in to the Agent", () => {
 });
 
 it("keeps health up when no variable or secret is set", async () => {
-  const env: TEnv = { EMAIL: ENV.EMAIL, USED_NONCES: ENV.USED_NONCES };
+  const env: TEnv = {
+    EMAIL: ENV.EMAIL,
+    USED_NONCES: ENV.USED_NONCES,
+    REQUEST_TIMES: ENV.REQUEST_TIMES,
+  };
   expect((await call(get("/api/health"), env)).status).toBe(200);
   await expect(call(get("/api/contact/challenge"), env)).rejects.toThrow("ALTCHA_HMAC_KEY");
 });

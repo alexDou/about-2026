@@ -13,10 +13,19 @@
   // Contact request emails (ADR 0006). MAIL_FROM, MAIL_TO, ALTCHA_HMAC_KEY and CHAT_STATE_HMAC_KEY
   // are secrets.
   "send_email": [{ "name": "EMAIL" }],
-  // The nonces of the solved human checks, so that each is accepted once.
-  "durable_objects": { "bindings": [{ "name": "USED_NONCES", "class_name": "UsedNonces" }] },
+  "durable_objects": {
+    "bindings": [
+      // The nonces of the solved human checks, so that each is accepted once.
+      { "name": "USED_NONCES", "class_name": "UsedNonces" },
+      // When the latest requests came in, for the rate limits.
+      { "name": "REQUEST_TIMES", "class_name": "RequestTimes" },
+    ],
+  },
   // A migration that is deployed never changes: a new class gets a new tag.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsedNonces"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["UsedNonces"] },
+    { "tag": "v2", "new_sqlite_classes": ["RequestTimes"] },
+  ],
   // The Agent in development; Unit 8 sets the deployed one.
   "vars": { "AGENT_URL": "http://127.0.0.1:8788" },
 }

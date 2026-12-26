@@ -26,6 +26,7 @@ export type TContactFormMessages = {
   counter: TMessageId;
   invalid: TMessageId;
   failed: TMessageId;
+  limitReached: TMessageId;
   widgetFailed: TMessageId;
   retryIn: TMessageId;
   retryNow: TMessageId;

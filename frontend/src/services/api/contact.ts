@@ -25,6 +25,9 @@ export async function submitContact(request: TContactRequest): Promise<TContactO
     if (error instanceof ApiError && error.status === CONTACT_STATUS.invalidFields) {
       return { kind: CONTACT_OUTCOME.invalidFields, fields: fieldErrors(error.body) };
     }
+    if (error instanceof ApiError && error.status === CONTACT_STATUS.limitReached) {
+      return { kind: CONTACT_OUTCOME.limitReached };
+    }
     return { kind: CONTACT_OUTCOME.failed };
   }
 }

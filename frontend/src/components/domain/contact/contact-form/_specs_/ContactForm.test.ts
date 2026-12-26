@@ -32,6 +32,7 @@ const content: TContactFormProps["content"] = {
   counter: "contact.form.counter",
   invalid: "contact.form.invalid",
   failed: "contact.form.failed",
+  limitReached: "contact.form.limitReached",
   widgetFailed: "contact.form.widgetFailed",
   retryIn: "contact.form.retryIn",
   retryNow: "contact.form.retryNow",
@@ -545,6 +546,35 @@ describe("ContactForm when sending fails", () => {
     fireEvent.submit(screen.getByRole("button", { name: "Send" }).closest("form") as HTMLElement);
     await act(async () => {});
     expect(submitContactMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ContactForm when a rate limit is reached", () => {
+  it("says so without a countdown, and keeps what was typed", async () => {
+    submitContactMock.mockResolvedValueOnce({ kind: CONTACT_OUTCOME.limitReached });
+    await renderForm();
+    fillRequired();
+    send();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Too many requests from your connection. Please try again in a few minutes.",
+    );
+    expect(screen.queryByText(/\d+ s\.$/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Your request wasn't sent.")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Your name *")).toHaveValue("  Ada Lovelace ");
+  });
+
+  it("lets the Visitor try again, with a new human check", async () => {
+    submitContactMock.mockResolvedValueOnce({ kind: CONTACT_OUTCOME.limitReached });
+    await renderForm();
+    fillRequired();
+    send();
+    await screen.findByRole("alert");
+    send();
+    expect(await screen.findByText(/^Thank you, Ada Lovelace/)).toBeInTheDocument();
+    expect(submitContactMock.mock.calls.map(([request]) => request.altcha)).toEqual([
+      `${SOLVED_PAYLOAD}-1`,
+      `${SOLVED_PAYLOAD}-2`,
+    ]);
   });
 });
 

@@ -11,7 +11,7 @@ import {
   STATE_MAX_LENGTH,
   UNRELATED_MAX,
 } from "../config";
-import { chatRequestSchema } from "../schema";
+import { chatLimitResponseSchema, chatRequestSchema } from "../schema";
 
 function errors(body: unknown): string[] {
   const { error } = chatRequestSchema.safeParse(body);
@@ -29,7 +29,25 @@ it("holds the contract's values", () => {
   expect(UNRELATED_MAX).toBe(3);
   expect(ALTCHA_MAX_LENGTH).toBe(2048);
   expect(STATE_MAX_LENGTH).toBe(400_000);
-  expect(CHAT_STATUS).toEqual({ stream: 200, refused: 400, invalidMessage: 422, unavailable: 503 });
+  expect(CHAT_STATUS).toEqual({
+    stream: 200,
+    refused: 400,
+    invalidMessage: 422,
+    limitReached: 429,
+    unavailable: 503,
+  });
+});
+
+describe("the answer to a message over a limit", () => {
+  it.each(["visitor", "site"])("says whose limit is reached (%s)", (limit) => {
+    const body = { detail: "Limit reached", limit };
+    expect(chatLimitResponseSchema.parse(body)).toEqual(body);
+  });
+
+  it("knows no other limit", () => {
+    const body = { detail: "Limit reached", limit: "country" };
+    expect(chatLimitResponseSchema.safeParse(body).success).toBe(false);
+  });
 });
 
 describe("a chat request", () => {

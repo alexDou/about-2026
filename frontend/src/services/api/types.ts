@@ -27,10 +27,12 @@ export type TContactFieldError = {
   error: (typeof CONTACT_FIELD_ERROR)[keyof typeof CONTACT_FIELD_ERROR];
 };
 
-/** What a Contact request came to: sent, refused for these fields, or failed some other way. */
+/** What a Contact request came to: sent, refused for these fields, over a rate limit, or failed some
+ * other way. */
 export type TContactOutcome =
   | { kind: typeof CONTACT_OUTCOME.sent }
   | { kind: typeof CONTACT_OUTCOME.invalidFields; fields: TContactFieldError[] }
+  | { kind: typeof CONTACT_OUTCOME.limitReached }
   | { kind: typeof CONTACT_OUTCOME.failed };
 
 export type TContactStatus = (typeof CONTACT_STATUS)[keyof typeof CONTACT_STATUS];

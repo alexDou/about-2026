@@ -49,6 +49,12 @@
       "value": "Some details were not accepted. Please check the form and try again."
     }
   ],
+  "contact.form.limitReached": [
+    {
+      "type": 0,
+      "value": "Too many requests from your connection. Please try again in a few minutes."
+    }
+  ],
   "contact.form.name.error": [
     {
       "type": 0,

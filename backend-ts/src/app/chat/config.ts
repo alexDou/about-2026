@@ -16,6 +16,7 @@ export const CHAT_STATUS = {
   stream: 200,
   refused: 400,
   invalidMessage: 422,
+  limitReached: 429,
   unavailable: 503,
 } as const;
 

@@ -107,6 +107,12 @@ export function useContactForm(): TContactFormState {
     renewHumanCheck();
   }
 
+  /** Over a rate limit. Send stays free: the backend does not say how long the wait is. */
+  function refuseForNow() {
+    setNotice(FORM_NOTICE.limitReached);
+    renewHumanCheck();
+  }
+
   async function submit(event: Event) {
     event.preventDefault();
     if (!canSend) return;
@@ -132,6 +138,7 @@ export function useContactForm(): TContactFormState {
       return;
     }
     if (outcome.kind === CONTACT_OUTCOME.invalidFields) refuseFields(outcome.fields);
+    else if (outcome.kind === CONTACT_OUTCOME.limitReached) refuseForNow();
     else failToSend();
     setStatus(FORM_STATUS.editing);
   }

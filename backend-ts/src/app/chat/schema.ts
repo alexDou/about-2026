@@ -3,6 +3,7 @@
 
 import { z } from "zod";
 import { ALTCHA_MAX_LENGTH } from "@/app/human-check";
+import { LIMIT } from "@/app/rate-limit";
 import {
   ANSWER_MAX_LENGTH,
   CONVERSATION_MAX_MESSAGES,
@@ -37,6 +38,9 @@ export const chatAccessSchema = z.object({
 export const chatRequestSchema = chatAccessSchema.extend({
   message: z.string().transform(clean).pipe(z.string().min(1).max(MESSAGE_MAX_LENGTH)),
 });
+
+/** The body of a `429`: whose limit is reached. */
+export const chatLimitResponseSchema = z.object({ detail: z.string(), limit: z.enum(LIMIT) });
 
 const turnSchema = z.object({
   message: z.string().min(1).max(MESSAGE_MAX_LENGTH),

@@ -43,6 +43,8 @@ export type TContactFormContent = {
   invalid: TMessageId;
   /** The notice for a request that was not sent. Read out when it shows. */
   failed: TMessageId;
+  /** The notice for a request over a rate limit. */
+  limitReached: TMessageId;
   /** The ALTCHA widget could not load: the Visitor is pointed to the social links. */
   widgetFailed: TMessageId;
   /** Under it while Send is locked. Takes the `{seconds}` left. Not read out as they change. */

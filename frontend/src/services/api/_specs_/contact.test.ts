@@ -88,7 +88,12 @@ describe("submitContact", () => {
     });
   });
 
-  it.each([400, 429, 502, 500])("maps %i to failed", async (status) => {
+  it("maps 429 to the limit being reached", async () => {
+    stubFetch(Response.json({ detail: "Limit reached" }, { status: 429 }));
+    await expect(submitContact(request)).resolves.toEqual({ kind: CONTACT_OUTCOME.limitReached });
+  });
+
+  it.each([400, 502, 500])("maps %i to failed", async (status) => {
     stubFetch(Response.json({ detail: "no" }, { status }));
     await expect(submitContact(request)).resolves.toEqual({ kind: CONTACT_OUTCOME.failed });
   });

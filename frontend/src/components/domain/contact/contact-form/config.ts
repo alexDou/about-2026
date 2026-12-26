@@ -43,6 +43,7 @@ export const FIELD_ERROR = {
 /** What the form tells the Visitor about the last attempt, above the Send button. */
 export const FORM_NOTICE = {
   invalidFields: "invalidFields",
+  limitReached: "limitReached",
   failed: "failed",
 } as const;
 

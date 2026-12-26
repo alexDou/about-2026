@@ -146,6 +146,11 @@ export function ContactForm({ content }: TContactFormProps) @{
             {intl.formatMessage({ id: content.invalid })}
           </p>;
         }
+        @if (notice === FORM_NOTICE.limitReached) {
+          <p class={styles["contact-form__notice"]} role="alert">
+            {intl.formatMessage({ id: content.limitReached })}
+          </p>;
+        }
         @if (notice === FORM_NOTICE.failed) {
           // Only the first sentence is read out. The seconds change every second and are not.
           <div class={styles["contact-form__notice"]}>

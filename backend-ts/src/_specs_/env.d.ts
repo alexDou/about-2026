@@ -8,6 +8,7 @@ declare global {
     // oxlint-disable-next-line typescript/consistent-type-definitions
     interface Env {
       readonly USED_NONCES: TEnv["USED_NONCES"];
+      readonly REQUEST_TIMES: TEnv["REQUEST_TIMES"];
     }
   }
 }

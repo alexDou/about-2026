@@ -1,7 +1,15 @@
 // `/api/contact` through the route table, with the mailer and the human check mocked.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CHALLENGE, NOW, get, mockDependencies, mockHumanCheck, post } from "@/app/_specs_/mocks";
+import {
+  CHALLENGE,
+  NOW,
+  get,
+  mockDependencies,
+  mockHumanCheck,
+  mockRateLimit,
+  post,
+} from "@/app/_specs_/mocks";
 import { dispatch } from "@/app/routes";
 import type { TMailer } from "../types";
 
@@ -94,6 +102,42 @@ describe("the human check", () => {
   it.each(["", "not json", "[]", "null"])("answers 400 to the body %j", async (body) => {
     expect((await submit(body)).status).toBe(400);
     expect(mailer.send).not.toHaveBeenCalled();
+  });
+});
+
+describe("the rate limit", () => {
+  it.each(["visitor", "site"] as const)(
+    "answers 429 when the limit of the %s is reached, before the human check",
+    async (reached) => {
+      const humanCheck = mockHumanCheck();
+      const contactRateLimit = mockRateLimit(reached);
+      const response = await dispatch(
+        post("/api/contact", VALID),
+        mockDependencies({ mailer, humanCheck, contactRateLimit }),
+      );
+      expect(response.status).toBe(429);
+      expect(await response.json()).toEqual({ detail: "Limit reached" });
+      expect(humanCheck.verify).not.toHaveBeenCalled();
+      expect(mailer.send).not.toHaveBeenCalled();
+    },
+  );
+
+  it("gets the request, for its address", async () => {
+    const contactRateLimit = mockRateLimit();
+    const request = post("/api/contact", VALID);
+    await dispatch(request, mockDependencies({ mailer, contactRateLimit }));
+    expect(contactRateLimit.findReached).toHaveBeenCalledExactlyOnceWith(request);
+  });
+
+  it("does not count a bot in the honeypot", async () => {
+    const contactRateLimit = mockRateLimit("site");
+    const body = { ...VALID, website: "https://spam.example" };
+    const response = await dispatch(
+      post("/api/contact", body),
+      mockDependencies({ mailer, contactRateLimit }),
+    );
+    expect(response.status).toBe(204);
+    expect(contactRateLimit.findReached).not.toHaveBeenCalled();
   });
 });
 

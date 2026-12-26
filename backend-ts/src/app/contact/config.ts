@@ -11,7 +11,16 @@ export const CONTACT_STATUS = {
   sent: 204,
   invalidFields: 422,
   failedHumanCheck: 400,
+  limitReached: 429,
   emailNotSent: 502,
+} as const;
+
+const MINUTE_MS = 60_000;
+
+/** The most requests from one IP address and from the whole site, each in a window that moves on. */
+export const CONTACT_RATE_LIMITS = {
+  visitor: { max: 5, windowMs: 15 * MINUTE_MS },
+  site: { max: 100, windowMs: 24 * 60 * MINUTE_MS },
 } as const;
 
 /** What was wrong with a field of a 422. */

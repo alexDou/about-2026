@@ -29,6 +29,7 @@ export const CONTACT_CONTENT: TContactContent = {
     counter: "contact.form.counter",
     invalid: "contact.form.invalid",
     failed: "contact.form.failed",
+    limitReached: "contact.form.limitReached",
     widgetFailed: "contact.form.widgetFailed",
     retryIn: "contact.form.retryIn",
     retryNow: "contact.form.retryNow",

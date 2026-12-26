@@ -16,18 +16,23 @@ export async function getContactChallenge(
 }
 
 /**
- * The order: honeypot, human check, fields, mail. The human check comes before the fields so that a
- * bot learns nothing about the field rules.
+ * The order: honeypot, rate limit, human check, fields, mail. The human check comes before the fields
+ * so that a bot learns nothing about the field rules.
  */
 export async function submitContact(
   request: Request,
-  { mailer, humanCheck, now }: TContactDependencies,
+  { mailer, humanCheck, contactRateLimit, now }: TContactDependencies,
 ): Promise<Response> {
   const body = await readJson(request);
   const { website, altcha } = contactProbeSchema.parse(body);
   if (website) {
     // A bot is told it succeeded, so it does not adapt. Nothing is sent.
     return new Response(null, { status: CONTACT_STATUS.sent });
+  }
+  const limit = await contactRateLimit.findReached(request);
+  if (limit) {
+    console.warn(`Contact limit reached: ${limit}`);
+    return errorResponse(CONTACT_STATUS.limitReached, "Limit reached");
   }
   if (!altcha || !(await humanCheck.verify(altcha))) {
     console.warn("Contact human check failed");

@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { THumanCheck } from "@/app/human-check";
+import type { TRateLimit } from "@/app/rate-limit";
 import type { FIELD_ERROR } from "./config";
 import type { contactRequestSchema } from "./schema";
 
@@ -33,5 +34,6 @@ export type TMailer = {
 export type TContactDependencies = {
   readonly mailer: TMailer;
   readonly humanCheck: THumanCheck;
+  readonly contactRateLimit: TRateLimit;
   readonly now: () => Date;
 };

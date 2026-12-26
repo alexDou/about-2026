@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { ALTCHA_MAX_LENGTH } from "@/app/human-check";
-import { CONTACT_LIMITS, CONTACT_STATUS, WEBSITE_MAX_LENGTH } from "../config";
+import { CONTACT_LIMITS, CONTACT_RATE_LIMITS, CONTACT_STATUS, WEBSITE_MAX_LENGTH } from "../config";
 import { contactRequestSchema } from "../schema";
 
 const VALID = { name: "Ada Lovelace", company: "Analytical Engines", altcha: "eyJwIjoxfQ==" };
@@ -29,7 +29,15 @@ describe("the contract's values", () => {
       sent: 204,
       invalidFields: 422,
       failedHumanCheck: 400,
+      limitReached: 429,
       emailNotSent: 502,
+    });
+  });
+
+  it("allows 5 requests in 15 minutes from one address and 100 a day from all", () => {
+    expect(CONTACT_RATE_LIMITS).toEqual({
+      visitor: { max: 5, windowMs: 900_000 },
+      site: { max: 100, windowMs: 86_400_000 },
     });
   });
 });

@@ -154,6 +154,19 @@ Feature: Contact Panel layout
     Then the failure notice counts down from 10 s
     And the backend received no Contact request
 
+  Scenario: Over the rate limit the form says so, without a countdown, and keeps what was typed
+    Given the backend is up
+    And the backend refuses Contact requests with 429
+    When I open "/contact"
+    And I fill in "Your name" with "Ada Lovelace"
+    And I fill in "Company" with "Analytical Engines"
+    And I press "Send"
+    Then the page says "Too many requests from your connection. Please try again in a few minutes."
+    And the page does not say "Your request wasn't sent."
+    And the field "Your name" holds "Ada Lovelace"
+    And the field "Company" holds "Analytical Engines"
+    And the Send button is enabled
+
   Scenario: A network failure is handled in the same way
     Given the backend is up
     And Contact requests cannot reach the backend
