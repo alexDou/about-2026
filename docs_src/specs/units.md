@@ -529,6 +529,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
   2. The new version goes up without Visitors on it and is checked there: the tests run in the Workers runtime, but not on Cloudflare with its real bindings. The Worker uses a version at 0% of the traffic, the Agent a tagged Cloud Run revision without traffic. Cloudflare does not allow this for a version that adds or removes a Durable Object class: that one is checked in the local Workers runtime instead.
   3. It goes live. Red at any step means no deploy.
   - The Worker and the Agent are deployed separately, each only when its own files changed. There is no preview copy of the site and no automatic rollback; an earlier version is restored by hand with one command.
+- **Knowledge sync**: a GitHub Action in the Vault's repository, on every push there, every 3 hours and by hand. The scheduled run picks up changes of the Panel content and the answer policy from this repository's public `main`, so nothing here needs access to the Vault. Without a change it publishes nothing and costs nothing.
 - **Traces**: OpenTelemetry for the Agent only, to Cloud Trace, without message text. The Worker uses Cloudflare's own logs.
 - **Alerts**, by email to both mailboxes:
   - a Contact email that failed on both mailboxes;

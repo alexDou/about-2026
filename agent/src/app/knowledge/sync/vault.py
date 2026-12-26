@@ -155,7 +155,8 @@ def _date(value: object) -> str | None:
     try:
         return date.fromisoformat(str(value)).isoformat()
     except ValueError as error:
-        raise ValueError(f"not a date: {value}") from error
+        # Without the value: the message goes into a log, which holds no text of a page.
+        raise ValueError("its date is not a date") from error
 
 
 def _related(page_id: str, raw: str, known: Iterable[str]) -> frozenset[str]:

@@ -8,6 +8,7 @@ dependencies = [
     # Pinned: ADK changes its interfaces between minor versions. ModelArmorPlugin needs 2.8.0 or later.
     "google-adk==2.17.1",
     "google-cloud-modelarmor==0.7.5",
+    "google-cloud-storage>=3.12",
     "google-genai>=3.12.0",
     "httpx>=0.29.0",
     "pydantic>=2.12",

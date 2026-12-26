@@ -90,6 +90,23 @@ run "the_agent_has_these_rights_and_no_others" {
   }
 }
 
+run "the_sync_has_these_rights_and_no_others" {
+  assert {
+    condition = toset(keys(google_project_iam_member.vault_sync)) == toset([
+      "roles/modelarmor.user", "roles/logging.logWriter",
+    ])
+    error_message = "The sync's rights on the project are not Model Armor and logs."
+  }
+  assert {
+    condition     = google_storage_bucket_iam_member.vault_sync.role == "roles/storage.objectUser"
+    error_message = "The sync does not write to the bucket, or may do more than that."
+  }
+  assert {
+    condition     = google_secret_manager_secret_iam_member.vault_sync.secret_id == google_secret_manager_secret.production["gemini-api-key"].id
+    error_message = "The sync reads another secret than the Gemini key."
+  }
+}
+
 run "the_knowledge_is_private" {
   assert {
     condition = (

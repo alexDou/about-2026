@@ -99,9 +99,20 @@ resource "google_storage_bucket_iam_member" "vault_sync" {
   member = google_service_account.vault_sync.member
 }
 
+moved {
+  from = google_project_iam_member.vault_sync
+  to   = google_project_iam_member.vault_sync["roles/modelarmor.user"]
+}
+
 resource "google_project_iam_member" "vault_sync" {
+  for_each = toset([
+    "roles/modelarmor.user",
+    # A failed run leaves an entry, which raises the alert.
+    "roles/logging.logWriter",
+  ])
+
   project = var.project_id
-  role    = "roles/modelarmor.user"
+  role    = each.key
   member  = google_service_account.vault_sync.member
 }
 

@@ -80,6 +80,21 @@ def test_a_page_that_cannot_be_read_is_named(vault: Path, text: str, problem: st
         read_vault(vault)
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "# Title\n\n**Date:** private words\n\n---\n\nText.\n",
+        "---\ntitle: Title\nupdated: private words\n---\n\nText.\n",
+        "---\ntitle: [private words\n---\n\nText.\n",
+    ],
+)
+def test_the_problem_does_not_repeat_the_page(vault: Path, text: str) -> None:
+    write_pages(vault, {"concepts/solid.md": text})
+    with pytest.raises(SyncError) as failed:
+        read_vault(vault)
+    assert "private" not in str(failed.value)
+
+
 def test_a_page_that_is_not_utf_8_is_named(vault: Path) -> None:
     (vault / "concepts/solid.md").write_bytes(b"# Caf\xe9\n\nText.\n")
     with pytest.raises(SyncError, match=r"concepts/solid.*UTF-8"):

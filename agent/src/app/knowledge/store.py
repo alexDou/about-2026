@@ -1,5 +1,7 @@
 """Where the published Knowledge files live: a folder, on Cloud Run the mounted bucket (ADR 0007).
 
+The sync publishes to the bucket itself (`sync/bucket_store.py`).
+
 A small pointer names the live file and the ones before it, each with its hash. Moving the pointer
 is what publishes a file, so a reader sees the old version or the new one, never half of one.
 """
@@ -20,7 +22,7 @@ LOCAL_FOLDER: Final = Path(__file__).parents[3] / ".knowledge"
 
 
 class StoreError(Exception):
-    """The store cannot be read. The message names the problem, for the log."""
+    """The store cannot be used. The message names the problem, for the log."""
 
 
 class KnowledgeVersion(BaseModel):
@@ -59,10 +61,7 @@ class LocalStore:
             return []
         except OSError as error:
             raise StoreError("the pointer cannot be read") from error
-        try:
-            return _Pointer.model_validate_json(pointer).versions
-        except ValidationError as error:
-            raise StoreError("the pointer is damaged") from error
+        return parse_pointer(pointer)
 
     def fetch(self, version: KnowledgeVersion, target: Path) -> None:
         try:
@@ -71,9 +70,7 @@ class LocalStore:
             raise StoreError(f"{version.file} is missing") from error
         except OSError as error:
             raise StoreError(f"{version.file} cannot be read") from error
-        if _file_hash(target) != version.sha256:
-            target.unlink()
-            raise StoreError(f"{version.file} does not have the published hash")
+        check_hash(version, target)
 
     def publish(self, path: Path) -> KnowledgeVersion:
         earlier = self.versions()
@@ -81,22 +78,19 @@ class LocalStore:
         incoming = self.folder / "incoming"
         try:
             shutil.copyfile(path, incoming)
-            metadata = validate_knowledge(incoming)
-            sha256 = _file_hash(incoming)
-            name = f"knowledge-{metadata.built_at:%Y%m%dT%H%M%S}-{sha256[:12]}.sqlite"
-            version = KnowledgeVersion(file=name, sha256=sha256)
+            version = name_version(incoming)
             _write_through(incoming)
-            incoming.replace(self.folder / name)
+            incoming.replace(self.folder / version.file)
         finally:
             incoming.unlink(missing_ok=True)
-        kept = [version, *(old for old in earlier if old != version)][:KEPT_VERSIONS]
+        kept = versions_to_keep(version, earlier)
         self._move_pointer(kept)
         self._remove_all_but(kept)
         return version
 
     def _move_pointer(self, versions: list[KnowledgeVersion]) -> None:
         new = self.folder / f"{POINTER}.new"
-        new.write_text(_Pointer(versions=versions).model_dump_json(indent=2))
+        new.write_text(pointer_text(versions))
         _write_through(new)
         new.replace(self.folder / POINTER)
 
@@ -105,6 +99,39 @@ class LocalStore:
         for path in self.folder.glob("knowledge-*.sqlite"):
             if path.name not in names:
                 path.unlink()
+
+
+def parse_pointer(text: bytes) -> list[KnowledgeVersion]:
+    """Raises `StoreError`."""
+    try:
+        return _Pointer.model_validate_json(text).versions
+    except ValidationError as error:
+        raise StoreError("the pointer is damaged") from error
+
+
+def pointer_text(versions: list[KnowledgeVersion]) -> str:
+    return _Pointer(versions=versions).model_dump_json(indent=2)
+
+
+def name_version(path: Path) -> KnowledgeVersion:
+    """What a file is published as, once it is checked. Raises `KnowledgeError`."""
+    metadata = validate_knowledge(path)
+    sha256 = _file_hash(path)
+    name = f"knowledge-{metadata.built_at:%Y%m%dT%H%M%S}-{sha256[:12]}.sqlite"
+    return KnowledgeVersion(file=name, sha256=sha256)
+
+
+def versions_to_keep(
+    new: KnowledgeVersion, earlier: list[KnowledgeVersion]
+) -> list[KnowledgeVersion]:
+    return [new, *(old for old in earlier if old != new)][:KEPT_VERSIONS]
+
+
+def check_hash(version: KnowledgeVersion, copy: Path) -> None:
+    """Deletes a copy that is not what was published. Raises `StoreError`."""
+    if _file_hash(copy) != version.sha256:
+        copy.unlink()
+        raise StoreError(f"{version.file} does not have the published hash")
 
 
 def _file_hash(path: Path) -> str:

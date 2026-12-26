@@ -28,7 +28,9 @@ Builds the Knowledge file from a checkout of the Vault and the frontend's messag
 uv run --env-file .env python src/sync_knowledge.py --vault <path to the Vault>
 ```
 
-It needs `GEMINI_API_KEY`, `MODEL_ARMOR_PROMPT_TEMPLATE` and a Google sign-in for Model Armor (`gcloud auth application-default login`). New and changed pages are sent to Model Armor and Gemini, which costs a little credit; unchanged ones are not. The Vault's pages must be committed. A run that changes nothing publishes nothing. A failed run names the page or the problem and leaves the live file as it was.
+It needs `GEMINI_API_KEY`, `MODEL_ARMOR_PROMPT_TEMPLATE` and a Google sign-in for Model Armor (`gcloud auth application-default login`). New and changed pages are sent to Model Armor and Gemini, which costs a little credit; unchanged ones are not. The Vault's pages must be committed. A run that changes nothing publishes nothing. A failed run names the page or the problem, never the page's text, and leaves the live file as it was.
+
+In production the workflow `.github/workflows/knowledge-sync.yml` of the Vault's repository runs it with `--store gs://<bucket>`: on every push to the Vault, every 3 hours for changes of the Panel content and the answer policy on `main` here, and by hand ("Run workflow"). It signs in to Google as `vault-sync` without a stored key. A failed run leaves an entry in Google's log `knowledge-sync`. A running Agent keeps its file until it restarts.
 
 ## Search evaluation
 

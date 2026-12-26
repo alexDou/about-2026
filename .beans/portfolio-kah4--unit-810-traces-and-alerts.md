@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:01Z
-updated_at: 2026-12-26T10:54:40Z
+updated_at: 2026-12-26T15:01:59Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-l018
@@ -38,3 +38,8 @@ The Owner learns about a problem by email, at both mailboxes. All of it in Terra
 
 - ADK records the exception of a failed run in three spans, with its text in the `exception` event (message and stack trace) and in the status description. That text can hold what the Visitor wrote: drop both before the spans are exported, with a test.
 - `roles/cloudtrace.agent`, which the Agent has, covers the telemetry API as well.
+
+## Notes from portfolio-0rl1
+
+- A failed Knowledge sync writes to the log `knowledge-sync` with severity ERROR (`jsonPayload.message`, `jsonPayload.run`: the address of the run). The alert filters on `logName="projects/<project>/logs/knowledge-sync" AND severity>=ERROR`.
+- A run whose sign-in to Google fails cannot write it: only GitHub reports that one.
