@@ -68,4 +68,5 @@ components/domain/project-card/
 
 - The same colocation rule: one module or package per feature area, shared modules only from the second area on.
 - `backend-ts/src/entry.ts` is the Worker's entry, outside `app/` (`backend/src/entry.py` in the Python one). An area folder in `backend-ts/` holds `handlers.ts`, `schema.ts`, `config.ts`, `types.ts`, its other modules, `index.ts` and `_specs_/`. In the Agent, `main.py` is the HTTP interface and `agent.py` the Agent.
+- `infra/google/` is the production project on Google Cloud, in Terraform; one file per concern, its tests in `tests/`.
 - The projects share no code: they run on different platforms and meet only over HTTP.

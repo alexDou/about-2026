@@ -1,10 +1,18 @@
 """What the model is given, and what it is not allowed."""
 
+from collections.abc import Iterator
+
+import pytest
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
 from app.agent import IF_UNRELATED, MODEL, ReplyingGemini
 from app.chat.reply import Reply
 from app.chat.state import UNRELATED_MAX
 from tests.chat.chat_client import Chat, shown
-from tests.chat.mock_model import calls, replies, sent_texts, tool_results
+from tests.chat.mock_model import SEARCH, calls, replies, sent_texts, tool_results
 
 READ = ("read_page", {"id": "wiki/queues"})
 
@@ -70,3 +78,45 @@ def test_the_models_output_is_limited(chat: Chat) -> None:
     chat.model.will(replies("Hello."))
     chat.send()
     assert chat.model.requests[0].config.max_output_tokens
+
+
+QUESTION = "Has he used Kafka at Zebracorp?"
+ANSWER = "Yes, in the quokka project."
+
+
+@pytest.fixture(scope="module")
+def exporter() -> InMemorySpanExporter:
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    # OpenTelemetry takes a provider once per process.
+    trace.set_tracer_provider(provider)
+    return exporter
+
+
+@pytest.fixture
+def spans(exporter: InMemorySpanExporter) -> Iterator[InMemorySpanExporter]:
+    exporter.clear()
+    yield exporter
+    exporter.clear()
+
+
+def recorded(spans: InMemorySpanExporter) -> str:
+    """Everything the spans hold, their events and errors included."""
+    found = spans.get_finished_spans()
+    assert found
+    return "\n".join(span.to_json() for span in found)
+
+
+def test_the_spans_of_an_answer_hold_no_message_text_even_when_it_is_asked_for(
+    chat: Chat, spans: InMemorySpanExporter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS", "true")
+    monkeypatch.setenv("OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT", "SPAN_AND_EVENT")
+    monkeypatch.setenv("OTEL_SEMCONV_STABILITY_OPT_IN", "gen_ai_latest_experimental")
+    chat.model.will(calls(SEARCH), replies(ANSWER))
+    chat.send(QUESTION)
+    text = recorded(spans)
+    assert "search_knowledge" in text
+    for written in ("Zebracorp", "quokka", '\\"query\\"', "kafka"):
+        assert written not in text

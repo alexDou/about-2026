@@ -1,4 +1,4 @@
-"""Where the published Knowledge files live: a local folder now, the bucket in Unit 8 (ADR 0007).
+"""Where the published Knowledge files live: a folder, on Cloud Run the mounted bucket (ADR 0007).
 
 A small pointer names the live file and the ones before it, each with its hash. Moving the pointer
 is what publishes a file, so a reader sees the old version or the new one, never half of one.

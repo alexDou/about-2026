@@ -23,4 +23,4 @@ In development the Worker reads its secrets from `backend-ts/.env` (git-ignored)
 
 They are the same as the Python Worker's, so its file can be copied: `cp backend/.env backend-ts/.env`.
 
-The Worker does not sign in to the Agent yet, so it reaches only an Agent that asks for no sign-in, as in development (portfolio-vu20).
+Deployed, the Worker signs in to the Agent through the `federated_credentials` binding `AGENT`, without a stored key (ADR 0009); its settings come from `infra/google/`. Without the binding it calls only an Agent on `127.0.0.1`, as in development. With any other `AGENT_URL` the chat is then unavailable.

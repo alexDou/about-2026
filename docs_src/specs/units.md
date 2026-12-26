@@ -517,7 +517,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 - **Contact email**:
   - Sent through Cloudflare Email Sending from a subdomain of the site's domain. It adds its records under that subdomain only, so the domain's own mail is untouched, and Email Routing is not used.
   - Two mailboxes, both verified as destinations and both kept as secrets. If the first one cannot be sent to, the Worker tries the second. If that fails too, the Visitor sees the error as today and the Owner gets an alert that carries none of the Visitor's details. Nothing is stored (ADR 0005).
-- **Infrastructure**: Terraform for Google Cloud and for Cloudflare's DNS, email and WAF rule, with its state in a private Google bucket. Wrangler deploys the Worker with its Durable Objects, as Cloudflare advises. Production has a Google project of its own, in `europe-west1`.
+- **Infrastructure**: Terraform for Google Cloud and for Cloudflare's DNS, email and WAF rule, with its state in a private Google bucket. Wrangler deploys the Worker with its Durable Objects, as Cloudflare advises. Production runs in the Google project that development uses too (`europe-west1`), with a Gemini key of its own.
 - **Secrets**: all in Google Secret Manager, none in GitHub (ADR 0009). The Owner puts the values in once, with a guided script.
 - **The Agent**: callable only by the Worker's service account; at most 2 instances, none when idle. A setting on the Worker switches the chat off: it shows its "unavailable" text and points to Contact, and the Agent is never called.
 - **First answer after an idle period**: up to 10 seconds is accepted; opening the Panel already wakes the Agent. While an answer is awaited, three moving dots replace the visible "Thinking…". A screen reader still hears the text, and the dots stand still under reduced motion.
@@ -544,7 +544,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 - CPU time: TypeScript fits in 10 ms per request, Python does not.
 - Durable Objects with SQL work on the free plan.
 - A version at 0% of the traffic can be checked on the free plan, also with a Durable Object in the Worker. The object itself runs the live version's code, so a change inside the class is checked in the local Workers runtime. An override for a version outside the deployment is silently ignored, so the check reads the version from the answer.
-- The Worker signs in to Google without a stored key (ADR 0009). The binding calls the Agent's own address only, not a revision's tag address, so the pipeline signs in by itself to check a new revision.
+- The Worker signs in to Google without a stored key (ADR 0009). Without the binding the Worker calls only an Agent on its own machine (development). The binding calls the Agent's own address only, not a revision's tag address, so the pipeline signs in by itself to check a new revision.
 
 **Out of scope**: a preview copy, automatic rollback, the paid Workers plan, uptime checks of the Agent, traces across the Worker and the Agent, the new CV (portfolio-yhih does not block the launch).
 

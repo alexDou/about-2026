@@ -33,6 +33,7 @@ The Agent behind Chat (Unit 7, ADRs 0007 and 0008). A project of its own: it sha
 - A model that cannot be reached, or a message that cannot be checked, answers `503`; a failure after the model's first response, or an answer that cannot be checked, the `error` event.
 - Nothing the model writes is shown before `checked` has passed it: a new way to show text goes through it as well.
 - Errors carry a static text, never exception text.
+- ADK's trace spans hold no message text (`run_agent` switches it off). ADK still records a failed run's exception with its text: whatever exports the spans has to drop that.
 
 ## Tests
 

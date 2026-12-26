@@ -1,6 +1,6 @@
 # Portfolio Agent
 
-The AI Agent behind Chat, built with Google ADK and served by Starlette (ADRs 0007 and 0008). It will run on Cloud Run (Unit 8), where only the Worker in `backend-ts/` can call it.
+The AI Agent behind Chat, built with Google ADK and served by Starlette (ADRs 0007 and 0008). It runs on Cloud Run (`Dockerfile`, `infra/google/`), where only the Worker in `backend-ts/` can call it.
 
 ```sh
 uv sync         # install
@@ -22,7 +22,7 @@ Each message leaves one line of JSON on standard output, with `"log": "chat"`: t
 
 ## Knowledge sync
 
-Builds the Knowledge file from a checkout of the Vault and the frontend's message files, validates it and publishes it to `agent/.knowledge/` (git-ignored; the bucket in Unit 8). The answer policy (`src/app/knowledge/sync/policy.md`) is part of the file: run the sync after changing it, then restart the Agent.
+Builds the Knowledge file from a checkout of the Vault and the frontend's message files, validates it and publishes it to `agent/.knowledge/` (git-ignored; on Cloud Run the bucket is mounted there). The answer policy (`src/app/knowledge/sync/policy.md`) is part of the file: run the sync after changing it, then restart the Agent.
 
 ```sh
 uv run --env-file .env python src/sync_knowledge.py --vault <path to the Vault>

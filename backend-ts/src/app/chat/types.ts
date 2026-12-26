@@ -10,7 +10,7 @@ export type TAgentRequest = Pick<z.infer<typeof chatRequestSchema>, "message" | 
 /** The part of `fetch` the Agent client uses. */
 export type TFetch = (url: string, init: RequestInit) => Promise<Response>;
 
-/** `url` has no path. `fetch` is where a sign-in belongs: the client itself does not sign in. */
+/** `url` has no path. `fetch` signs in to the Agent: the client itself does not. */
 export type TAgentSettings = { readonly fetch: TFetch; readonly url: string };
 
 /** The AI Agent behind Chat. */

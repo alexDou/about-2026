@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (git-ignored).
+project_id = "..."
+
+# curl -s https://api.github.com/repos/<owner>/<repository> | jq .id
+site_repository_id = "..."
+# The same for the Vault; a private repository needs a signed-in request (gh api repos/<owner>/<repository> --jq .id).
+vault_repository_id = "..."
+
+# After the Worker's first deploy, both together:
+# cloudflare_account_id = "..."
+# worker_id             = "..."

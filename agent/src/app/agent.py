@@ -12,6 +12,7 @@ from google.adk.events import Event
 from google.adk.models import BaseLlm, Gemini
 from google.adk.models._capabilities import LlmCapabilities
 from google.adk.runners import InMemoryRunner
+from google.adk.telemetry.context import ContentCapturingMode, TelemetryConfig
 from google.adk.tools import BaseTool, ToolContext
 from google.genai import types
 
@@ -60,6 +61,9 @@ IF_UNRELATED: Final = (
 # Keys of the ADK session.
 _UNRELATED: Final = "unrelated"
 _TOOL_CALLS: Final = "tool_calls"
+
+# Otherwise ADK writes messages and tool results into its trace spans.
+_NO_TEXT_IN_TRACES: Final = TelemetryConfig(capture_message_content=ContentCapturingMode.NO_CONTENT)
 
 # ADK files every session under a user; the Agent knows no Visitor's identity.
 _USER_ID: Final = "visitor"
@@ -128,6 +132,7 @@ async def run_agent(
                 streaming_mode=StreamingMode.SSE,
                 model_input_context=earlier,
                 max_llm_calls=_MAX_MODEL_CALLS,
+                telemetry=_NO_TEXT_IN_TRACES,
             ),
         )
         async with aclosing(run) as events:

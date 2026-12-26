@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:02Z
-updated_at: 2026-12-26T08:44:05Z
+updated_at: 2026-12-26T10:54:40Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-twpf
@@ -41,3 +41,9 @@ The GitHub Actions pipeline as described under "Pipeline" in the spec, and the f
 - [ ] The Worker and the Agent are deployed only when their own files changed
 - [ ] Red at any step: nothing goes live (tried once at each step)
 - [ ] One documented command restores an earlier version of each
+
+## Notes from portfolio-vu20
+
+- The pipeline role `agentDeployer` (`infra/google/accounts.tf`) can deploy the Agent but not call it. The check of a revision without traffic needs that right: only the Worker's account has it (`callers` in `agent.tf`).
+- The binding `AGENT` goes into the deployed settings of the Worker: `terraform output worker_sign_in` and `agent_url`.
+- `terraform fmt -check`, `validate` and `test` in `infra/google/` are not in the gate.

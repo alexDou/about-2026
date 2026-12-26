@@ -1,0 +1,6 @@
+# Only what the image needs. Keys (.env) and local Knowledge never reach the builder.
+*
+!pyproject.toml
+!uv.lock
+!src/app
+**/__pycache__
