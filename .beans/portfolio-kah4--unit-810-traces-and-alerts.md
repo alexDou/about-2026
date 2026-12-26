@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:01Z
-updated_at: 2026-12-26T15:01:59Z
+updated_at: 2026-12-26T15:37:54Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-l018
@@ -29,7 +29,7 @@ The Owner learns about a problem by email, at both mailboxes. All of it in Terra
 - [ ] The Worker records in Google's log that it cannot reach the Agent; that raises the alert. A chat that was switched off raises none
 - [ ] An error in the Agent: at most one email an hour
 - [ ] A spike: more than 40 chat messages within an hour, or answers slower than 20 seconds several times in a row
-- [ ] A failed Vault sync and a failed deploy
+- [ ] A failed Vault sync and a failed deploy. Make one sync fail: its entry is in the log `knowledge-sync`, and the live Knowledge stays as it was
 - [ ] Google spending over $5 a month
 - [ ] Each alert set off once and its email received
 - [ ] scripts/verify.sh GREEN
