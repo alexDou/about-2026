@@ -7,10 +7,11 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:02Z
-updated_at: 2026-12-26T08:44:05Z
+updated_at: 2026-12-26T13:29:29Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-vu20
+    - portfolio-xti9
 ---
 
 ## Parent

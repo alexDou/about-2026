@@ -3,15 +3,17 @@
 title: 'Unit 8.8: Cloudflare in Terraform and the SPA on the Worker'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:01Z
-updated_at: 2026-12-26T07:07:01Z
+updated_at: 2026-12-26T13:29:29Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-twpf
     - portfolio-sq0c
     - portfolio-vu20
+    - portfolio-i66k
 ---
 
 ## Parent
