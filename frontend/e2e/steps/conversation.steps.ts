@@ -11,6 +11,16 @@ const input = (world: PortfolioWorld) =>
   world.page.getByRole("textbox", { name: "What do you want to know?" });
 const messages = (world: PortfolioWorld) =>
   world.page.getByRole("list", { name: "Conversation" }).getByRole("listitem");
+/** What shows while an answer is awaited. */
+const dots = (world: PortfolioWorld) => world.page.getByTestId("thinking-dots").locator("> *");
+/** How many of the dots have an animation running. */
+const movingDots = (world: PortfolioWorld) =>
+  dots(world).evaluateAll(
+    (all) =>
+      all.filter((dot) =>
+        dot.getAnimations().some((animation) => animation.playState === "running"),
+      ).length,
+  );
 
 /** Answers every message with `events` and a new state, after `delay`. */
 async function stubAnswers(
@@ -131,12 +141,22 @@ Then("the button {string} has focus", async function (this: PortfolioWorld, name
   await expect(this.page.getByRole("button", { name })).toBeFocused();
 });
 
-Then("the chat shows that the Agent thinks", async function (this: PortfolioWorld) {
-  await expect(this.page.locator("p", { hasText: "Thinking…" })).toBeVisible();
+Then("the chat shows three dots", async function (this: PortfolioWorld) {
+  await expect(dots(this)).toHaveCount(3);
+  for (const dot of await dots(this).all()) await expect(dot).toBeVisible();
 });
 
-Then("the chat no longer shows that the Agent thinks", async function (this: PortfolioWorld) {
-  await expect(this.page.getByText("Thinking…")).toHaveCount(0);
+Then("the chat's dots are moving", async function (this: PortfolioWorld) {
+  await expect.poll(() => movingDots(this)).toBe(3);
+});
+
+Then("the chat's dots stand still", async function (this: PortfolioWorld) {
+  await expect(dots(this)).toHaveCount(3);
+  expect(await movingDots(this)).toBe(0);
+});
+
+Then("the chat shows no dots", async function (this: PortfolioWorld) {
+  await expect(dots(this)).toHaveCount(0);
 });
 
 Then("a screen reader hears {string}", async function (this: PortfolioWorld, text: string) {

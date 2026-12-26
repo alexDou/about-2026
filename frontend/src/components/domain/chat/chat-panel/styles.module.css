@@ -45,11 +45,6 @@
   background: var(--panel-what-i-do);
 }
 
-.chat-panel__thinking {
-  margin: 0;
-  font-style: italic;
-}
-
 /* In the Starter questions' place and look: small text, a target of WCAG 2.5.8's 24px. */
 .chat-panel__start-new {
   justify-self: start;

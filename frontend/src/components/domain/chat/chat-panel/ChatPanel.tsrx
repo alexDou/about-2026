@@ -22,6 +22,7 @@ import { ChatNotice } from "./chat-notice";
 import { STARTER_COUNT } from "./config";
 import { StarterQuestions } from "./starter-questions";
 import styles from "./styles.module.css";
+import { ThinkingDots } from "./thinking-dots";
 import type { TChatPanelProps } from "./types";
 
 /**
@@ -99,10 +100,7 @@ export function ChatPanel({ content }: TChatPanelProps) @{
           />;
         }
         @if (phase === CONVERSATION_PHASE.thinking) {
-          // The announcer says it to assistive technology.
-          <p class={styles["chat-panel__thinking"]} aria-hidden="true">
-            {intl.formatMessage({ id: content.thinking })}
-          </p>;
+          <ThinkingDots />;
         }
         @if (notice !== undefined) {
           <ChatNotice

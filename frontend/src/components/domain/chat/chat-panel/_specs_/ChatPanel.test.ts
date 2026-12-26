@@ -102,6 +102,7 @@ const messages = () => within(conversation()!).getAllByRole("listitem");
 const input = () => screen.getByRole("textbox", { name: "What do you want to know?" });
 const starters = () => screen.queryByRole("group", { name: "Starter questions" });
 const starterButtons = () => within(starters()!).getAllByRole("button");
+const dots = () => screen.queryByTestId("thinking-dots");
 const announced = () => screen.getByRole("status").textContent;
 const newConversation = () => screen.queryByRole("button", { name: "New conversation" });
 
@@ -197,18 +198,20 @@ describe("ChatPanel before the first message", () => {
 });
 
 describe("ChatPanel during an answer", () => {
-  it("shows the message, that the Agent thinks, then the answer as it arrives", async () => {
+  it("shows the message, three dots, then the answer as it arrives", async () => {
     const give = openAnswer();
     renderPanel();
     await send("Does Alex know Rust?");
     expect(messages()).toHaveLength(1);
     expect(messages()[0]).toHaveTextContent("You: Does Alex know Rust?");
     expect(starters()).not.toBeInTheDocument();
-    expect(screen.getAllByText("Thinking…")).toHaveLength(2);
+    expect(dots()!.children).toHaveLength(3);
+    // The announcer has the words: the dots say nothing to assistive technology.
+    expect(dots()).toHaveAttribute("aria-hidden", "true");
+    expect(dots()).toHaveTextContent("");
     await give(delta("Yes."));
     expect(messages()[1]).toHaveTextContent("AI agent: Yes.");
-    // Only assistive technology still hears of it.
-    expect(screen.getAllByText("Thinking…")).toHaveLength(1);
+    expect(dots()).not.toBeInTheDocument();
     await give(delta(" A bit."));
     expect(messages()[1]).toHaveTextContent("AI agent: Yes. A bit.");
   });

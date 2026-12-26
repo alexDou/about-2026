@@ -28,14 +28,25 @@ Feature: A streamed Conversation
     And the Agent's latest question is message 3, sent with the state
     And message 4 says "In Berlin."
 
-  Scenario: The Agent thinks, then a screen reader hears the finished answer
-    Given the Agent answers "Yes, he does." after 700 ms
+  Scenario: Three dots move until the answer starts, then a screen reader hears it finished
+    Given the visitor accepts motion
+    And the Agent answers "Yes, he does." after 1500 ms
     When I open "/chat"
     And I send the chat message "Hello"
-    Then the chat shows that the Agent thinks
+    Then the chat shows three dots
+    And the chat's dots are moving
+    And a screen reader hears "Thinking…"
     And message 2 says "Yes, he does."
     And a screen reader hears "Yes, he does."
-    And the chat no longer shows that the Agent thinks
+    And the chat shows no dots
+
+  Scenario: Under reduced motion the dots stand still
+    Given the visitor prefers reduced motion
+    And the Agent answers "Yes, he does." after 1500 ms
+    When I open "/chat"
+    And I send the chat message "Hello"
+    Then the chat shows three dots
+    And the chat's dots stand still
 
   Scenario: The keyboard focus is never lost
     Given the Agent closes the Conversation

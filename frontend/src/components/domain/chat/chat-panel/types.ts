@@ -7,7 +7,7 @@ export type TChatPanelContent = {
   readonly conversation: TMessageId;
   /** Who says a message, for assistive technology. */
   readonly senders: Readonly<Record<TChatSender, TMessageId>>;
-  /** Stands for the answer until its first text. */
+  /** Announced while an answer is awaited; dots stand for it on the screen. */
   readonly thinking: TMessageId;
   /** Takes the place of a withdrawn answer. */
   readonly refusal: TMessageId;
