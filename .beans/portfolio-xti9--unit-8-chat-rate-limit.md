@@ -1,13 +1,13 @@
 ---
 # portfolio-xti9
-title: 'Unit 8: Chat rate limit'
+title: 'Unit 8.3: Chat rate limit'
 status: todo
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T08:16:57Z
+updated_at: 2026-12-26T07:07:02Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-vd9x

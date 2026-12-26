@@ -10,5 +10,5 @@ A Contact request goes straight from `POST /api/contact` to the Owner's mailbox 
 
 ## Consequences
 
-- If the email fails, the request is lost. The Visitor sees the failure (`502`) and sends again after a 10-second countdown, so nothing is silently dropped.
+- If the email fails, the Worker tries the Owner's second mailbox (Unit 8). If that fails too, the request is lost and the Owner gets an alert without the Visitor's details. The Visitor sees the failure (`502`) and sends again after a 10-second countdown, so nothing is silently dropped.
 - The rate limit's counts (Durable Objects keyed by a hashed client IP, ADR 0006) are not Contact requests. They hold only timestamps inside their window and drop older ones on every request.

@@ -1,21 +1,22 @@
 ---
 # portfolio-vd9x
-title: 'Unit 8: Rate limit'
+title: 'Unit 8.2: Rate limit'
 status: todo
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-19T13:42:26Z
-updated_at: 2026-11-22T06:08:44Z
+updated_at: 2026-12-26T07:07:02Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-zmw2
+    - portfolio-kpue
 ---
 
 ## Parent
 
-portfolio-a028 Unit 8: Deploy. Moved here from Unit 4 (portfolio-yxux, where it was 4.7) on 2026-11-21: the limiter is built and checked together with the Cloudflare deploy. Design: the "Rate limit" decision in the Unit 4 section of docs_src/specs/units.md (spec bean portfolio-tn1x). Vocabulary: CONTEXT.md. ADRs 0005 and 0006. Unit 8 is not grilled yet: amend this bean when it is.
+portfolio-a028 Unit 8: Deploy. Moved here from Unit 4 (portfolio-yxux, where it was 4.7) on 2026-11-21: the limiter is built and checked together with the Cloudflare deploy. Design: the "Rate limit" decision in the Unit 4 section of docs_src/specs/units.md (spec bean portfolio-tn1x). Vocabulary: CONTEXT.md. ADRs 0005 and 0006.
 
 ## What to build
 
@@ -40,4 +41,4 @@ Floods are refused. POST /api/contact allows 5 requests per 15 minutes per IP an
 ## Review follow-ups (2026-11-22)
 
 - [ ] `backend/src/entry.py` is covered by no test: `request.method.value` and the `IntEnum` status handed to `Response` are proven only by the Pyodide check here
-- [ ] The one-time nonce for ALTCHA payloads (portfolio-kpue) is built together with this limiter
+- [ ] The one-time nonce for ALTCHA payloads (portfolio-kpue) is built before this limiter: reuse its Durable Object setup

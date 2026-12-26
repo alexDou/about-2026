@@ -1,49 +1,49 @@
 ---
 # portfolio-vu20
-title: 'Unit 8: Deploy the Agent'
-status: draft
+title: 'Unit 8.6: Google Cloud in Terraform, with the Agent'
+status: todo
 type: task
 priority: normal
+tags:
+    - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-25T08:16:57Z
+updated_at: 2026-12-26T07:07:02Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-xmrt
+    - portfolio-twpf
 ---
 
 ## Parent
 
-portfolio-a028 Unit 8: Deploy. Design: the Unit 7 section of `docs_src/specs/units.md`. Vocabulary: `CONTEXT.md`. ADRs 0006, 0007 and 0008.
+portfolio-a028 Unit 8: Deploy. Design: the Unit 8 section of `docs_src/specs/units.md`. Vocabulary: `CONTEXT.md`. ADRs 0005, 0006, 0008 and 0009.
 
 ## What to build
 
-The Agent on Google Cloud in `europe-west1`, all of it in Terraform. To be refined when Unit 8 is designed.
+The production project on Google Cloud in `europe-west1`, in Terraform, with the Agent on it. The Owner sets up the project, its billing and the Gemini credit.
 
 ## Acceptance criteria
 
-- [ ] Cloud Run service, reachable only by the Worker's service account; no minimum instances, a low maximum
-- [ ] The Agent's own service account: read the bucket, call Model Armor, write logs, nothing else
-- [ ] Private bucket for the Knowledge files; the store of Unit 7.2 writes to it
-- [ ] GitHub Action in the Vault repository: runs the sync on every push, signs in to Google without a stored key; also run when Panel content changes on `main`
+- [ ] A project of its own for production; Terraform's state in a private bucket
+- [ ] The Agent's container image, and a Cloud Run service reachable only by the Worker's service account; no minimum instances, at most 2
+- [ ] The Agent's own service account: read the bucket, read its own secrets, call Model Armor, write logs and traces, nothing else
+- [ ] The two Model Armor templates as in development; their own logging of messages stays off
+- [ ] Private bucket for the Knowledge file
 - [ ] Log bucket in `europe-west1` with 30 days' retention; the Conversation records go there and not to the default bucket; a saved search for reading them
-- [ ] Confirm that neither Cloud Run's request logs nor ADK's traces hold message text
-- [ ] OpenTelemetry traces to Cloud Trace
-- [ ] A tested way to switch the Agent off in one step
+- [ ] Neither Cloud Run's request logs nor ADK's traces hold message text
+- [ ] Empty secrets and their readers in Terraform, values never in its state; a guided script with which the Owner puts the values in (ADR 0009)
+- [ ] Sign-in without a stored key for this repository's `main` and for the Vault repository, each with only the rights it needs
+- [ ] The Worker's sign-in to the Agent as decided by portfolio-twpf
 - [ ] Time to the first answer after an idle period measured
+- [ ] scripts/verify.sh GREEN
 
-## Blocked by
+## Moved to beans of their own
 
-- portfolio-xmrt Unit 7.N: Chat E2E and Definition of Done
+The Vault sync (portfolio-0rl1), traces (portfolio-kah4) and the off switch (portfolio-i66k).
 
-## Notes from 7.4
+## Notes from Unit 7
 
-- The answer policy is part of the Knowledge file: the sync must also run when `agent/src/app/knowledge/sync/policy.md` changes on main.
 - The log records are lines of JSON on standard output with `"log": "chat"`: select them by that field.
-
 - The first message after a start waits 1 to 5 s for the connection to Model Armor, on a development machine: count it in the time to the first answer.
-
-## Notes from 7.6
-
-- Set `AGENT_URL` (no path) and the secret `AGENT_SERVICE_ACCOUNT_KEY` on the Worker. Without the key it sends no token and Cloud Run turns it away: the chat answers 503.
-- Check on the deployed Worker that the Agent does not receive the address of the Visitor: the Worker overwrites `CF-Connecting-IP`, and Cloudflare documents no other header.
+- Set `AGENT_URL` (no path) and, unless the Worker signs in without a key, the secret `AGENT_SERVICE_ACCOUNT_KEY` on the Worker. Without a sign-in Cloud Run turns it away and the chat answers 503.
 - Opening the Panel sends the Agent `GET /chat`, which answers 405: that is the wake-up, not a fault.

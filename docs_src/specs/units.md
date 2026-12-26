@@ -148,7 +148,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
   - AI Skills: Udemy "LLM Engineering: Master AI, Large Language Models & Agents" (Jul 2025); Udemy "AI Engineer Agentic Track: The Complete Agent & MCP Course" (Jan 2026).
   - Elasticsearch: Udemy "Getting Started with Elasticsearch" (Jul 2016).
   - Left out: TestDome JavaScript and Node.js (2019, replaced by the TypeScript test), Udemy MongooseJS Essentials. No course hours shown.
-- Certificate files: images (AVIF/WebP, converted from the PDFs and PNGs: a PDF in an overlay renders unreliably on phones) in `frontend/public/certificates/` for now; on Google Cloud with Unit 8.
+- Certificate files: images (AVIF/WebP, converted from the PDFs and PNGs: a PDF in an overlay renders unreliably on phones) in `frontend/public/certificates/`, served with the site's static assets.
 - The Certificate view is a `<dialog>` opened declaratively with Invoker Commands (`commandfor` + `command="show-modal"` on the link's button, `command="close"` inside), with a quick entry and exit animation in CSS (`@starting-style`); no `showModal()` call, no ref. 3.5 checks Octane passes the attributes through. Escape closes only the Certificate view, never the Expanded panel behind it.
 - Copy skills copies everything, whatever is open on screen, as plain text indented two spaces per level: group, subgroup, Skill, overview, and a "Certified:" line per certificate, with its verification URL where it has one:
   ```
@@ -214,8 +214,8 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
   - The backend answers in the order honeypot, human check, field validation, mail (Unit 8 puts the rate limit before the human check), so a bot learns nothing about the field rules. A body with no readable payload fails the human check (`400`).
   - The Contact client sits in the existing API service beside the health check, with a POST helper next to its GET helper. The zod schema lives there and the `TContactRequest` type is derived from it; the backend's Pydantic model mirrors fields and limits. Contract tests on both sides.
 - **Email**:
-  - Sent through the `send_email` binding of Cloudflare Email Service, to the Owner's mailbox. That mailbox is the account's only verified destination, so the binding cannot reach anyone else. No confirmation email to the Visitor, no phone push.
-  - The sender address is on the Owner's domain, added to Cloudflare with Email Routing in Unit 8.
+  - Sent through the `send_email` binding of Cloudflare Email Service, to the Owner's mailbox. The binding reaches only verified destinations, and those are the Owner's own mailboxes (Unit 8 adds a second one). No confirmation email to the Visitor, no phone push.
+  - The sender address is on the Owner's domain, on a subdomain set up for Cloudflare Email Sending in Unit 8.
   - The binding is declared without a fixed address; the recipient and sender come from secrets, so no address goes into the repo.
   - Subject "Contact request: {name}, {company}" (CR/LF stripped).
   - Plain-text body: each field and the time in Europe/Berlin. `Reply-To` is the contact field when it parses as an email address.
@@ -290,7 +290,7 @@ Reference: the expanded menu of codepen `fluxus/gPWvZm` (local copy in git-ignor
 - A confirmation email to the Visitor; a phone push to the Owner.
 - Cloud Run for the API, Cloud Armor, a load balancer, an nginx sidecar, FastAPI or any web framework.
 - A free-text message field.
-- Deploying is Unit 8: the domain on Cloudflare with Email Routing, the Worker secrets, the WAF rule, and every check and prototype. That includes CPU time per request under 10 ms (fallback: a TypeScript Worker), `altcha` and Pydantic under Pyodide, Durable Object SQL, `send_email`, WAF-blocked requests not counting toward the quota, and the first email from the deployed site.
+- Deploying is Unit 8: the domain on Cloudflare with Email Sending, the Worker secrets, the WAF rule, and every check and prototype. That includes CPU time per request under 10 ms (fallback: a TypeScript Worker), `altcha` and Pydantic under Pyodide, Durable Object SQL, `send_email`, WAF-blocked requests not counting toward the quota, and the first email from the deployed site.
 - The rate limiter and its `429` message: Unit 8 (portfolio-vd9x).
 - Chat's rate limit: decided in Unit 7, built in Unit 8 (portfolio-xti9).
 - Fixing the Cloud Skill overview that still names Firestore (portfolio-7x8l).
@@ -443,7 +443,7 @@ Order: 4.0a and 4.1 first; 4.0 after 4.0a; 4.2 after 4.1; 4.3 after 4.0 and 4.2;
   19. What are his hobbies?
   20. Which languages does he speak, and how well?
 - **Other texts**:
-  - Thinking: "Thinking…"
+  - Thinking: "Thinking…" (Unit 8 shows moving dots in its place and keeps the text for screen readers)
   - Withdrawn or blocked: "I can't answer that one. Try asking about Alex's work, skills or approach."
   - Closed: "This conversation is closed because it moved away from Alex's work. You can start a new one."
   - Used up: "This conversation has reached its limit. You can start a new one."
@@ -509,27 +509,58 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 
 ## Unit 8: Deploy
 
-**Objective**: run the site: the SPA as static assets and the API as a Python Worker on Cloudflare's free plan (ADR 0006), the Agent on Google Cloud (Unit 7).
+**Objective**: run the site: the SPA as static assets and the API as a Python Worker on Cloudflare's free plan (ADR 0006), the Agent on Google Cloud (Unit 7), deployed by a pipeline that lets nothing unchecked go live.
 
-**From Unit 4**:
-- The Owner's domain on Cloudflare, with Email Routing and the Owner's mailbox verified as a destination.
-  - To settle before the move: `doox.sbs` already receives mail on the Owner's own server, and Email Routing on the domain would replace its MX record and take over that mail.
-- The Worker secrets (`MAIL_FROM`, `MAIL_TO`, `ALTCHA_HMAC_KEY`).
-- The WAF rate-limiting rule on `/api/*`.
-- The rate limiter (portfolio-vd9x): Durable Objects, the `429` and its message in the form, as decided in Unit 4's "Rate limit".
-- Checks and prototypes, all here:
-  - CPU time per request under the free plan's 10 ms (fallback: the same design as a TypeScript Worker);
-  - `altcha` and Pydantic under Pyodide;
-  - Durable Object SQL counting;
-  - `send_email` from the Worker;
-  - WAF-blocked requests not counting toward the Worker's daily quota;
-  - the first email sent from the deployed site.
+**Decided**:
+- **Address**: `doox.sbs`, for now; `www` redirects to it. The free plan takes only a whole domain, so its DNS moves to Cloudflare. The mail server and the other subdomains stay where they are, with "DNS only" records.
+- **Search engines**: the site stays hidden (`noindex`, Unit 1); the Worker's static assets send the matching `X-Robots-Tag` header.
+- **Contact email**:
+  - Sent through Cloudflare Email Sending from a subdomain of the site's domain. It adds its records under that subdomain only, so the domain's own mail is untouched, and Email Routing is not used.
+  - Two mailboxes, both verified as destinations and both kept as secrets. If the first one cannot be sent to, the Worker tries the second. If that fails too, the Visitor sees the error as today and the Owner gets an alert that carries none of the Visitor's details. Nothing is stored (ADR 0005).
+- **Infrastructure**: Terraform for Google Cloud and for Cloudflare's DNS, email and WAF rule, with its state in a private Google bucket. Wrangler deploys the Worker with its Durable Objects, as Cloudflare advises. Production has a Google project of its own, in `europe-west1`.
+- **Secrets**: all in Google Secret Manager, none in GitHub (ADR 0009). The Owner puts the values in once, with a guided script.
+- **The Agent**: callable only by the Worker's service account; at most 2 instances, none when idle. A setting on the Worker switches the chat off: it shows its "unavailable" text and points to Contact, and the Agent is never called.
+- **First answer after an idle period**: up to 10 seconds is accepted; opening the Panel already wakes the Agent. While an answer is awaited, three moving dots replace the visible "Thinking…". A screen reader still hears the text, and the dots stand still under reduced motion.
+- **Human check**: each solved challenge is accepted once, in Contact and in Chat (portfolio-kpue).
+- **Rate limits**: as decided in Unit 4 (portfolio-vd9x) and Unit 7 (portfolio-xti9).
+- **CPU time**: measured first, on a throwaway Worker. If a request does not fit in the free plan's 10 ms, the human check is made cheaper; if that is not enough, the API moves to TypeScript. A cheaper check is also easier for bots, so the Owner sees the numbers before a rewrite. The paid plan is not an option.
+- **Pipeline** (GitHub Actions), on every push to `main`:
+  1. Every check across the whole app: the gate (`scripts/verify.sh`), the E2E tests, a scan of the dependencies for known vulnerabilities and a scan for committed secrets. A serious vulnerability with a fix available fails the run; the others are reported.
+  2. The new version goes up without Visitors on it and is checked there: tests in CPython miss what only happens in the Workers runtime. The Worker uses a version at 0% of the traffic, the Agent a tagged Cloud Run revision without traffic. Cloudflare does not allow this for a version that adds or removes a Durable Object class: that one is checked in the local Workers runtime instead.
+  3. It goes live. Red at any step means no deploy.
+  - The Worker and the Agent are deployed separately, each only when its own files changed. There is no preview copy of the site and no automatic rollback; an earlier version is restored by hand with one command.
+- **Traces**: OpenTelemetry for the Agent only, to Cloud Trace, without message text. The Worker uses Cloudflare's own logs.
+- **Alerts**, by email to both mailboxes:
+  - a Contact email that failed on both mailboxes;
+  - the site or `/api/health` down, checked by Google from several regions every 5 minutes;
+  - the Agent down, seen by the Worker when it cannot reach it (a regular check would keep waking it up);
+  - a failed Vault sync or a failed deploy;
+  - an error in the Agent, at most one email an hour;
+  - a spike: more than 40 chat messages within an hour, or answers slower than 20 seconds several times in a row;
+  - Google spending over $5 a month.
+- **Certificate images** stay with the site's static assets.
 
-**From Unit 7**:
-- The chat's rate limit (portfolio-xti9): 30 messages an hour per IP address, 100 a day and 1,500 a calendar month for the whole site, on the same Durable Object limiter.
-- The Agent on Google Cloud in `europe-west1`, in Terraform (portfolio-vu20): Cloud Run callable only by the Worker's service account, the private bucket for the Knowledge file, the log bucket with 30 days' retention, traces, and one step that switches the Agent off.
-- The GitHub Action in the Vault repository that runs the sync.
-- The Worker secrets for the chat: the service account key and the key that signs the Conversation state.
-- Checks: checking the state and passing the stream on stay within the free plan's 10 ms of CPU; the time to the first answer after an idle period; no message text in Cloud Run's request logs or in traces.
+**To settle by measuring** (8.0): CPU time per request; `altcha`, Pydantic and Durable Object SQL on Cloudflare; the check without Visitors on the free plan and with Durable Objects; the Worker's sign-in to Google without a stored key (fallback: a key replaced once a year).
 
-**Open**: the domain name and CI/CD.
+**Out of scope**: a preview copy, automatic rollback, the paid Workers plan, uptime checks of the Agent, traces across the Worker and the Agent, the new CV (portfolio-yhih does not block the launch).
+
+**Sub-unit breakdown** (beans under the epic portfolio-a028):
+- 8.0 (portfolio-twpf), measuring on a throwaway Worker.
+- 8.1 (portfolio-kpue), a solved human check is accepted once.
+- 8.2 (portfolio-vd9x), the Contact rate limit.
+- 8.3 (portfolio-xti9), the chat's rate limit.
+- 8.4 (portfolio-y8hq), moving dots while an answer is awaited.
+- 8.5 (portfolio-7x8l), the Cloud Skill's wording.
+- 8.6 (portfolio-vu20), Google Cloud in Terraform, with the Agent.
+- 8.7 (portfolio-sq0c), the domain on Cloudflare; the Owner's part.
+- 8.8 (portfolio-l018), Cloudflare in Terraform and the SPA on the Worker.
+- 8.9 (portfolio-0rl1), the Vault sync action.
+- 8.10 (portfolio-kah4), traces and alerts.
+- 8.11 (portfolio-qzx3), Contact: the second mailbox and its alert.
+- 8.12 (portfolio-i66k), the chat's off switch.
+- 8.13 (portfolio-8s3a), the pipeline and the first deploy.
+- 8.N (portfolio-zyy1), live checks and the Definition of Done.
+
+Order: 8.0 first, then 8.1 → 8.2 → 8.3. 8.4 and 8.5 at any time. 8.6 after 8.0; 8.7 is the Owner's and can be done at any time before 8.8. 8.8, 8.9 and 8.12 after 8.6; 8.10 after 8.8 and 8.9, 8.11 after 8.10; 8.13 after all of them, 8.N last.
+
+**Definition of Done**: a push to `main` with every check green puts the site on `doox.sbs`; a Contact request sent there arrives by email and a chat question gets a streamed answer; the limits, the alerts and the off switch work on the live site; nothing runs outside the free allowances but Gemini's prepaid credit and cents on Google Cloud.

@@ -1,13 +1,14 @@
 ---
 # portfolio-7x8l
-title: 'Skills: the Cloud overview names Firestore'
+title: 'Unit 8.5: the Cloud Skill no longer names Firestore'
 status: todo
 type: task
+priority: normal
 tags:
-    - needs-info
+    - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-24T12:29:09Z
-parent: portfolio-fg5a
+updated_at: 2026-12-26T07:07:02Z
+parent: portfolio-a028
 ---
 
 ## Parent
@@ -20,7 +21,7 @@ The Cloud Skill's overview says the site runs on "Cloud Run, Firestore and Cloud
 
 ## Acceptance criteria
 
-- [ ] Wording approved by the Owner
+- [x] Wording approved by the Owner: "Cloud Run and Cloud Storage, with ADK for the agent: part of the stack this site runs on."
 - [ ] `skills.json` updated
 - [ ] scripts/verify.sh GREEN
 
