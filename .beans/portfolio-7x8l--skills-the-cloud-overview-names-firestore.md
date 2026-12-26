@@ -1,13 +1,13 @@
 ---
 # portfolio-7x8l
 title: 'Unit 8.5: the Cloud Skill no longer names Firestore'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-26T07:07:02Z
+updated_at: 2026-12-26T10:36:00Z
 parent: portfolio-a028
 ---
 
@@ -22,9 +22,14 @@ The Cloud Skill's overview says the site runs on "Cloud Run, Firestore and Cloud
 ## Acceptance criteria
 
 - [x] Wording approved by the Owner: "Cloud Run and Cloud Storage, with ADK for the agent: part of the stack this site runs on."
-- [ ] `skills.json` updated
-- [ ] scripts/verify.sh GREEN
+- [x] `skills.json` updated
+- [x] scripts/verify.sh GREEN
 
 ## Blocked by
 
 - None (can start immediately)
+
+## Summary of Changes
+
+- `frontend/src/i18n/en/skills.json`: the Google Cloud Skill overview has the approved wording and no longer names Firestore.
+- The gate ran GREEN on a clean checkout of `main` with only this change, because other beans were in progress in the working tree.

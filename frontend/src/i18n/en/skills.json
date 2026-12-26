@@ -564,7 +564,7 @@
   "skills.skill.googleCloud.overview": [
     {
       "type": 0,
-      "value": "Cloud Run, Firestore and Cloud Storage, with ADK for the agent: the stack this site runs on."
+      "value": "Cloud Run and Cloud Storage, with ADK for the agent: part of the stack this site runs on."
     }
   ],
   "skills.skill.graphql.name": [
