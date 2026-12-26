@@ -5,11 +5,11 @@
 import { createChallenge, verifySolution } from "altcha-lib";
 import { deriveKey } from "altcha-lib/algorithms/pbkdf2";
 import { parseJson } from "@/app/http";
-import { ALGORITHM, CHALLENGE_LIFETIME_SECONDS, COST } from "./config";
+import { ALGORITHM, CHALLENGE_LIFETIME_SECONDS, COST, KEY_PREFIX } from "./config";
 import { challengeSchema, payloadSchema } from "./schema";
 import type { THumanCheck, THumanCheckSettings } from "./types";
 
-export function createHumanCheck({ hmacKey, now }: THumanCheckSettings): THumanCheck {
+export function createHumanCheck({ hmacKey, now, useNonce }: THumanCheckSettings): THumanCheck {
   /** Checked where it is used: a missing secret must not take down the routes that need none. */
   function secret(): string {
     if (!hmacKey) {
@@ -23,6 +23,7 @@ export function createHumanCheck({ hmacKey, now }: THumanCheckSettings): THumanC
       const challenge = await createChallenge({
         algorithm: ALGORITHM,
         cost: COST,
+        keyPrefix: KEY_PREFIX,
         deriveKey,
         expiresAt: Math.floor(now().getTime() / 1000) + CHALLENGE_LIFETIME_SECONDS,
         hmacSignatureSecret: secret(),
@@ -37,7 +38,12 @@ export function createHumanCheck({ hmacKey, now }: THumanCheckSettings): THumanC
         return false;
       }
       const { verified } = await verifySolution({ ...data, deriveKey, hmacSignatureSecret });
-      return verified;
+      if (!verified) {
+        return false;
+      }
+      // The signature covers the nonce, so a changed one does not get this far.
+      const { nonce, expiresAt } = data.challenge.parameters;
+      return useNonce(nonce, expiresAt);
     },
   };
 }

@@ -12,3 +12,4 @@ A Contact request goes straight from `POST /api/contact` to the Owner's mailbox 
 
 - If the email fails, the Worker tries the Owner's second mailbox (Unit 8). If that fails too, the request is lost and the Owner gets an alert without the Visitor's details. The Visitor sees the failure (`502`) and sends again after a 10-second countdown, so nothing is silently dropped.
 - The rate limit's counts (Durable Objects keyed by a hashed client IP, ADR 0006) are not Contact requests. They hold only timestamps inside their window and drop older ones on every request.
+- The used nonces of the human check (a Durable Object, so that a solved challenge is accepted once) are not Contact requests either. A nonce is a random number the Worker made, stored with its challenge's expiry and nothing about the Visitor. Expired ones are deleted when the next solved challenge comes in.

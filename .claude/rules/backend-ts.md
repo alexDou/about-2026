@@ -7,7 +7,7 @@ No web framework (ADR 0010). It must fit in the free plan's 10 ms of CPU per req
 
 ## Code
 
-- Functional: no classes, no module state that a request changes. What a module needs from outside comes in as an argument (`createMailer({ binding, from, to })`).
+- Functional: no classes (but a Durable Object, which has to be one), no module state that a request changes. What a module needs from outside comes in as an argument (`createMailer({ binding, from, to })`).
 - `src/entry.ts` is the only module that reads the Worker's environment. It builds the dependencies per request and calls `dispatch()`.
 - Every route is a row in `ROUTES` (`src/app/routes.ts`). A handler is `(request, dependencies) => Response`. An area declares the dependencies its handlers need in its own `types.ts`, and `routes.ts` combines them; the areas never import `routes.ts`.
 - Everything from outside (a body, a payload, a decoded state) is `unknown` until a zod schema has read it. Types are inferred from the schemas, never written twice, and never asserted with `as`.

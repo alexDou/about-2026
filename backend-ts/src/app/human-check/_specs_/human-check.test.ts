@@ -1,16 +1,21 @@
-// The human check against the `altcha-lib` solver: a payload it solved passes, a changed, expired or
-// malformed one does not.
+// The human check against the `altcha-lib` solver: a payload it solved passes once, a changed, expired
+// or malformed one does not.
 
 import { solveChallenge } from "altcha-lib";
 import { deriveKey } from "altcha-lib/algorithms/pbkdf2";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createHumanCheck } from "@/app/human-check";
-import { CHALLENGE_LIFETIME_SECONDS } from "../config";
+import { CHALLENGE_LIFETIME_SECONDS, COST, KEY_PREFIX } from "../config";
+import type { THumanCheckSettings } from "../types";
 
 const KEY = "test-hmac-key";
 
-function check({ hmacKey = KEY, now = () => new Date() } = {}) {
-  return createHumanCheck({ hmacKey, now });
+function mockUseNonce(isFirstUse = true) {
+  return vi.fn<THumanCheckSettings["useNonce"]>(async () => isFirstUse);
+}
+
+function check({ hmacKey = KEY, now = () => new Date(), useNonce = mockUseNonce() } = {}) {
+  return createHumanCheck({ hmacKey, now, useNonce });
 }
 
 /** What the widget sends back: the challenge as handed out, plus the library's solution. */
@@ -46,6 +51,11 @@ describe("createChallenge", () => {
     );
   });
 
+  it("asks for the work that is configured", async () => {
+    const { parameters } = await check().createChallenge();
+    expect(parameters).toMatchObject({ cost: COST, keyPrefix: KEY_PREFIX });
+  });
+
   it("is new every time", async () => {
     const [first, second] = await Promise.all([
       check().createChallenge(),
@@ -59,6 +69,27 @@ describe("createChallenge", () => {
 describe("verify", () => {
   it("passes a payload the library solved", async () => {
     expect(await check().verify(encode(await solve()))).toBe(true);
+  });
+
+  it("uses up the challenge's nonce until the challenge expires", async () => {
+    const useNonce = mockUseNonce();
+    const payload = await solve();
+    await check({ useNonce }).verify(encode(payload));
+    const { nonce, expiresAt } = payload.challenge.parameters;
+    expect(useNonce).toHaveBeenCalledExactlyOnceWith(nonce, expiresAt);
+  });
+
+  it("fails a solved payload whose nonce was used before", async () => {
+    const useNonce = mockUseNonce(false);
+    expect(await check({ useNonce }).verify(encode(await solve()))).toBe(false);
+  });
+
+  it("uses up no nonce for a payload that fails", async () => {
+    const useNonce = mockUseNonce();
+    const { challenge, solution } = await solve();
+    const wrong = { challenge, solution: { ...solution, counter: solution.counter + 1 } };
+    expect(await check({ useNonce }).verify(encode(wrong))).toBe(false);
+    expect(useNonce).not.toHaveBeenCalled();
   });
 
   it("fails a payload signed with another key", async () => {
