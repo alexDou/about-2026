@@ -9,7 +9,7 @@ import {
 } from "./config";
 
 // The Chat contract (Unit 7.0). The backend holds the same rules
-// (`backend/src/app/chat/models.py`), so the two change together.
+// (`backend-ts/src/app/chat/schema.ts`), so the two change together.
 
 const LINE_BREAKS = /\r\n|[\v\f\r\u0085\u2028\u2029]/gu;
 /** Unicode category Cc without the line feed. */

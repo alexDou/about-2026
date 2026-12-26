@@ -1,5 +1,4 @@
-"""Contract test: the Agent's models match the Worker's (`backend/src/app/chat/models.py`, tested in
-`backend/tests/chat/test_models.py`)."""
+"""Contract test: the Agent's models match the Worker's (`backend-ts/src/app/chat/schema.ts`)."""
 
 import pytest
 from pydantic import ValidationError
@@ -57,7 +56,7 @@ def test_refuses_what_the_worker_never_sends(
     assert error_types(body) == errors
 
 
-# The same frames as in backend/tests/chat/test_models.py.
+# The same frames as in frontend/src/services/api/_specs_/chat-schema.test.ts.
 @pytest.mark.parametrize(
     ("event", "frame"),
     [

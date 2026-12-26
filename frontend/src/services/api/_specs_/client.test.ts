@@ -23,7 +23,7 @@ describe("getJson", () => {
   });
 
   it("parses the ALTCHA v2 challenge the backend sends", async () => {
-    // The same JSON as `CHALLENGE_JSON` in backend/tests/contact/test_models.py.
+    // The fields `backend-ts/src/app/human-check/_specs_/human-check.test.ts` expects.
     const challenge = {
       parameters: {
         algorithm: "PBKDF2/SHA-256",

@@ -16,7 +16,7 @@ Use `gh` for all GitHub interactions. Commits and PRs are authored by the human 
    - `git status --porcelain` is empty.
    - `scripts/verify.sh` prints `verify: GREEN`.
    - UI-visible change → `pnpm --dir frontend e2e` passes.
-   - **Contract check:** if a route or Pydantic model in `backend/src/app/` changed, the matching types in `frontend/src/services/` changed in the same branch, and vice versa. The same goes for `backend/src/app/chat/` and `agent/src/app/chat/`. Removing or renaming a field the other side reads is breaking.
+   - **Contract check:** if a route or schema in `backend-ts/src/app/` changed, the matching types in `frontend/src/services/` changed in the same branch, and vice versa. The same goes for `backend-ts/src/app/chat/` and `agent/src/app/chat/`. Removing or renaming a field the other side reads is breaking.
 4. `git push -u origin HEAD`.
 5. `gh pr create --title "<type>(<scope>): <summary>" --body "<body>"`, body built from the beans (template below).
 6. Return the PR URL.

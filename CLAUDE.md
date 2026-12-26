@@ -30,8 +30,8 @@ A SessionStart hook runs `beans prime`. If its output is not in your context, ru
 
 ## Commands
 
-- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm dlx`, `pnpm view`. Python: `uv run --directory backend ...`, `uv run --directory agent ...`.
-- There is no `tsc`: `pnpm --dir frontend typecheck` runs tsrs, whose `--runExternalCode` is mandatory for `.tsrx` files.
+- pnpm only, never npm/npx: `pnpm --dir frontend <script>`, `pnpm --dir backend-ts <script>`, `pnpm dlx`, `pnpm view`. Python: `uv run --directory backend ...`, `uv run --directory agent ...`.
+- The frontend has no `tsc`: `pnpm --dir frontend typecheck` runs tsrs, whose `--runExternalCode` is mandatory for `.tsrx` files.
 - Change source files with Edit or Write, not from the shell: only those run the format hook (oxfmt, ruff), and a shell edit does not load the area's rules from `.claude/rules/`.
 
 ## Git

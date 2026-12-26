@@ -3,10 +3,11 @@
 title: 'Unit 8.13: Pipeline and first deploy'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:02Z
-updated_at: 2026-12-26T07:07:02Z
+updated_at: 2026-12-26T08:44:05Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-twpf
@@ -36,7 +37,7 @@ The GitHub Actions pipeline as described under "Pipeline" in the spec, and the f
 - [ ] Signs in to Google without a stored key; no secret in GitHub; the Worker's secrets come from Secret Manager
 - [ ] Only `main` of this repository can deploy; a pull request from a fork reaches neither secrets nor the deploy
 - [ ] The new Worker version and the new Agent revision are checked without Visitors before they go live; a version that changes a Durable Object class is checked in the local Workers runtime
-- [ ] The check covers a solved human check, which the CPython tests cannot prove
+- [ ] The check covers a solved human check, with the deployed secrets
 - [ ] The Worker and the Agent are deployed only when their own files changed
 - [ ] Red at any step: nothing goes live (tried once at each step)
 - [ ] One documented command restores an earlier version of each

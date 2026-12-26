@@ -1,6 +1,6 @@
 # Portfolio Units (Vertical Walking Skeletons)
 
-Each unit is a complete, test-verified end-to-end slice: the Octane frontend (`frontend/`), plus the Python backend (`backend/`, a Cloudflare Worker, ADR 0006) where the unit needs one. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
+Each unit is a complete, test-verified end-to-end slice: the Octane frontend (`frontend/`), plus the API (`backend-ts/`, a Cloudflare Worker, ADR 0010; Python in `backend/` up to Unit 7) where the unit needs one. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 
 ## Objectives
 
@@ -509,7 +509,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 
 ## Unit 8: Deploy
 
-**Objective**: run the site: the SPA as static assets and the API as a Python Worker on Cloudflare's free plan (ADR 0006), the Agent on Google Cloud (Unit 7), deployed by a pipeline that lets nothing unchecked go live.
+**Objective**: run the site: the SPA as static assets and the API as a TypeScript Worker on Cloudflare's free plan (ADRs 0006 and 0010), the Agent on Google Cloud (Unit 7), deployed by a pipeline that lets nothing unchecked go live.
 
 **Decided**:
 - **Address**: `doox.sbs`, for now; `www` redirects to it. The free plan takes only a whole domain, so its DNS moves to Cloudflare. The mail server and the other subdomains stay where they are, with "DNS only" records.
@@ -523,10 +523,10 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 - **First answer after an idle period**: up to 10 seconds is accepted; opening the Panel already wakes the Agent. While an answer is awaited, three moving dots replace the visible "Thinking…". A screen reader still hears the text, and the dots stand still under reduced motion.
 - **Human check**: each solved challenge is accepted once, in Contact and in Chat (portfolio-kpue).
 - **Rate limits**: as decided in Unit 4 (portfolio-vd9x) and Unit 7 (portfolio-xti9).
-- **CPU time**: measured first, on a throwaway Worker. If a request does not fit in the free plan's 10 ms, the human check is made cheaper; if that is not enough, the API moves to TypeScript. A cheaper check is also easier for bots, so the Owner sees the numbers before a rewrite. The paid plan is not an option.
+- **CPU time**: measured on throwaway Workers (portfolio-twpf). Python does not fit in the free plan's 10 ms per request, whatever the human check costs, so the API is TypeScript (ADR 0010); the check keeps its strength. The Python `backend/` stays in the repository and is not deployed. The paid plan is not an option.
 - **Pipeline** (GitHub Actions), on every push to `main`:
   1. Every check across the whole app: the gate (`scripts/verify.sh`), the E2E tests, a scan of the dependencies for known vulnerabilities and a scan for committed secrets. A serious vulnerability with a fix available fails the run; the others are reported.
-  2. The new version goes up without Visitors on it and is checked there: tests in CPython miss what only happens in the Workers runtime. The Worker uses a version at 0% of the traffic, the Agent a tagged Cloud Run revision without traffic. Cloudflare does not allow this for a version that adds or removes a Durable Object class: that one is checked in the local Workers runtime instead.
+  2. The new version goes up without Visitors on it and is checked there: the tests run in the Workers runtime, but not on Cloudflare with its real bindings. The Worker uses a version at 0% of the traffic, the Agent a tagged Cloud Run revision without traffic. Cloudflare does not allow this for a version that adds or removes a Durable Object class: that one is checked in the local Workers runtime instead.
   3. It goes live. Red at any step means no deploy.
   - The Worker and the Agent are deployed separately, each only when its own files changed. There is no preview copy of the site and no automatic rollback; an earlier version is restored by hand with one command.
 - **Traces**: OpenTelemetry for the Agent only, to Cloud Trace, without message text. The Worker uses Cloudflare's own logs.
@@ -546,6 +546,7 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 
 **Sub-unit breakdown** (beans under the epic portfolio-a028):
 - 8.0 (portfolio-twpf), measuring on a throwaway Worker.
+- 8.0b (portfolio-u2uw), the API in TypeScript.
 - 8.1 (portfolio-kpue), a solved human check is accepted once.
 - 8.2 (portfolio-vd9x), the Contact rate limit.
 - 8.3 (portfolio-xti9), the chat's rate limit.
@@ -561,6 +562,6 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
 - 8.13 (portfolio-8s3a), the pipeline and the first deploy.
 - 8.N (portfolio-zyy1), live checks and the Definition of Done.
 
-Order: 8.0 first, then 8.1 → 8.2 → 8.3. 8.4 and 8.5 at any time. 8.6 after 8.0; 8.7 is the Owner's and can be done at any time before 8.8. 8.8, 8.9 and 8.12 after 8.6; 8.10 after 8.8 and 8.9, 8.11 after 8.10; 8.13 after all of them, 8.N last.
+Order: 8.0 first, then 8.0b → 8.1 → 8.2 → 8.3. 8.4 and 8.5 at any time. 8.6 after 8.0; 8.7 is the Owner's and can be done at any time before 8.8. 8.8, 8.9 and 8.12 after 8.6; 8.10 after 8.8 and 8.9, 8.11 after 8.10; 8.13 after all of them, 8.N last.
 
 **Definition of Done**: a push to `main` with every check green puts the site on `doox.sbs`; a Contact request sent there arrives by email and a chat question gets a streamed answer; the limits, the alerts and the off switch work on the live site; nothing runs outside the free allowances but Gemini's prepaid credit and cents on Google Cloud.

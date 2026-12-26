@@ -1,0 +1,18 @@
+{
+  // The API: a TypeScript Worker with no web framework (ADR 0010).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portfolio-api-ts",
+  "main": "src/entry.ts",
+  // Not newer than the runtime of @cloudflare/vitest-plugin, so the tests run what is deployed.
+  "compatibility_date": "2026-11-20",
+  // node:crypto, for the human check and the signed state.
+  "compatibility_flags": ["nodejs_compat"],
+  // The frontend dev server proxies /api here. The Python Worker (backend/) takes the same port, so
+  // only one of them runs at a time.
+  "dev": { "ip": "127.0.0.1", "port": 8787 },
+  // Contact request emails (ADR 0006). MAIL_FROM, MAIL_TO, ALTCHA_HMAC_KEY and CHAT_STATE_HMAC_KEY
+  // are secrets.
+  "send_email": [{ "name": "EMAIL" }],
+  // The Agent in development; Unit 8 sets the deployed one.
+  "vars": { "AGENT_URL": "http://127.0.0.1:8788" },
+}

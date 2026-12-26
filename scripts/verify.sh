@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-of-task quality gate: {frontend, backend, agent, opengrep} lanes in parallel.
+# End-of-task quality gate: {frontend, backend-ts, backend, agent, opengrep} lanes in parallel.
 #
 #   scripts/verify.sh                 run the full gate (logs in .verify/)
 #   scripts/verify.sh --fingerprint   print the working-tree fingerprint (used by the Claude Stop hook)
@@ -53,6 +53,15 @@ lane_frontend() {
   [[ ${#FAILS[@]} -eq 0 ]] || { echo "frontend failed: ${FAILS[*]}"; return 1; }
 }
 
+lane_backend-ts() {
+  FAILS=()
+  step "oxfmt" pnpm --dir backend-ts run -s fmt:check
+  step "oxlint" pnpm --dir backend-ts run -s lint
+  step "typecheck (tsc)" pnpm --dir backend-ts run -s typecheck
+  step "vitest" pnpm --dir backend-ts run -s test
+  [[ ${#FAILS[@]} -eq 0 ]] || { echo "backend-ts failed: ${FAILS[*]}"; return 1; }
+}
+
 lane_backend() {
   FAILS=()
   step "ruff format" uv run --directory backend ruff format --check .
@@ -97,25 +106,25 @@ declare -A STATUS
 report() {
   local failed=0
   echo "── verify summary ──"
-  for name in frontend backend agent opengrep; do
+  for name in frontend backend-ts backend agent opengrep; do
     [[ -z "${STATUS[$name]:-}" ]] && continue
     if [[ "${STATUS[$name]}" == 0 ]]; then
       echo "  PASS  $name"
     else
       failed=1
       echo "  FAIL  $name   (full log: .verify/$name.log)"
-      grep -E "^(✖|[a-z]+ failed:)" "$OUT/$name.log" | sed "s/^/        /"; tail -n 20 "$OUT/$name.log" | sed 's/^/        /'
+      grep -E "^(✖|[a-z-]+ failed:)" "$OUT/$name.log" | sed "s/^/        /"; tail -n 20 "$OUT/$name.log" | sed 's/^/        /'
     fi
   done
   return "$failed"
 }
 
 declare -A PIDS
-for name in frontend backend agent opengrep; do
+for name in frontend backend-ts backend agent opengrep; do
   run "$name" &
   PIDS[$name]=$!
 done
-for name in frontend backend agent opengrep; do
+for name in frontend backend-ts backend agent opengrep; do
   wait "${PIDS[$name]}"
   STATUS[$name]=$?
 done

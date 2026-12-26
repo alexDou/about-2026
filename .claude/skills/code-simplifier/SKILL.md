@@ -20,7 +20,7 @@ argument-hint: <file, chunk or bean-id>
 Whenever simplifying a file or module:
 1. **Pre-flight Check:** Run existing tests to establish a baseline:
    - Frontend: `pnpm --dir frontend test`
-   - Backend: `uv run --directory backend pytest`
+   - Backend: `pnpm --dir backend-ts test`
    - Agent: `uv run --directory agent pytest`
    If tests fail before starting, stop and notify the user.
 2. **Apply Transformation:** Simplify the target code in small, focused chunks.

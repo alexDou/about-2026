@@ -64,8 +64,8 @@ components/domain/project-card/
 - Unit tests: the chunk's `_specs_/<Name>.test.ts` (`.test.tsx` only when the test itself needs JSX), in `frontend/tools/` too. E2E: `frontend/e2e/{features,steps,support}/`.
 - Python tests mirror `src/app/`: `app/contact/mailer.py` → `tests/contact/test_mailer.py`.
 
-## Backend and Agent (`backend/src/app/`, `agent/src/app/`)
+## API, Agent and Python backend (`backend-ts/src/app/`, `agent/src/app/`, `backend/src/app/`)
 
 - The same colocation rule: one module or package per feature area, shared modules only from the second area on.
-- `backend/src/entry.py` is the Worker's entry, outside `app/`. In the Agent, `main.py` is the HTTP interface and `agent.py` the Agent.
-- The two projects share no code: they run on different platforms and meet only over HTTP.
+- `backend-ts/src/entry.ts` is the Worker's entry, outside `app/` (`backend/src/entry.py` in the Python one). An area folder in `backend-ts/` holds `handlers.ts`, `schema.ts`, `config.ts`, `types.ts`, its other modules, `index.ts` and `_specs_/`. In the Agent, `main.py` is the HTTP interface and `agent.py` the Agent.
+- The projects share no code: they run on different platforms and meet only over HTTP.

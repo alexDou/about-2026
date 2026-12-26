@@ -2,7 +2,7 @@ import { z } from "zod";
 import { ALTCHA_MAX_LENGTH, CONTACT_LIMITS, WEBSITE_MAX_LENGTH } from "./config";
 
 // The field rules of a Contact request (Unit 4.0). The backend checks the same rules again
-// (`backend/src/app/contact/models.py`), so the two change together.
+// (`backend-ts/src/app/contact/schema.ts`), so the two change together.
 
 /** Line breaks and tabs become a space, so every value is one line and words stay apart. */
 const LINE_BREAKS = /\r\n|[\t\n\v\f\r\u0085\u2028\u2029]/gu;

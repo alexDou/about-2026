@@ -1,5 +1,5 @@
-// Contract test: the zod schemas hold the rules of the backend's Pydantic models
-// (`backend/src/app/chat/models.py`, tested in `backend/tests/chat/test_models.py`).
+// Contract test: the zod schemas hold the rules of the backend's
+// (`backend-ts/src/app/chat/schema.ts`, tested in `backend-ts/src/app/chat/_specs_/schema.test.ts`).
 import { describe, expect, it } from "vitest";
 import { chatEventSchema, chatLimitResponseSchema, chatRequestSchema } from "../chat-schema";
 import {
@@ -71,7 +71,7 @@ describe("chatRequestSchema", () => {
 });
 
 describe("chatEventSchema", () => {
-  // The same data as the frames in backend/tests/chat/test_models.py.
+  // The same data as the frames in agent/tests/chat/test_models.py.
   it.each([
     { event: "delta", data: { text: "Grüße\nAlex" } },
     { event: "withdrawn", data: {} },

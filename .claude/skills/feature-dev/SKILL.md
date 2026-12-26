@@ -22,7 +22,7 @@ Never write production code before the design is in the bean and the user has ap
 
 ## Phase 1: Grilling
 
-Check the bean against the code in `frontend/src/`, `backend/src/app/` and `agent/src/app/`:
+Check the bean against the code in `frontend/src/`, `backend-ts/src/app/` and `agent/src/app/`:
 
 1. **Boundaries:**
    - New or changed `/api` endpoint? Or a change to what the Worker and the Agent exchange? Then the contract changes on both sides (`.claude/rules/api-contract.md`).
@@ -40,7 +40,7 @@ Check the bean against the code in `frontend/src/`, `backend/src/app/` and `agen
 
 Append a `## Design` section to the bean (pipe multi-line text through stdin: `... | beans update <id> --body-append -`):
 
-- **Contract:** exact Pydantic models and the matching TypeScript types, plus each new chunk's `index.ts` exports and props.
+- **Contract:** exact zod schemas (Pydantic in the Agent) and the matching TypeScript types, plus each new chunk's `index.ts` exports and props.
 - **Data flow:** route in `ROUTES` → handler (→ Agent, for Chat) → service → hook → component.
 - **Chunk layout:** folders and files to create, following the colocation rule.
 - **Invariants:** what must stay true (e.g. "the logo animation never allocates per frame").
@@ -51,7 +51,7 @@ Present the design to the user. **Stop and wait for approval.**
 
 Create one child bean per stage, chained with `--blocked-by` so `beans list --ready` serves them in order. Each body holds its own `- [ ]` checklist and its gate:
 
-- **Stage 0 — Contracts** (`-t task --parent <id>`): lock Pydantic models + matching TS types. Gate: backend `pytest` asserts the exact response shape; frontend `vitest` asserts the service parses it (mocked `fetch`); Agent `pytest` when the Worker calls it.
+- **Stage 0 — Contracts** (`-t task --parent <id>`): lock zod schemas + matching TS types. Gate: backend `vitest` asserts the exact response shape; frontend `vitest` asserts the service parses it (mocked `fetch`); Agent `pytest` when the Worker calls it.
 - **Stage 1..N — Modules in isolation** (one per route/service/hook/component, `--blocked-by <stage-0-id>`): built against mocks of the contracts. Gate: that module's unit/component tests pass with nothing else running.
 - **Stage Final — Connect** (`--blocked-by` every module bean): Cucumber + Playwright E2E on the real build and running backend. Gate: the flow works end to end, local API round trips stay under 50 ms, `scripts/verify.sh` is GREEN.
 

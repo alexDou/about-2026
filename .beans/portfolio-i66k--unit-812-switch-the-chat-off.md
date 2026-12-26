@@ -3,10 +3,11 @@
 title: 'Unit 8.12: Switch the chat off'
 status: todo
 type: task
+priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:02Z
-updated_at: 2026-12-26T07:07:02Z
+updated_at: 2026-12-26T08:44:05Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-vu20
@@ -24,5 +25,5 @@ A setting on the Worker that switches the chat off in one step.
 
 - [ ] Off: `/api/chat` answers `503`, the chat shows its "unavailable" text and points to Contact, and the Agent is not called, the wake-up included
 - [ ] Contact and the rest of the site are not affected
-- [ ] One command each for off and on, in `backend/README.md`; the next deploy keeps the setting
+- [ ] One command each for off and on, in `backend-ts/README.md`; the next deploy keeps the setting
 - [ ] scripts/verify.sh GREEN

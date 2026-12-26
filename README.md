@@ -5,13 +5,14 @@ Portfolio site representing my abilities.
 | Part        | Stack |
 |-------------|-------|
 | `frontend/` | **Octane** SPA (React-style, compiled) · **TSRX** components (`.tsrx`) · TypeScript 7 checked by **tsrs** · **Rspack** bundler · Oxc for TS stripping + minify · CSS Modules · Vitest · Oxlint + Oxfmt via `@tsrx/oxc` · Playwright + Cucumber-js |
-| `backend/`  | Python Worker on Cloudflare (Python 3.14, no framework) · Pydantic · uv + pywrangler · pytest · ruff |
+| `backend-ts/` | The API: a TypeScript Worker on Cloudflare (no framework) · zod · wrangler · Vitest in the Workers runtime · Oxlint + Oxfmt |
+| `backend/`  | The same API as a Python Worker, kept but not deployed (Python 3.14) · Pydantic · uv + pywrangler · pytest · ruff |
 | `agent/`    | The AI Agent behind Chat, for Cloud Run (Python 3.14) · Google ADK · Starlette · uv · pytest · ruff |
 
 ## Run
 
 ```sh
-cd backend  && uv sync && uv run pywrangler dev   # :8787
+cd backend-ts && pnpm install && pnpm dev         # :8787, secrets: backend-ts/README.md
 cd agent    && uv sync && uv run uvicorn --app-dir src --factory app.main:create_app --port 8788   # :8788, answers need a key: agent/README.md
 cd frontend && pnpm install && pnpm dev          # Rspack dev server :5173, proxies /api -> :8787
 ```
@@ -28,6 +29,7 @@ DEV_PORT=5173                   # the port the dev server listens on
 
 ```sh
 cd frontend && pnpm check && pnpm e2e   # typecheck, lint, fmt, unit, cucumber
+cd backend-ts && pnpm check             # typecheck, lint, fmt, unit
 cd backend  && uv run ruff check . && uv run pytest
 cd agent    && uv run ruff check . && uv run pytest
 ```

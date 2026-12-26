@@ -1,6 +1,6 @@
-"""The contract between Worker and Agent (Unit 7.0), mirrored by `backend/src/app/chat/models.py`:
-`POST /chat` takes an `AgentRequest` and answers with a stream of server-sent events, which the
-Worker passes on to the browser.
+"""The contract between Worker and Agent (Unit 7.0), mirrored by
+`backend-ts/src/app/chat/schema.ts`: `POST /chat` takes an `AgentRequest` and answers with a stream
+of server-sent events, which the Worker passes on to the browser.
 """
 
 from typing import Annotated, ClassVar, Final, Literal

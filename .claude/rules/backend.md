@@ -1,7 +1,9 @@
 ---
 paths: ["backend/**/*.py", "backend/wrangler.jsonc", "backend/pyproject.toml"]
 ---
-# Backend: a Python Worker on Cloudflare, Python 3.14, uv
+# Python backend: a Python Worker on Cloudflare, Python 3.14, uv
+
+Kept beside the API in use, `backend-ts/` (ADR 0010). It is not deployed: new work goes into `backend-ts/`, and this one changes only when the user asks.
 
 The API is a Python Worker (Pyodide) with no web framework (ADR 0006). FastAPI, Starlette and uvicorn are not used.
 

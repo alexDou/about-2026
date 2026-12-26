@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-26T07:07:02Z
+updated_at: 2026-12-26T08:44:05Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-xmrt
@@ -33,7 +33,7 @@ The production project on Google Cloud in `europe-west1`, in Terraform, with the
 - [ ] Neither Cloud Run's request logs nor ADK's traces hold message text
 - [ ] Empty secrets and their readers in Terraform, values never in its state; a guided script with which the Owner puts the values in (ADR 0009)
 - [ ] Sign-in without a stored key for this repository's `main` and for the Vault repository, each with only the rights it needs
-- [ ] The Worker's sign-in to the Agent as decided by portfolio-twpf
+- [ ] The Worker's sign-in to the Agent as decided by portfolio-twpf, built in `backend-ts/` (the `fetch` that `src/entry.ts` hands to `createAgent`)
 - [ ] Time to the first answer after an idle period measured
 - [ ] scripts/verify.sh GREEN
 

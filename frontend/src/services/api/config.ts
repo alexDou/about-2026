@@ -7,7 +7,7 @@ export const JSON_TYPE = "application/json";
 /** Where the backend says it is up, under `API_PREFIX`: `GET`. */
 export const HEALTH_PATH = "/health";
 
-// Values of the Contact contract, mirrored by `backend/src/app/contact/models.py`.
+// Values of the Contact contract, mirrored by `backend-ts/src/app/contact/config.ts`.
 
 /** The most characters each Contact field may hold, in code points (as zod's `max` counts). */
 export const CONTACT_LIMITS = { name: 80, company: 100, position: 120, contact: 200 } as const;
@@ -44,7 +44,7 @@ export const CONTACT_OUTCOME = {
   failed: "failed",
 } as const;
 
-// Values of the Chat contract, mirrored by `backend/src/app/chat/models.py`.
+// Values of the Chat contract, mirrored by `backend-ts/src/app/chat/config.ts`.
 
 /** The most characters a Visitor's message may hold, in code points. */
 export const CHAT_MESSAGE_MAX_LENGTH = 1000;

@@ -1,6 +1,6 @@
 # Portfolio Agent
 
-The AI Agent behind Chat, built with Google ADK and served by Starlette (ADRs 0007 and 0008). It will run on Cloud Run (Unit 8), where only the Worker in `backend/` can call it.
+The AI Agent behind Chat, built with Google ADK and served by Starlette (ADRs 0007 and 0008). It will run on Cloud Run (Unit 8), where only the Worker in `backend-ts/` can call it.
 
 ```sh
 uv sync         # install
@@ -55,7 +55,7 @@ In development the secrets and names are in `agent/.env` (git-ignored). Never co
 | Variable | What it is | Where it comes from |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Key for the Gemini API, on the paid tier with prepaid credit (ADR 0008) | The Owner's Google project (portfolio-62g4) |
-| `CHAT_STATE_HMAC_KEY` | Secret that signs and checks the signed state of a Conversation; the same value in `backend/.env` | Generate it yourself: `openssl rand -hex 32` |
+| `CHAT_STATE_HMAC_KEY` | Secret that signs and checks the signed state of a Conversation; the same value in `backend-ts/.env` | Generate it yourself: `openssl rand -hex 32` |
 | `GOOGLE_CLOUD_PROJECT` | The Google Cloud project, by id or number; not a secret | The Owner's Google project |
 | `MODEL_ARMOR_PROMPT_TEMPLATE` | Full name of the Model Armor template that checks a Visitor's message; not a secret | `projects/<project>/locations/europe-west1/templates/chat-prompt` |
 | `MODEL_ARMOR_RESPONSE_TEMPLATE` | Full name of the Model Armor template that checks an answer; not a secret | `projects/<project>/locations/europe-west1/templates/chat-response` |

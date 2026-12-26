@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-11-19T13:42:26Z
-updated_at: 2026-12-26T07:07:02Z
+updated_at: 2026-12-26T08:50:53Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-zmw2
@@ -30,7 +30,7 @@ Floods are refused. POST /api/contact allows 5 requests per 15 minutes per IP an
 - [ ] Durable Objects hold only timestamps inside their window; no raw IP is stored
 - [ ] The form shows the 429 message
 - [ ] Limiter tests with an injected clock; endpoint tests with the Durable Object stub mocked; component test for the message; E2E scenario with a stubbed 429
-- [ ] Durable Object logic is a plain Python class tested with its SQL storage mocked; only the thin Durable Object wrapper imports the Workers runtime
+- [ ] The Durable Object is tested with its real SQL storage in the Workers runtime (`@cloudflare/vitest-plugin`)
 - [ ] scripts/verify.sh GREEN
 
 ## Blocked by
@@ -40,5 +40,8 @@ Floods are refused. POST /api/contact allows 5 requests per 15 minutes per IP an
 
 ## Review follow-ups (2026-11-22)
 
-- [ ] `backend/src/entry.py` is covered by no test: `request.method.value` and the `IntEnum` status handed to `Response` are proven only by the Pyodide check here
 - [ ] The one-time nonce for ALTCHA payloads (portfolio-kpue) is built before this limiter: reuse its Durable Object setup
+
+## Contract to carry over
+
+`backend-ts/` does not hold the 429 yet. Add the status to `CHAT_STATUS` and `CONTACT_STATUS` and the chat answer `limit: visitor | site`, as `backend/src/app/` and the frontend have them, with their contract tests.

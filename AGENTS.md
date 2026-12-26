@@ -3,7 +3,8 @@
 ## Architecture
 
 - **Frontend (`frontend/`)**: Octane SPA (React-style, compiled), components in TSRX (`.tsrx`), TypeScript 7 checked by tsrs, Rspack, Oxc for lint and format, CSS Modules, Vitest, Cucumber + Playwright.
-- **Backend (`backend/`)**: a Python Worker on Cloudflare (Python 3.14 on Pyodide, ADR 0006), a plain route table with no web framework, Pydantic, pytest, ruff. All routes are under `/api`; the frontend dev server proxies `/api` to `:8787` (`uv run pywrangler dev`).
+- **API (`backend-ts/`)**: a TypeScript Worker on Cloudflare (ADR 0010), a plain route table with no web framework, zod, TypeScript 7 checked by `tsc`, Vitest in the Workers runtime, Oxc for lint and format. All routes are under `/api`; the frontend dev server proxies `/api` to `:8787` (`pnpm --dir backend-ts dev`).
+- **Python backend (`backend/`)**: the same API as a Python Worker (ADR 0006), kept but not deployed. New work goes into `backend-ts/`.
 - **Agent (`agent/`)**: the AI Agent behind Chat (Python 3.14, Google ADK, Starlette), for Cloud Run. Only the Worker calls it (`:8788` in development).
 - **Contract**: JSON over HTTP, no codegen. Each side owns its types and they match field for field.
 

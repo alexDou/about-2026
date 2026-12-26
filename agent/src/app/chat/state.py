@@ -1,6 +1,6 @@
 """The signed state of a Conversation (Unit 7.0): the browser holds it between messages, so earlier
 turns cannot be forged. The Visitor can read it but not change it. The Agent signs a new one after
-each answer; the Worker and the Agent both read it. `backend/src/app/chat/state.py` mirrors this
+each answer; the Worker and the Agent both read it. `backend-ts/src/app/chat/state.ts` mirrors this
 file.
 
 A state is `<payload>.<signature>`, both base64url without padding: the payload is the JSON of

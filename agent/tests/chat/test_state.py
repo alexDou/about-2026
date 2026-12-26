@@ -10,7 +10,7 @@ import pytest
 from app.chat.models import STATE_MAX_LENGTH
 from app.chat.state import STATE_LIFETIME, ChatState, StateError, Turn, read_state, sign_state
 
-# Made with openssl, not with our code. The same vector is in backend/tests/chat/test_state.py.
+# Made with openssl, not with our code. The same vector is in the Worker's state.test.ts.
 KEY = "test-key"
 SIGNED = (
     "eyJ2ZXJzaW9uIjoxLCJjb252ZXJzYXRpb25JZCI6IjNmMmI4YzFlOWQ0YTRmNmI4YTdjNWQyZTFmMGE5YjhjIiwi"

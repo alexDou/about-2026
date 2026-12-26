@@ -1,5 +1,5 @@
-// Contract test: the zod schema accepts and rejects along the rules the backend's Pydantic model
-// holds (`backend/src/app/contact/models.py`, tested in `backend/tests/contact/test_models.py`).
+// Contract test: the zod schema accepts and rejects along the rules the backend's schema
+// holds (`backend-ts/src/app/contact/schema.ts`).
 import { describe, expect, it } from "vitest";
 import { ALTCHA_MAX_LENGTH, CONTACT_LIMITS, CONTACT_STATUS, WEBSITE_MAX_LENGTH } from "../config";
 import { contactRequestSchema } from "../contact-schema";
