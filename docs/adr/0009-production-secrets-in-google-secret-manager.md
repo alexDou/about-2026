@@ -13,4 +13,5 @@ Every production secret, the Cloudflare Worker's included, is kept and changed i
 - A changed secret reaches the Worker only with the next deploy.
 - The Worker cannot be deployed while Google sign-in is down. What is already live keeps running.
 - Secret values never go into Terraform: its state would hold them in plain text. Terraform creates the empty secrets and who may read them; a guided script puts the values in.
-- The Worker signs in to the Agent without a stored key if Cloudflare's federated credentials allow it with Google on the free plan (measured first in Unit 8). If not, it keeps a service account key, replaced once a year.
+- The Worker signs in to the Agent without a stored key, through a `federated_credentials` binding (measured on the free plan in Unit 8, bean portfolio-twpf). Cloudflare holds the credential and the Worker never sees it. The binding is in beta since 2026-12-16; if it goes away, the fallback is a service account key, replaced once a year.
+- Google trusts the Worker by its ID, which Cloudflare gives at the first deploy. A Worker that is deleted and created again has a new ID and must be allowed again.

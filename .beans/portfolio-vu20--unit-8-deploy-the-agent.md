@@ -7,7 +7,7 @@ priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-24T12:29:09Z
-updated_at: 2026-12-26T08:44:05Z
+updated_at: 2026-12-26T08:58:51Z
 parent: portfolio-a028
 blocked_by:
     - portfolio-xmrt
@@ -45,5 +45,5 @@ The Vault sync (portfolio-0rl1), traces (portfolio-kah4) and the off switch (por
 
 - The log records are lines of JSON on standard output with `"log": "chat"`: select them by that field.
 - The first message after a start waits 1 to 5 s for the connection to Model Armor, on a development machine: count it in the time to the first answer.
-- Set `AGENT_URL` (no path) and, unless the Worker signs in without a key, the secret `AGENT_SERVICE_ACCOUNT_KEY` on the Worker. Without a sign-in Cloud Run turns it away and the chat answers 503.
+- Set `AGENT_URL` (no path) on the Worker, and its `federated_credentials` binding with `service_account` and `target_url` (settings in portfolio-twpf; no stored key). The Worker must be deployed once before Google can trust its ID. Without a sign-in Cloud Run turns it away and the chat answers 503.
 - Opening the Panel sends the Agent `GET /chat`, which answers 405: that is the wake-up, not a fault.

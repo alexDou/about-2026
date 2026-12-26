@@ -540,7 +540,11 @@ Order: 7.0a and 7.0b first; 7.0 after 7.0b; 7.1 after both; then three lines sid
   - Google spending over $5 a month.
 - **Certificate images** stay with the site's static assets.
 
-**To settle by measuring** (8.0): CPU time per request; `altcha`, Pydantic and Durable Object SQL on Cloudflare; the check without Visitors on the free plan and with Durable Objects; the Worker's sign-in to Google without a stored key (fallback: a key replaced once a year).
+**Settled by measuring** (8.0, numbers in portfolio-twpf):
+- CPU time: TypeScript fits in 10 ms per request, Python does not.
+- Durable Objects with SQL work on the free plan.
+- A version at 0% of the traffic can be checked on the free plan, also with a Durable Object in the Worker. The object itself runs the live version's code, so a change inside the class is checked in the local Workers runtime. An override for a version outside the deployment is silently ignored, so the check reads the version from the answer.
+- The Worker signs in to Google without a stored key (ADR 0009). The binding calls the Agent's own address only, not a revision's tag address, so the pipeline signs in by itself to check a new revision.
 
 **Out of scope**: a preview copy, automatic rollback, the paid Workers plan, uptime checks of the Agent, traces across the Worker and the Agent, the new CV (portfolio-yhih does not block the launch).
 

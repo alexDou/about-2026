@@ -1,13 +1,13 @@
 ---
 # portfolio-twpf
 title: 'Unit 8.0: Measure on a throwaway Worker'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - ready-for-agent
 created_at: 2026-12-26T07:07:01Z
-updated_at: 2026-12-26T08:47:53Z
+updated_at: 2026-12-26T08:58:51Z
 parent: portfolio-a028
 ---
 
@@ -22,11 +22,11 @@ A throwaway Worker on Cloudflare's free `workers.dev` address that answers the o
 ## Acceptance criteria
 
 - [x] CPU time per request on Cloudflare, over at least 100 requests each: a challenge, a Contact request with a solved challenge, a chat message with a signed state, a passed-on stream
-- [ ] `altcha` and Pydantic load; startup stays under the 1 second limit
+- [x] `altcha` and Pydantic load; startup stays under the 1 second limit (they load; Python took 1.2 to 4.8 s, TypeScript takes 33 ms)
 - [x] A Durable Object written in Python counts with SQL on the free plan
 - [x] A new version at 0% of the traffic can be reached with the version override header on the free plan, also with a Durable Object in the Worker
-- [ ] Whether the Worker can sign in to Google without a stored key (federated credentials), on the free plan
-- [ ] Results in this bean; the spec and ADR 0009 amended where an answer changes the design
+- [x] Whether the Worker can sign in to Google without a stored key (federated credentials), on the free plan
+- [x] Results in this bean; the spec and ADR 0009 amended where an answer changes the design
 - [x] Over 10 ms: `COST` lowered and measured again; the numbers go to the Owner before any move to TypeScript
 
 ## Blocked by
@@ -79,4 +79,18 @@ Measured on the free plan with the real `src/`, a mailer that sends nothing and 
 - Not in the TypeScript server: the sign-in to the Agent, tests, lint, a lane in the gate. Neither measurement includes the sign-in or a real email.
 - Stalled streams appeared with both servers while the measuring machine's connection was busy, so the earlier stall is most likely the connection's.
 
-Decided: the API goes on in TypeScript (ADR 0010, portfolio-u2uw); `backend/` stays, not deployed. Open: the sign-in against a real pool.
+Decided: the API goes on in TypeScript (ADR 0010, portfolio-u2uw); `backend/` stays, not deployed.
+
+## Sign-in to Google without a stored key (2026-12-26)
+
+It works on the free plan, tested in `my-portfolio-518714` with a temporary identity pool and a service account without rights.
+
+- Access token: Google Storage named the service account in its answer (403, as it has no rights).
+- ID token for Cloud Run (`target_url`): Google issued it, and the request went out. The address had no service behind it (404), so a private Cloud Run service accepting the token is checked in portfolio-vu20.
+- A call took 0.4 to 1.1 s from start to finish, sign-in included. The CPU time was not measured.
+- Settings: issuer `https://oidc.cloudflare.com/accounts/<account ID>/federated`, mapping `google.subject=assertion.sub`, condition `assertion.sub == 'worker:<Worker ID>' && assertion.execution == 'deployed'`, and `roles/iam.workloadIdentityUser` on the service account for that subject. Google applied the role only after about two minutes.
+- The pool, the service account and all measuring Workers are deleted. The IAM, IAM Credentials and Security Token Service APIs stay on.
+
+## Summary of Changes
+
+Measured Python and TypeScript on throwaway Workers. The API goes on in TypeScript (ADR 0010, portfolio-u2uw), and the Worker signs in to the Agent without a stored key (ADR 0009). The Unit 8 spec holds the answers.
